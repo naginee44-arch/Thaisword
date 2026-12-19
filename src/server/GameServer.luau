@@ -1250,10 +1250,20 @@ task.spawn(function()
 	local zonesFolder = workspace:FindFirstChild("MonsterZones")
 	if zonesFolder then
 		for _, desc in ipairs(zonesFolder:GetDescendants()) do
-			if desc:IsA("ProximityPrompt") and desc.Name == "ReturnHubPrompt" then
-				desc.Triggered:Connect(function(player)
-					warpPlayerToHub(player)
-				end)
+			if desc:IsA("ProximityPrompt") then
+				if desc.Name == "ReturnHubPrompt" then
+					desc.Triggered:Connect(function(player)
+						warpPlayerToHub(player)
+					end)
+				else
+					local nextZoneStr = string.match(desc.Name, "^WarpPortalPrompt_(%d+)$")
+					if nextZoneStr then
+						local nextZId = tonumber(nextZoneStr)
+						desc.Triggered:Connect(function(player)
+							tryWarpPlayerToZone(player, nextZId)
+						end)
+					end
+				end
 			elseif desc:IsA("BasePart") and desc.Name == "ReturnCore" then
 				desc.Touched:Connect(function(hit)
 					local char = hit and hit.Parent

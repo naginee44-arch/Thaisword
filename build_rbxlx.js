@@ -864,48 +864,209 @@ function buildHub() {
   return folderXml("Hub", items.join("\n"));
 }
 
-// สร้าง 5 โซนมอนสเตอร์ (พร้อมประตูวาร์ปกลับหมู่บ้านทุกด่าน)
+// สร้างซุ้มประตูข้ามด่าน (เชื่อม Zone 1->2->3->4->5 แบบเช็กพลัง)
+function buildNextZoneGate(targetZoneId, cx, cz, rotY, title, sub, glowColor, pillarColor = [148, 62, 42]) {
+  const parts = [];
+  const rad = (rotY * Math.PI) / 180;
+  const dx = Math.cos(rad) * 5.2;
+  const dz = -Math.sin(rad) * 5.2;
+  for (const s of [-1, 1]) {
+    parts.push(partXml({ name: "GatePillar", pos: [cx + s * dx, 5.5, cz + s * dz], size: [2.2, 11, 2.2], color: pillarColor, material: MAT.Brick, rotY }));
+    parts.push(partXml({ name: "GateCap", pos: [cx + s * dx, 11.4, cz + s * dz], size: [2.8, 1.2, 2.8], color: [242, 196, 58], material: MAT.Metal, rotY }));
+  }
+  parts.push(partXml({ name: "GateArch", pos: [cx, 11.4, cz], size: [13.5, 2.0, 2.6], color: pillarColor, material: MAT.Brick, rotY }));
+  parts.push(
+    partXml({
+      name: "PortalCore",
+      pos: [cx, 5.4, cz],
+      size: [8.2, 9.8, 1.0],
+      color: glowColor,
+      material: MAT.Neon,
+      transparency: 0.32,
+      canCollide: false,
+      rotY,
+      children:
+        pointLightXml(glowColor, 2.2, 26) +
+        promptXml(`WarpPortalPrompt_${targetZoneId}`, `ข้ามไปด่าน ${targetZoneId}`, title, 14) +
+        billboardXml(title, sub, 5.8, glowColor, "NextZoneSign", 9.5, 2.6, 55),
+    })
+  );
+  return modelXml(`Gate_ToZone${targetZoneId}`, parts.join("\n"));
+}
+
+// สร้าง 5 โซนมอนสเตอร์ตามแผนที่โลก (World Map & Progression Zones)
 function buildZones() {
   const items = [];
 
-  // โซน 1: ป่าชานหมู่บ้าน (Z = -180)
-  items.push(partXml({ name: "Zone1_Ground", pos: [0, -1, -180], size: [120, 2, 120], color: [52, 96, 48], material: MAT.Grass }));
-  items.push(buildReturnPortal(1, 14, -125));
-  for (const [tx, tz] of [[-46, -145], [46, -145], [-48, -215], [48, -215], [-25, -225], [25, -225]]) {
-    items.push(buildTree(tx, tz, [82, 54, 34], [38, 102, 46], 14, 8));
+  // =========================================================================
+  // ZONE 1: ป่าชานหมู่บ้าน (Z = -180) — ทุ่งนาข้าว 4 แปลง + กระท่อมมุงจาก + กองฟาง + รั้วไม้ไผ่ + ลานบอสเสือสมิง
+  // =========================================================================
+  items.push(partXml({ name: "Zone1_Ground", pos: [0, -1, -180], size: [130, 2, 130], color: [72, 122, 56], material: MAT.Grass }));
+  items.push(buildReturnPortal(1, 16, -125));
+  // ทางเดินดินกลางหมู่บ้านชานเมือง
+  items.push(partXml({ name: "Z1_DirtPath", pos: [0, 0.05, -180], size: [12, 0.15, 110], color: [148, 118, 76], material: MAT.Sand }));
+  // รั้วไม้ไผ่ด้านหน้าโซน 1
+  for (let bx = -44; bx <= 44; bx += 8) {
+    if (Math.abs(bx) > 10) {
+      items.push(partXml({ name: "BambooFence", pos: [bx, 2.2, -120], size: [7.6, 4.4, 0.6], color: [138, 152, 68], material: MAT.Wood }));
+    }
+  }
+  // ทุ่งนาข้าวเขียวขจี 4 แปลง + คันนา
+  for (const [rx, rz] of [[-28, -154], [28, -154], [-28, -184], [28, -184]]) {
+    items.push(partXml({ name: "PaddyBund", pos: [rx, 0.15, rz], size: [26, 0.35, 22], color: [118, 94, 58], material: MAT.Slate }));
+    items.push(partXml({ name: "PaddyWater", pos: [rx, 0.28, rz], size: [23, 0.2, 19], color: [62, 132, 92], material: MAT.SmoothPlastic, transparency: 0.25, canCollide: false }));
+    items.push(partXml({ name: "RiceCrop", pos: [rx, 0.55, rz], size: [21, 0.5, 17], color: [96, 176, 68], material: MAT.Grass, canCollide: false }));
+  }
+  // กระท่อมมุงจากชาวบ้าน 2 หลัง
+  for (const [hx, hz] of [[-46, -142], [-46, -162]]) {
+    items.push(
+      modelXml(
+        "ThatchedHut",
+        partXml({ name: "Base", pos: [hx, 2.6, hz], size: [10, 5.2, 9], color: [146, 112, 68], material: MAT.WoodPlanks }) +
+          partXml({ name: "RoofL", pos: [hx, 6.8, hz + 2.4], size: [12, 0.7, 6.8], color: [178, 146, 76], material: MAT.Grass, rotX: 35 }) +
+          partXml({ name: "RoofR", pos: [hx, 6.8, hz - 2.4], size: [12, 0.7, 6.8], color: [178, 146, 76], material: MAT.Grass, rotX: -35 })
+      )
+    );
+  }
+  // กองฟางสีทอง
+  for (const [fx, fz] of [[44, -148], [50, -156], [42, -160]]) {
+    items.push(partXml({ name: "Haystack", pos: [fx, 2.2, fz], size: [4.8, 4.4, 4.8], color: [212, 176, 76], material: MAT.Grass, shape: 0 }));
+  }
+  // ลานบอสเสือสมิง (ยกพื้นไม้ + เสาคบเพลิง 4 มุม)
+  items.push(partXml({ name: "WeretigerArenaFloor", pos: [0, 0.6, -214], size: [34, 1.2, 26], color: [126, 82, 46], material: MAT.WoodPlanks, children: billboardXml("ลานบอสเสือสมิง", "บอสประจำด่าน 1", 9, [255, 165, 65], "ArenaSign", 9.0, 2.3, 55) }));
+  for (const sx of [-15, 15]) {
+    for (const sz of [-202, -226]) {
+      items.push(partXml({ name: "ArenaPost", pos: [sx, 4.2, sz], size: [1.2, 7.2, 1.2], color: [92, 54, 30], material: MAT.Wood }));
+      items.push(partXml({ name: "ArenaTorch", pos: [sx, 8.2, sz], size: [1.4, 1.4, 1.4], color: [255, 135, 45], material: MAT.Neon, shape: 0, children: pointLightXml([255, 145, 55], 2.0, 26) }));
+    }
+  }
+  // ประตูอิฐแดงไปด่าน 2
+  items.push(buildNextZoneGate(2, -52, -206, 90, "ทางไปด่าน 2: ป่าช้าและวัดร้าง", "ต้องใช้พลัง 300+", [185, 125, 255], [148, 66, 48]));
+  for (const [tx, tz] of [[-52, -132], [52, -132], [-54, -228], [54, -228], [26, -234]]) {
+    items.push(buildTree(tx, tz, [82, 54, 34], [46, 118, 48], 14, 8));
   }
 
-  // โซน 2: ป่าช้าและวัดร้าง (X = -185)
-  items.push(partXml({ name: "Zone2_Ground", pos: [-185, -1, 0], size: [120, 2, 120], color: [58, 60, 56], material: MAT.Slate }));
-  items.push(buildReturnPortal(2, -125, 14));
-  items.push(partXml({ name: "OldChediBase", pos: [-222, 6, -34], size: [14, 12, 14], color: [112, 106, 98], material: MAT.Brick }));
-  items.push(partXml({ name: "OldChediTop", pos: [-222, 16, -34], size: [8, 10, 8], color: [126, 118, 108], material: MAT.Brick }));
-  for (const [tx, tz] of [[-150, -45], [-150, 45], [-220, 42]]) {
-    items.push(buildTree(tx, tz, [54, 46, 42], [46, 62, 50], 15, 7));
+  // =========================================================================
+  // ZONE 2: ป่าช้าและวัดร้าง (X = -185) — เจดีย์โบราณหลายชั้น + วิหารร้าง + หลุมศพ + ต้นไม้แห้ง + ลานบอสผีเปรต
+  // =========================================================================
+  items.push(partXml({ name: "Zone2_Ground", pos: [-185, -1, 0], size: [130, 2, 130], color: [62, 58, 70], material: MAT.Slate }));
+  items.push(buildReturnPortal(2, -125, 16));
+  // เจดีย์โบราณสีอิฐหลายชั้น (Ancient Chedi)
+  items.push(
+    modelXml(
+      "AncientChedi",
+      partXml({ name: "Base1", pos: [-224, 2.5, -36], size: [20, 5, 20], color: [136, 82, 58], material: MAT.Brick }) +
+        partXml({ name: "Base2", pos: [-224, 7.2, -36], size: [15, 4.5, 15], color: [148, 92, 64], material: MAT.Brick }) +
+        partXml({ name: "Bell", pos: [-224, 13.5, -36], size: [11, 9, 11], color: [132, 78, 54], material: MAT.Brick, shape: 0 }) +
+        partXml({ name: "Spire1", pos: [-224, 21.0, -36], size: [4.2, 8.5, 4.2], color: [152, 98, 66], material: MAT.Brick }) +
+        partXml({ name: "SpireTip", pos: [-224, 26.8, -36], size: [1.6, 4.5, 1.6], color: [232, 182, 62], material: MAT.Metal })
+    )
+  );
+  // วิหารวัดร้าง
+  items.push(partXml({ name: "RuinedTempleBase", pos: [-174, 3.2, -44], size: [16, 6.4, 12], color: [108, 96, 92], material: MAT.Cobblestone }));
+  items.push(partXml({ name: "RuinedTempleRoof", pos: [-174, 8.0, -44], size: [19, 2.4, 14], color: [96, 42, 38], material: MAT.Slate }));
+  // ป้ายหลุมศพ & ดวงไฟวิญญาณ
+  for (const [gx, gz] of [[-155, -24], [-164, -18], [-152, 22], [-166, 30], [-196, 34], [-212, 26], [-180, 42]]) {
+    items.push(partXml({ name: "Gravestone", pos: [gx, 1.8, gz], size: [2.2, 3.6, 0.7], color: [94, 96, 108], material: MAT.Cobblestone, rotY: (gx + gz) % 30 }));
+  }
+  for (const [wx, wz] of [[-162, -10], [-204, 14], [-185, -26]]) {
+    items.push(partXml({ name: "GhostWisp", pos: [wx, 4.2, wz], size: [1.2, 1.2, 1.2], color: [115, 255, 165], material: MAT.Neon, shape: 0, transparency: 0.2, canCollide: false, children: pointLightXml([115, 255, 165], 1.6, 20) }));
+  }
+  // ลานบอสผีเปรต (แท่นหินพิธีกรรม)
+  items.push(partXml({ name: "PretaBossArena", pos: [-216, 0.8, 12], size: [28, 1.6, 28], color: [78, 76, 92], material: MAT.Cobblestone, children: billboardXml("ลานบอสผีเปรต", "บอสประจำด่าน 2", 10, [165, 255, 145], "ArenaSign", 9.0, 2.3, 55) }));
+  // ทางไปด่าน 3 (ซุ้มน้ำตก)
+  items.push(buildNextZoneGate(3, -185, 56, 0, "ทางไปด่าน 3: ลุ่มน้ำโขงและถ้ำนาคา", "ต้องใช้พลัง 2.2K+", [75, 215, 255], [72, 86, 102]));
+  for (const [tx, tz] of [[-148, -46], [-148, 46], [-230, 44], [-234, -10]]) {
+    items.push(buildTree(tx, tz, [48, 40, 44], [58, 48, 72], 15, 7));
   }
 
-  // โซน 3: ลุ่มน้ำโขงและหนองน้ำ (Z = 185)
-  items.push(partXml({ name: "Zone3_Ground", pos: [0, -1, 185], size: [120, 2, 120], color: [42, 92, 106], material: MAT.Sand }));
-  items.push(partXml({ name: "Zone3_Water", pos: [0, -0.2, 185], size: [108, 0.4, 108], color: [36, 128, 152], material: MAT.SmoothPlastic, transparency: 0.35, canCollide: false }));
-  items.push(buildReturnPortal(3, 14, 125));
-  for (const [tx, tz] of [[-46, 150], [46, 150], [-48, 222], [48, 222]]) {
-    items.push(buildTree(tx, tz, [74, 54, 34], [32, 96, 68], 13, 8));
+  // =========================================================================
+  // ZONE 3: ลุ่มน้ำโขงและถ้ำนาคา (Z = 185) — แม่น้ำมรกต + น้ำตก + เรือนแพ + เรือหางยาว + ถ้ำคริสตัลนาคา + ลานบอสพญาชาละวัน
+  // =========================================================================
+  items.push(partXml({ name: "Zone3_Ground", pos: [0, -1, 185], size: [130, 2, 130], color: [54, 102, 72], material: MAT.Grass }));
+  items.push(partXml({ name: "Zone3_Water", pos: [0, -0.15, 185], size: [112, 0.45, 112], color: [36, 152, 162], material: MAT.SmoothPlastic, transparency: 0.28, canCollide: false }));
+  items.push(buildReturnPortal(3, 16, 125));
+  // หน้าผาหิน + น้ำตกสีฟ้าใส
+  items.push(partXml({ name: "WaterfallCliff", pos: [-38, 12, 132], size: [28, 24, 14], color: [74, 82, 88], material: MAT.Slate }));
+  items.push(partXml({ name: "WaterfallStream", pos: [-38, 11.5, 139.5], size: [12, 23, 1.4], color: [115, 238, 255], material: MAT.Neon, transparency: 0.25, canCollide: false, children: pointLightXml([115, 238, 255], 2.2, 30) }));
+  // เรือนแพและท่าเรือไม้ริมน้ำโขง + เรือหางยาว 2 ลำ
+  items.push(partXml({ name: "RiversidePier", pos: [-40, 1.2, 182], size: [22, 1.0, 26], color: [118, 78, 44], material: MAT.WoodPlanks }));
+  items.push(partXml({ name: "PierHutBody", pos: [-45, 4.8, 178], size: [11, 6.2, 10], color: [128, 86, 48], material: MAT.Wood }));
+  items.push(partXml({ name: "PierHutRoof", pos: [-45, 9.0, 178], size: [14, 2.2, 13], color: [142, 46, 36], material: MAT.Slate }));
+  for (const [bx, bz, rot] of [[-18, 198, 25], [-8, 212, -15]]) {
+    items.push(partXml({ name: "LongtailBoat", pos: [bx, 0.35, bz], size: [3.2, 1.0, 11.5], color: [112, 68, 36], material: MAT.Wood, rotY: rot }));
+  }
+  // ถ้ำนาคาคริสตัลเรืองแสง (ฝั่งตะวันออกของโซน 3)
+  items.push(partXml({ name: "NagaCavernArch", pos: [42, 10, 162], size: [26, 20, 18], color: [52, 56, 68], material: MAT.Slate }));
+  for (const [cx, cy, cz, col] of [[34, 4.5, 174, [185, 95, 255]], [42, 5.5, 176, [85, 225, 255]], [50, 4.2, 173, [255, 212, 72]]]) {
+    items.push(partXml({ name: "NagaCrystal", pos: [cx, cy, cz], size: [2.6, 7.5, 2.6], color: col, material: MAT.Neon, rotZ: (cx % 2 === 0 ? 14 : -14), children: pointLightXml(col, 1.8, 22) }));
+  }
+  // ลานบอสพญาชาละวัน (เกาะหินกลางหนองน้ำ)
+  items.push(partXml({ name: "ChalawanLair", pos: [28, 0.65, 214], size: [32, 1.3, 28], color: [68, 92, 66], material: MAT.Cobblestone, children: billboardXml("ลานบอสพญาชาละวัน", "บอสประจำด่าน 3", 9, [95, 235, 195], "ArenaSign", 9.0, 2.3, 55) }));
+  // ทางไปด่าน 4
+  items.push(buildNextZoneGate(4, 56, 185, 90, "ทางไปด่าน 4: หุบเขายักษ์", "ต้องใช้พลัง 12K+", [255, 145, 65], [128, 96, 62]));
+  for (const [tx, tz] of [[-52, 152], [52, 145], [-50, 226], [52, 226]]) {
+    items.push(buildTree(tx, tz, [74, 54, 34], [38, 122, 68], 14, 8));
   }
 
-  // โซน 4: ถ้ำลับและหุบเขาอาถรรพ์ (X = 185)
-  items.push(partXml({ name: "Zone4_Ground", pos: [185, -1, 0], size: [120, 2, 120], color: [52, 38, 42], material: MAT.Slate }));
-  items.push(buildReturnPortal(4, 125, 14));
-  for (const [px, pz] of [[148, -42], [148, 42], [225, -42], [225, 42]]) {
-    items.push(partXml({ name: "CavePillar", pos: [px, 12, pz], size: [8, 24, 8], color: [72, 50, 48], material: MAT.Slate }));
-    items.push(partXml({ name: "Brazier", pos: [px, 24.8, pz], size: [4, 2, 4], color: [255, 95, 35], material: MAT.Neon, children: pointLightXml([255, 110, 45], 2.5, 34) }));
+  // =========================================================================
+  // ZONE 4: หุบเขายักษ์ & ป้อมปราการยักษ์ (X = 185) — กำแพงป้อมหิน + หอคอยหลังคาทอง + ยักษ์เฝ้าประตู + หีบสมบัติ + ลานบอสยักษ์วัดแจ้ง
+  // =========================================================================
+  items.push(partXml({ name: "Zone4_Ground", pos: [185, -1, 0], size: [130, 2, 130], color: [118, 92, 66], material: MAT.Sand }));
+  items.push(buildReturnPortal(4, 125, 16));
+  // ป้อมปราการยักษ์ (กำแพงหิน + หอคอยหลังคาทอง 4 มุม + กระถางไฟ)
+  items.push(partXml({ name: "FortWallBack", pos: [236, 9, 0], size: [8, 18, 108], color: [138, 116, 88], material: MAT.Cobblestone }));
+  items.push(partXml({ name: "FortWallNorth", pos: [192, 8, -54], size: [96, 16, 8], color: [138, 116, 88], material: MAT.Cobblestone }));
+  items.push(partXml({ name: "FortWallSouth", pos: [192, 8, 54], size: [96, 16, 8], color: [138, 116, 88], material: MAT.Cobblestone }));
+  for (const [px, pz] of [[146, -48], [146, 48], [234, -48], [234, 48]]) {
+    items.push(partXml({ name: "FortTower", pos: [px, 14, pz], size: [12, 28, 12], color: [148, 124, 92], material: MAT.Brick }));
+    items.push(partXml({ name: "TowerGoldRoof", pos: [px, 30.2, pz], size: [14, 4.5, 14], color: [242, 194, 58], material: MAT.Metal }));
+    items.push(partXml({ name: "TowerSpire", pos: [px, 34.5, pz], size: [2.2, 5.0, 2.2], color: [255, 215, 72], material: MAT.Neon, children: pointLightXml([255, 165, 65], 2.4, 34) }));
   }
+  // รูปปั้นยักษ์เฝ้าประตูคู่ทางเข้าป้อม
+  for (const sz of [-14, 14]) {
+    items.push(
+      modelXml(
+        "GateYakshaStatue",
+        partXml({ name: "Base", pos: [142, 1.5, sz], size: [6, 3, 6], color: [122, 102, 78], material: MAT.Cobblestone }) +
+          partXml({ name: "Body", pos: [142, 7.5, sz], size: [4.2, 9.0, 3.2], color: [48, 118, 72], material: MAT.Slate }) +
+          partXml({ name: "Crown", pos: [142, 14.5, sz], size: [2.4, 4.5, 2.4], color: [245, 202, 62], material: MAT.Metal })
+      )
+    );
+  }
+  // หีบสมบัติโบราณ + ลานบอสยักษ์วัดแจ้ง
+  for (const [cx, cz] of [[195, 34], [208, 36], [195, -34]]) {
+    items.push(partXml({ name: "TreasureChest", pos: [cx, 1.4, cz], size: [4.2, 2.8, 3.0], color: [142, 78, 36], material: MAT.Wood }));
+    items.push(partXml({ name: "ChestGoldTrim", pos: [cx, 2.4, cz], size: [4.4, 0.5, 3.2], color: [255, 212, 65], material: MAT.Neon }));
+  }
+  items.push(partXml({ name: "YakshaBossArena", pos: [204, 0.7, 0], size: [42, 1.4, 42], color: [152, 128, 92], material: MAT.Cobblestone, children: billboardXml("ลานบอสยักษ์วัดแจ้ง", "บอสประจำด่าน 4", 11, [255, 195, 65], "ArenaSign", 9.5, 2.4, 55) }));
+  // ทางไปด่าน 5 ป่าหิมพานต์
+  items.push(buildNextZoneGate(5, 185, -50, 0, "ทางไปด่าน 5: ป่าหิมพานต์", "ต้องใช้พลัง 75K+", [255, 215, 65], [228, 178, 52]));
 
-  // โซน 5: ป่าหิมพานต์ (X = 185, Z = -185)
-  items.push(partXml({ name: "Zone5_Ground", pos: [185, -1, -185], size: [130, 2, 130], color: [168, 130, 52], material: MAT.Cobblestone }));
-  items.push(partXml({ name: "Zone5_MagicCore", pos: [185, 0.1, -185], size: [42, 0.25, 42], color: [255, 210, 75], material: MAT.Neon, transparency: 0.45, canCollide: false }));
-  items.push(buildReturnPortal(5, 135, -122));
-  for (const [tx, tz] of [[140, -140], [230, -140], [140, -230], [230, -230]]) {
-    items.push(buildTree(tx, tz, [205, 162, 58], [245, 115, 152], 17, 10));
+  // =========================================================================
+  // ZONE 5: ป่าหิมพานต์ (X = 185, Z = -185) — เกาะเมฆสวรรค์ + สระอโนดาต + ปราสาททองคำ + ต้นชมพู/ทอง + ลานบอสพญาครุฑ
+  // =========================================================================
+  items.push(partXml({ name: "Zone5_Ground", pos: [185, -1, -185], size: [136, 2, 136], color: [214, 182, 92], material: MAT.Cobblestone }));
+  // หมู่เมฆสวรรค์ล้อมรอบเกาะหิมพานต์
+  for (const [cx, cz, r] of [[124, -185, 22], [246, -185, 22], [185, -124, 22], [185, -246, 22], [134, -134, 18], [236, -134, 18], [134, -236, 18], [236, -236, 18]]) {
+    items.push(partXml({ name: "HimavantaCloud", pos: [cx, -2.5, cz], size: [r, 7, r], color: [248, 244, 236], material: MAT.SmoothPlastic, shape: 0, transparency: 0.15, canCollide: false }));
+  }
+  // สระอโนดาตสีฟ้าคราม
+  items.push(partXml({ name: "AnodardPool", pos: [160, -0.1, -170], size: [34, 0.4, 34], color: [88, 225, 245], material: MAT.Neon, transparency: 0.35, canCollide: false }));
+  // ปราสาททองคำหิมพานต์ (มุมตะวันตกเฉียงเหนือของโซน 5)
+  items.push(buildThaiSala("HimavantaGoldenPalace", 146, 0, -218, 1.15, [225, 172, 42], "ปราสาททองคำหิมพานต์", "ดินแดนเทพสัตว์ในตำนาน"));
+  // ลานบอสพญาครุฑ & พญานาค (แท่นทองคำวงกลมเรืองแสง)
+  items.push(partXml({ name: "Zone5_MagicCore", pos: [198, 0.4, -196], size: [44, 0.8, 44], color: [255, 212, 72], material: MAT.Neon, transparency: 0.32, canCollide: false, children: billboardXml("ลานบอสพญาครุฑ & พญานาค", "บอสใหญ่ End-Game!", 12, [255, 228, 95], "ArenaSign", 10.5, 2.6, 60) }));
+  items.push(buildReturnPortal(5, 135, -128));
+  // ต้นชมพูหิมพานต์ & ต้นไม้ทองคำ
+  for (const [tx, tz, leafCol] of [
+    [136, -148, [255, 138, 182]],
+    [232, -144, [255, 198, 72]],
+    [136, -232, [255, 138, 182]],
+    [232, -232, [255, 198, 72]],
+    [238, -188, [255, 152, 190]],
+  ]) {
+    items.push(buildTree(tx, tz, [205, 162, 62], leafCol, 17, 10));
   }
 
   return folderXml("MonsterZones", items.join("\n"));

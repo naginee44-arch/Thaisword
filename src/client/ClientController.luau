@@ -783,6 +783,58 @@ local function rebuildWarpUI()
 	end
 end
 
+local PORTAL_UNLOCK_COLORS = {
+	[1] = Color3.fromRGB(95, 235, 125),
+	[2] = Color3.fromRGB(185, 125, 255),
+	[3] = Color3.fromRGB(75, 215, 255),
+	[4] = Color3.fromRGB(255, 125, 65),
+	[5] = Color3.fromRGB(255, 215, 65),
+}
+
+local function refreshWarpPortals()
+	local hub = workspace:FindFirstChild("Hub")
+	local portals = hub and hub:FindFirstChild("WarpPortals")
+	if not portals then
+		return
+	end
+	local currentPower = State.Power or 0
+	for _, zone in ipairs(GameConfig.Zones) do
+		local portalModel = portals:FindFirstChild("Portal_Zone" .. tostring(zone.Id))
+		if portalModel then
+			local unlocked = currentPower >= zone.RequiredPower
+			local core = portalModel:FindFirstChild("PortalCore")
+			local rune = portalModel:FindFirstChild("PortalFloorRune")
+			local themeColor = PORTAL_UNLOCK_COLORS[zone.Id] or Color3.fromRGB(255, 215, 75)
+			local lockedColor = Color3.fromRGB(150, 35, 45)
+
+			if core and core:IsA("BasePart") then
+				core.Color = unlocked and themeColor or lockedColor
+				core.Transparency = unlocked and 0.25 or 0.48
+				local light = core:FindFirstChildOfClass("PointLight")
+				if light then
+					light.Color = unlocked and themeColor or Color3.fromRGB(190, 45, 55)
+				end
+				local sign = core:FindFirstChild("PortalSign")
+				if sign then
+					local sub = sign:FindFirstChild("Sub")
+					if sub and sub:IsA("TextLabel") then
+						if unlocked then
+							sub.Text = "ปลดล็อกแล้ว! เดินเข้าหรือกด [E] เพื่อวาร์ป"
+							sub.TextColor3 = Color3.fromRGB(130, 255, 155)
+						else
+							sub.Text = "ล็อก | ต้องใช้พลัง " .. GameConfig.FormatNumber(zone.RequiredPower) .. " (มี " .. GameConfig.FormatNumber(currentPower) .. ")"
+							sub.TextColor3 = Color3.fromRGB(255, 150, 135)
+						end
+					end
+				end
+			end
+			if rune and rune:IsA("BasePart") then
+				rune.Color = unlocked and themeColor or lockedColor
+			end
+		end
+	end
+end
+
 local function refreshHUD()
 	local sword = GameConfig.Swords[State.SwordId] or GameConfig.Swords[1]
 	local dmg = GameConfig.GetPlayerDamage(State, false)
@@ -791,6 +843,8 @@ local function refreshHUD()
 	swordLabel.Text = sword.Name
 	dmgLabel.Text = "ดาเมจ: " .. GameConfig.FormatNumber(dmg)
 	rbLabel.Text = "จุติ: " .. tostring(State.Rebirths or 0)
+
+	refreshWarpPortals()
 
 	if forgeModal.Visible then
 		rebuildForgeUI()

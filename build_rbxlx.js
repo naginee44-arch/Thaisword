@@ -1,6 +1,7 @@
 // build_rbxlx.js
-// สร้างไฟล์แมพ Roblox Studio (.rbxlx) แนวไทยครบชุด:
-// ลานกลาง (ศาลาไทย + โรงตีดาบ + ซุ้มเปิดผอบเครื่องราง + หุ่นซ้อม 5 ขั้น) + 5 โซนมอนสเตอร์ไทย + โค้ด Luau ทั้งหมด
+// สร้างไฟล์แมพ Roblox Studio (.rbxlx) แนวไทยบรรยากาศกลางคืนครบชุด:
+// ลานกลางหมู่บ้านไทยกลางคืน (บ้านเรือนไทยใต้ถุนสูง 5 หลัง + ศาลาไทย + สระบัวเรืองแสง + โคมไฟ/หิ่งห้อย
+// + โรงตีดาบ + ซุ้มเปิดผอบเครื่องราง + หุ่นซ้อม 5 ขั้น + ซุ้มวาร์ปด่าน 1-5 แบบเช็กพลัง) + 5 โซนมอนสเตอร์ไทย + โค้ด Luau ทั้งหมด
 
 const fs = require("fs");
 const path = require("path");
@@ -40,16 +41,37 @@ const MAT = {
   Water: 1568,
 };
 
-function cframeXml(x, y, z, rotYDeg = 0) {
-  const rad = (rotYDeg * Math.PI) / 180;
+function cframeXml(x, y, z, rotYDeg = 0, rotXDeg = 0, rotZDeg = 0) {
+  const ry = (rotYDeg * Math.PI) / 180;
+  const rx = (rotXDeg * Math.PI) / 180;
+  const rz = (rotZDeg * Math.PI) / 180;
+  const cy = Math.cos(ry), sy = Math.sin(ry);
+  const cx = Math.cos(rx), sx = Math.sin(rx);
+  const cz = Math.cos(rz), sz = Math.sin(rz);
+
+  const r00 = cy * cz + sy * sx * sz;
+  const r01 = -cy * sz + sy * sx * cz;
+  const r02 = sy * cx;
+  const r10 = cx * sz;
+  const r11 = cx * cz;
+  const r12 = -sx;
+  const r20 = -sy * cz + cy * sx * sz;
+  const r21 = sy * sz + cy * sx * cz;
+  const r22 = cy * cx;
+
+  return `<CoordinateFrame name="CFrame">
+    <X>${x.toFixed(4)}</X><Y>${y.toFixed(4)}</Y><Z>${z.toFixed(4)}</Z>
+    <R00>${r00.toFixed(6)}</R00><R01>${r01.toFixed(6)}</R01><R02>${r02.toFixed(6)}</R02>
+    <R10>${r10.toFixed(6)}</R10><R11>${r11.toFixed(6)}</R11><R12>${r12.toFixed(6)}</R12>
+    <R20>${r20.toFixed(6)}</R20><R21>${r21.toFixed(6)}</R21><R22>${r22.toFixed(6)}</R22>
+  </CoordinateFrame>`;
+}
+
+function localToWorld(cx, cy, cz, yawDeg, lx, ly, lz) {
+  const rad = (yawDeg * Math.PI) / 180;
   const c = Math.cos(rad);
   const s = Math.sin(rad);
-  return `<CoordinateFrame name="CFrame">
-    <X>${x}</X><Y>${y}</Y><Z>${z}</Z>
-    <R00>${c.toFixed(6)}</R00><R01>0</R01><R02>${s.toFixed(6)}</R02>
-    <R10>0</R10><R11>1</R11><R12>0</R12>
-    <R20>${(-s).toFixed(6)}</R20><R21>0</R21><R22>${c.toFixed(6)}</R22>
-  </CoordinateFrame>`;
+  return [cx + lx * c + lz * s, cy + ly, cz - lx * s + lz * c];
 }
 
 function partXml({
@@ -60,6 +82,8 @@ function partXml({
   color = [180, 180, 180],
   material = MAT.SmoothPlastic,
   rotY = 0,
+  rotX = 0,
+  rotZ = 0,
   transparency = 0,
   canCollide = true,
   shape = 1, // 0=Ball, 1=Block, 2=Cylinder
@@ -70,7 +94,7 @@ function partXml({
       <string name="Name">${escapeXml(name)}</string>
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">${canCollide ? "true" : "false"}</bool>
-      ${cframeXml(pos[0], pos[1], pos[2], rotY)}
+      ${cframeXml(pos[0], pos[1], pos[2], rotY, rotX, rotZ)}
       <Vector3 name="size"><X>${size[0]}</X><Y>${size[1]}</Y><Z>${size[2]}</Z></Vector3>
       <Color3uint8 name="Color3uint8">${color3uint8(color[0], color[1], color[2])}</Color3uint8>
       <token name="Material">${material}</token>
@@ -83,7 +107,7 @@ function partXml({
   </Item>`;
 }
 
-function pointLightXml(color = [255, 215, 130], brightness = 2.2, range = 28) {
+function pointLightXml(color = [255, 200, 110], brightness = 2.2, range = 28) {
   return `<Item class="PointLight" referent="${nextRef()}">
     <Properties>
       <string name="Name">PointLight</string>
@@ -94,25 +118,42 @@ function pointLightXml(color = [255, 215, 130], brightness = 2.2, range = 28) {
   </Item>`;
 }
 
-function promptXml(name, actionText, objectText) {
+function fireflyEmitterXml(rate = 10) {
+  return `<Item class="ParticleEmitter" referent="${nextRef()}">
+    <Properties>
+      <string name="Name">Fireflies</string>
+      <ColorSequence name="Color">0 1 0.92 0.45 0 1 0.62 1 0.45 0 </ColorSequence>
+      <NumberSequence name="Size">0 0.25 0 0.5 0.38 0 1 0 0 </NumberSequence>
+      <NumberSequence name="Transparency">0 1 0 0.25 0.1 0 0.75 0.1 0 1 1 0 </NumberSequence>
+      <NumberRange name="Lifetime">3 6 </NumberRange>
+      <float name="Rate">${rate}</float>
+      <NumberRange name="Speed">0.5 1.8 </NumberRange>
+      <Vector2 name="SpreadAngle"><X>180</X><Y>180</Y></Vector2>
+      <float name="LightEmission">1</float>
+      <float name="LightInfluence">0</float>
+    </Properties>
+  </Item>`;
+}
+
+function promptXml(name, actionText, objectText, maxDist = 14) {
   return `<Item class="ProximityPrompt" referent="${nextRef()}">
     <Properties>
       <string name="Name">${escapeXml(name)}</string>
       <string name="ActionText">${escapeXml(actionText)}</string>
       <string name="ObjectText">${escapeXml(objectText)}</string>
-      <float name="MaxActivationDistance">14</float>
+      <float name="MaxActivationDistance">${maxDist}</float>
       <float name="HoldDuration">0</float>
     </Properties>
   </Item>`;
 }
 
-function billboardXml(titleText, subText = "", offsetY = 5, titleColor = [255, 225, 110]) {
+function billboardXml(titleText, subText = "", offsetY = 5, titleColor = [255, 225, 110], name = "SignBillboard", width = 240, height = 66) {
   return `<Item class="BillboardGui" referent="${nextRef()}">
     <Properties>
-      <string name="Name">SignBillboard</string>
+      <string name="Name">${escapeXml(name)}</string>
       <bool name="AlwaysOnTop">true</bool>
-      <float name="MaxDistance">110</float>
-      <UDim2 name="Size"><XS>0</XS><XO>230</XO><YS>0</YS><YO>62</YO></UDim2>
+      <float name="MaxDistance">120</float>
+      <UDim2 name="Size"><XS>0</XS><XO>${width}</XO><YS>0</YS><YO>${height}</YO></UDim2>
       <Vector3 name="StudsOffset"><X>0</X><Y>${offsetY}</Y><Z>0</Z></Vector3>
     </Properties>
     <Item class="TextLabel" referent="${nextRef()}">
@@ -122,7 +163,7 @@ function billboardXml(titleText, subText = "", offsetY = 5, titleColor = [255, 2
         <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>0.55</YS><YO>0</YO></UDim2>
         <string name="Text">${escapeXml(titleText)}</string>
         <Color3 name="TextColor3"><R>${(titleColor[0] / 255).toFixed(3)}</R><G>${(titleColor[1] / 255).toFixed(3)}</G><B>${(titleColor[2] / 255).toFixed(3)}</B></Color3>
-        <float name="TextStrokeTransparency">0.15</float>
+        <float name="TextStrokeTransparency">0.12</float>
         <bool name="TextScaled">true</bool>
         <token name="Font">26</token>
       </Properties>
@@ -136,8 +177,8 @@ function billboardXml(titleText, subText = "", offsetY = 5, titleColor = [255, 2
         <UDim2 name="Position"><XS>0</XS><XO>0</XO><YS>0.55</YS><YO>0</YO></UDim2>
         <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>0.45</YS><YO>0</YO></UDim2>
         <string name="Text">${escapeXml(subText)}</string>
-        <Color3 name="TextColor3"><R>1</R><G>1</G><B>1</B></Color3>
-        <float name="TextStrokeTransparency">0.2</float>
+        <Color3 name="TextColor3"><R>1</R><G>0.96</G><B>0.86</B></Color3>
+        <float name="TextStrokeTransparency">0.18</float>
         <bool name="TextScaled">true</bool>
         <token name="Font">25</token>
       </Properties>
@@ -161,30 +202,173 @@ function folderXml(name, children) {
   </Item>`;
 }
 
-// ศาลาไทย (หลังคาซ้อน 2 ชั้น + ช่อฟ้าสีทอง + เสาไม้สัก + โคมไฟ)
-function buildThaiSala(name, cx, cy, cz, scale = 1, roofColor = [155, 32, 32], signTitle = "", signSub = "") {
+// โคมไฟเสาไม้แบบไทยกลางคืน
+function buildStreetLantern(cx, cz, height = 10, lightColor = [255, 195, 95]) {
+  return modelXml(
+    "ThaiLanternPost",
+    [
+      partXml({ name: "Base", pos: [cx, 0.5, cz], size: [2.2, 1.0, 2.2], color: [72, 64, 62], material: MAT.Cobblestone }),
+      partXml({ name: "Post", pos: [cx, height * 0.5, cz], size: [0.65, height, 0.65], color: [86, 46, 26], material: MAT.Wood }),
+      partXml({ name: "CrossArm", pos: [cx, height - 0.6, cz], size: [2.2, 0.35, 0.35], color: [232, 185, 62], material: MAT.Metal }),
+      partXml({ name: "Cap", pos: [cx, height + 0.5, cz], size: [2.0, 0.45, 2.0], color: [148, 32, 32], material: MAT.Slate }),
+      partXml({
+        name: "LanternGlow",
+        pos: [cx, height - 1.35, cz],
+        size: [1.3, 1.6, 1.3],
+        color: lightColor,
+        material: MAT.Neon,
+        canCollide: false,
+        children: pointLightXml(lightColor, 2.2, 34),
+      }),
+    ].join("\n")
+  );
+}
+
+// บ้านเรือนไทยใต้ถุนสูง (หลังคาทรงจั่วสูง + กาแล/ช่อฟ้าทอง + ชานเรือน + บันไดไม้ + หน้าต่างไฟอุ่น + โคมไฟแขวน)
+function buildThaiHouse(name, cx, cz, rotY = 0, scale = 1.0) {
   const parts = [];
-  // ฐานยกพื้น
+  const s = scale;
+  const addLocal = (opts, lx, ly, lz, lRotX = 0, lRotY = 0, lRotZ = 0) => {
+    const pos = localToWorld(cx, 0, cz, rotY, lx * s, ly * s, lz * s);
+    parts.push(
+      partXml({
+        ...opts,
+        pos,
+        size: opts.size.map((v) => v * s),
+        rotY: rotY + lRotY,
+        rotX: lRotX,
+        rotZ: lRotZ,
+      })
+    );
+  };
+
+  // เสาเรือนใต้ถุนสูง (8 ต้น)
+  for (const px of [-8.5, -3.0, 3.0, 8.5]) {
+    for (const pz of [-5.5, 4.5]) {
+      addLocal({ name: "StiltPillar", size: [1.1, 6.2, 1.1], color: [76, 42, 24], material: MAT.Wood }, px, 3.1, pz);
+      addLocal({ name: "PillarFoot", size: [1.7, 0.7, 1.7], color: [96, 92, 90], material: MAT.Cobblestone }, px, 0.35, pz);
+    }
+  }
+  // คานใต้ถุน
+  addLocal({ name: "BeamFront", size: [18.5, 0.7, 0.8], color: [68, 36, 20], material: MAT.Wood }, 0, 5.8, 4.5);
+  addLocal({ name: "BeamBack", size: [18.5, 0.7, 0.8], color: [68, 36, 20], material: MAT.Wood }, 0, 5.8, -5.5);
+
+  // พื้นเรือน + ชานเรือนด้านหน้า
+  addLocal({ name: "MainFloor", size: [19.5, 0.65, 11.5], color: [112, 66, 36], material: MAT.WoodPlanks }, 0, 6.4, -0.5);
+  addLocal({ name: "VerandaFloor", size: [18.5, 0.55, 5.2], color: [124, 74, 40], material: MAT.WoodPlanks }, 0, 6.35, 7.6);
+  // เสารับชานเรือน
+  for (const vx of [-8.2, 8.2]) {
+    addLocal({ name: "VerandaStilt", size: [0.95, 6.1, 0.95], color: [76, 42, 24], material: MAT.Wood }, vx, 3.05, 9.5);
+  }
+  // ราวระเบียงชานเรือน (เว้นช่องบันไดตรงกลาง)
+  addLocal({ name: "RailLeft", size: [6.4, 0.35, 0.35], color: [94, 52, 28], material: MAT.Wood }, -5.8, 8.6, 10.0);
+  addLocal({ name: "RailRight", size: [6.4, 0.35, 0.35], color: [94, 52, 28], material: MAT.Wood }, 5.8, 8.6, 10.0);
+  addLocal({ name: "RailSideL", size: [0.35, 0.35, 5.0], color: [94, 52, 28], material: MAT.Wood }, -9.0, 8.6, 7.6);
+  addLocal({ name: "RailSideR", size: [0.35, 0.35, 5.0], color: [94, 52, 28], material: MAT.Wood }, 9.0, 8.6, 7.6);
+
+  // บันไดไม้ขึ้นชานเรือน (5 ขั้น)
+  for (let i = 0; i < 5; i++) {
+    addLocal(
+      { name: `Stair_${i + 1}`, size: [4.6, 0.45, 1.3], color: [118, 70, 38], material: MAT.WoodPlanks },
+      0,
+      1.1 + i * 1.1,
+      14.2 - i * 0.95
+    );
+  }
+  // ราวบันไดซ้าย-ขวา
+  for (const sx of [-2.4, 2.4]) {
+    addLocal({ name: "StairRail", size: [0.35, 0.45, 6.8], color: [88, 48, 26], material: MAT.Wood }, sx, 4.6, 12.2, 42, 0, 0);
+  }
+
+  // ตัวเรือน (ฝาปะกนไม้สักสีเข้มอบอุ่น)
+  addLocal({ name: "HouseBody", size: [17.4, 7.6, 10.2], color: [96, 52, 28], material: MAT.Wood }, 0, 10.5, -0.5);
+  // ขอบไม้สักคาดเอว/ขอบบน
+  addLocal({ name: "WallTrimMid", size: [17.8, 0.45, 10.6], color: [64, 34, 18], material: MAT.Wood }, 0, 9.6, -0.5);
+  addLocal({ name: "WallTrimTop", size: [18.0, 0.55, 10.8], color: [224, 178, 56], material: MAT.Metal }, 0, 14.3, -0.5);
+
+  // ประตูเรือนไทยตรงกลาง + แสงอุ่นจากข้างใน
+  addLocal({ name: "DoorFrame", size: [3.6, 5.6, 0.45], color: [62, 32, 16], material: MAT.Wood }, 0, 9.5, 4.65);
+  addLocal(
+    {
+      name: "DoorGlow",
+      size: [2.7, 4.8, 0.25],
+      color: [255, 198, 96],
+      material: MAT.Neon,
+      children: pointLightXml([255, 190, 95], 1.6, 26),
+    },
+    0,
+    9.5,
+    4.72
+  );
+
+  // หน้าต่างเรืองแสงสีทองอุ่น (หน้า 2 บาน, ข้างซ้าย-ขวา, หลัง 2 บาน)
+  for (const wx of [-5.2, 5.2]) {
+    addLocal({ name: "WinFrameF", size: [2.8, 3.2, 0.45], color: [62, 32, 16], material: MAT.Wood }, wx, 10.8, 4.65);
+    addLocal({ name: "WinGlowF", size: [2.1, 2.5, 0.25], color: [255, 204, 102], material: MAT.Neon }, wx, 10.8, 4.74);
+    addLocal({ name: "WinFrameB", size: [2.8, 3.2, 0.45], color: [62, 32, 16], material: MAT.Wood }, wx, 10.8, -5.65);
+    addLocal({ name: "WinGlowB", size: [2.1, 2.5, 0.25], color: [255, 196, 92], material: MAT.Neon }, wx, 10.8, -5.74);
+  }
+  for (const sx of [-1, 1]) {
+    addLocal({ name: "WinFrameS", size: [0.45, 3.2, 2.8], color: [62, 32, 16], material: MAT.Wood }, sx * 8.75, 10.8, -0.5);
+    addLocal({ name: "WinGlowS", size: [0.25, 2.5, 2.1], color: [255, 204, 102], material: MAT.Neon }, sx * 8.84, 10.8, -0.5);
+  }
+
+  // หลังคาทรงจั่วสูงแบบเรือนไทย (ลาดชัน 42 องศา ซ้าย-ขวา)
+  addLocal({ name: "RoofSlopeFront", size: [22.4, 0.75, 10.6], color: [138, 34, 30], material: MAT.Slate }, 0, 17.6, 3.2, 42, 0, 0);
+  addLocal({ name: "RoofSlopeBack", size: [22.4, 0.75, 10.6], color: [138, 34, 30], material: MAT.Slate }, 0, 17.6, -4.2, -42, 0, 0);
+  // สันหลังคาสีทอง
+  addLocal({ name: "RoofRidge", size: [23.2, 0.9, 1.1], color: [242, 194, 58], material: MAT.Metal }, 0, 21.1, -0.5);
+  // หน้าจั่วไม้สักปิดหัว-ท้าย
+  addLocal({ name: "GableLeft", size: [0.6, 6.2, 8.8], color: [84, 44, 24], material: MAT.Wood }, -8.9, 17.2, -0.5);
+  addLocal({ name: "GableRight", size: [0.6, 6.2, 8.8], color: [84, 44, 24], material: MAT.Wood }, 8.9, 17.2, -0.5);
+  // ปั้นลม / กาแล / ช่อฟ้าสีทองปลายจั่วทั้งสองด้าน
+  for (const gx of [-11.3, 11.3]) {
+    addLocal({ name: "ChofaLeft", size: [0.55, 3.8, 0.55], color: [255, 212, 68], material: MAT.Neon }, gx, 22.4, -0.5, 0, 0, gx < 0 ? 18 : -18);
+    addLocal({ name: "BargeboardF", size: [0.5, 0.7, 11.0], color: [242, 194, 58], material: MAT.Metal }, gx, 17.7, 3.2, 42, 0, 0);
+    addLocal({ name: "BargeboardB", size: [0.5, 0.7, 11.0], color: [242, 194, 58], material: MAT.Metal }, gx, 17.7, -4.2, -42, 0, 0);
+  }
+
+  // โคมไฟแขวนหน้าชานเรือน 2 ดวง (แสงอบอุ่นกลางคืน)
+  for (const lx of [-6.8, 6.8]) {
+    addLocal(
+      {
+        name: "EaveLantern",
+        size: [1.1, 1.5, 1.1],
+        color: [255, 185, 85],
+        material: MAT.Neon,
+        canCollide: false,
+        children: pointLightXml([255, 185, 85], 1.8, 28),
+      },
+      lx,
+      12.8,
+      7.4
+    );
+  }
+
+  return modelXml(name, parts.join("\n"));
+}
+
+// ศาลาไทย (หลังคาซ้อน 2 ชั้น + ช่อฟ้าสีทอง + เสาไม้สัก + โคมไฟแขวน 4 มุม)
+function buildThaiSala(name, cx, cy, cz, scale = 1, roofColor = [148, 30, 30], signTitle = "", signSub = "") {
+  const parts = [];
   parts.push(
     partXml({
       name: "Platform",
       pos: [cx, cy + 0.75 * scale, cz],
       size: [18 * scale, 1.5 * scale, 18 * scale],
-      color: [215, 198, 165],
+      color: [162, 148, 128],
       material: MAT.Cobblestone,
     })
   );
-  // พื้นไม้สัก
   parts.push(
     partXml({
       name: "Floor",
       pos: [cx, cy + 1.65 * scale, cz],
       size: [16 * scale, 0.35 * scale, 16 * scale],
-      color: [122, 74, 42],
+      color: [110, 64, 36],
       material: MAT.WoodPlanks,
     })
   );
-  // เสา 4 มุม
   const off = 6.8 * scale;
   for (const sx of [-1, 1]) {
     for (const sz of [-1, 1]) {
@@ -193,7 +377,7 @@ function buildThaiSala(name, cx, cy, cz, scale = 1, roofColor = [155, 32, 32], s
           name: "Pillar",
           pos: [cx + sx * off, cy + 7.2 * scale, cz + sz * off],
           size: [1.2 * scale, 11 * scale, 1.2 * scale],
-          color: [110, 56, 32],
+          color: [104, 48, 28],
           material: MAT.Wood,
         })
       );
@@ -201,125 +385,182 @@ function buildThaiSala(name, cx, cy, cz, scale = 1, roofColor = [155, 32, 32], s
         partXml({
           name: "PillarGoldCap",
           pos: [cx + sx * off, cy + 12.6 * scale, cz + sz * off],
-          size: [1.6 * scale, 0.7 * scale, 1.6 * scale],
+          size: [1.65 * scale, 0.75 * scale, 1.65 * scale],
           color: [242, 196, 58],
           material: MAT.Metal,
         })
       );
+      // โคมไฟแขวนมุมศาลา
+      parts.push(
+        partXml({
+          name: "CornerLantern",
+          pos: [cx + sx * (off + 1.2 * scale), cy + 11.4 * scale, cz + sz * (off + 1.2 * scale)],
+          size: [0.95 * scale, 1.35 * scale, 0.95 * scale],
+          color: [255, 195, 92],
+          material: MAT.Neon,
+          canCollide: false,
+          children: sx === 1 && sz === 1 ? pointLightXml([255, 195, 100], 2.0, 36) : "",
+        })
+      );
     }
   }
-  // หลังคาชั้นที่ 1
+  // หลังคาชั้นที่ 1 + ขอบทอง + ชั้นที่ 2
   parts.push(
     partXml({
       name: "RoofLower",
       pos: [cx, cy + 13.5 * scale, cz],
-      size: [21 * scale, 1.2 * scale, 21 * scale],
+      size: [21.5 * scale, 1.25 * scale, 21.5 * scale],
       color: roofColor,
       material: MAT.Slate,
     })
   );
-  // ขอบทองชั้นที่ 1
   parts.push(
     partXml({
       name: "RoofTrim1",
-      pos: [cx, cy + 14.3 * scale, cz],
-      size: [18.5 * scale, 0.6 * scale, 18.5 * scale],
+      pos: [cx, cy + 14.35 * scale, cz],
+      size: [19 * scale, 0.6 * scale, 19 * scale],
       color: [242, 196, 58],
       material: MAT.Metal,
     })
   );
-  // หลังคาชั้นที่ 2
   parts.push(
     partXml({
       name: "RoofUpper",
-      pos: [cx, cy + 16.0 * scale, cz],
-      size: [14 * scale, 2.8 * scale, 14 * scale],
+      pos: [cx, cy + 16.1 * scale, cz],
+      size: [14.2 * scale, 2.9 * scale, 14.2 * scale],
       color: roofColor,
       material: MAT.Slate,
     })
   );
-  // ยอดมณฑป/ช่อฟ้าสีทอง
   parts.push(
     partXml({
       name: "ThaiSpire",
-      pos: [cx, cy + 19.2 * scale, cz],
-      size: [2.2 * scale, 4.4 * scale, 2.2 * scale],
+      pos: [cx, cy + 19.6 * scale, cz],
+      size: [2.2 * scale, 4.8 * scale, 2.2 * scale],
       color: [255, 215, 65],
       material: MAT.Neon,
       children:
-        pointLightXml([255, 225, 130], 2.5, 42) +
-        (signTitle ? billboardXml(signTitle, signSub, 4.5) : ""),
+        pointLightXml([255, 215, 120], 2.8, 48) +
+        (signTitle ? billboardXml(signTitle, signSub, 4.8) : ""),
     })
   );
   return modelXml(name, parts.join("\n"));
 }
 
-// ซุ้มประตูทางเข้าโซน (Thai Gateway)
-function buildGateway(name, cx, cz, rotY, title, sub, glowColor) {
+// สระบัวกลางคืนเรืองแสง + หิ่งห้อย
+function buildLotusPond(name, cx, cz, width = 18, depth = 14) {
   const parts = [];
-  const rad = (rotY * Math.PI) / 180;
-  const dx = Math.cos(rad) * 9;
-  const dz = -Math.sin(rad) * 9;
-
-  for (const s of [-1, 1]) {
-    parts.push(
-      partXml({
-        name: "GatePillar",
-        pos: [cx + s * dx, 8, cz + s * dz],
-        size: [2.6, 16, 2.6],
-        color: [165, 42, 38],
-        material: MAT.Brick,
-        rotY,
-      })
-    );
-    parts.push(
-      partXml({
-        name: "GateCap",
-        pos: [cx + s * dx, 16.8, cz + s * dz],
-        size: [3.4, 1.8, 3.4],
-        color: [245, 200, 62],
-        material: MAT.Metal,
-        rotY,
-      })
-    );
-  }
+  // ขอบสระหิน
+  parts.push(partXml({ name: "PondRim", pos: [cx, 0.2, cz], size: [width + 2, 0.6, depth + 2], color: [112, 104, 96], material: MAT.Cobblestone }));
+  // น้ำกลางคืนสีครามเข้ม
   parts.push(
     partXml({
-      name: "GateBeam",
-      pos: [cx, 15.6, cz],
-      size: [22, 2.4, 3.2],
-      color: [145, 32, 32],
-      material: MAT.Wood,
-      rotY,
-      children: billboardXml(title, sub, 4.5, glowColor),
-    })
-  );
-  parts.push(
-    partXml({
-      name: "GateRoof",
-      pos: [cx, 18.0, cz],
-      size: [24, 1.8, 4.5],
-      color: [245, 200, 62],
-      material: MAT.Metal,
-      rotY,
-    })
-  );
-  parts.push(
-    partXml({
-      name: "GateLight",
-      pos: [cx, 13.5, cz],
-      size: [14, 0.5, 0.5],
-      color: glowColor,
-      material: MAT.Neon,
+      name: "PondWater",
+      pos: [cx, 0.35, cz],
+      size: [width, 0.45, depth],
+      color: [24, 62, 92],
+      material: MAT.SmoothPlastic,
+      transparency: 0.25,
       canCollide: false,
-      rotY,
-      children: pointLightXml(glowColor, 2.0, 26),
+      children: fireflyEmitterXml(12),
     })
   );
+  // ใบบัว + ดอกบัวเรืองแสง
+  const lotuses = [
+    [-4.2, -2.5, [255, 130, 195]],
+    [3.8, -2.2, [255, 210, 95]],
+    [-1.2, 2.6, [255, 145, 205]],
+    [4.6, 2.8, [255, 130, 195]],
+    [-5.0, 1.8, [255, 210, 95]],
+  ];
+  lotuses.forEach(([ox, oz, col], idx) => {
+    parts.push(
+      partXml({
+        name: `LilyPad_${idx + 1}`,
+        pos: [cx + ox, 0.62, cz + oz],
+        size: [2.4, 0.14, 2.4],
+        color: [38, 118, 56],
+        material: MAT.Grass,
+        canCollide: false,
+      })
+    );
+    parts.push(
+      partXml({
+        name: `LotusFlower_${idx + 1}`,
+        pos: [cx + ox, 0.92, cz + oz],
+        size: [0.95, 0.75, 0.95],
+        color: col,
+        material: MAT.Neon,
+        shape: 0,
+        canCollide: false,
+        children: idx === 1 ? pointLightXml(col, 1.5, 22) : "",
+      })
+    );
+  });
   return modelXml(name, parts.join("\n"));
 }
 
-// ต้นไม้ / ไผ่ประดับ
+// ซุ้มประตูวาร์ปด่าน 1-5 (เดินเข้าหรือกด E เพื่อวาร์ป, เช็กพลังที่เซิร์ฟเวอร์ + อัปเดตสีสถานะบนไคลเอนต์)
+function buildWarpPortal(zoneId, cx, cz, title, subText, portalColor) {
+  const parts = [];
+  // แท่นฐานซุ้มวาร์ป
+  parts.push(partXml({ name: "PortalBase", pos: [cx, 0.4, cz], size: [14, 0.8, 6.5], color: [76, 70, 82], material: MAT.Cobblestone }));
+  parts.push(partXml({ name: "PortalFloorRune", pos: [cx, 0.85, cz], size: [10.5, 0.15, 4.2], color: portalColor, material: MAT.Neon, canCollide: false }));
+
+  // เสาซุ้มทรงไทยซ้าย-ขวา
+  for (const sx of [-5.8, 5.8]) {
+    parts.push(partXml({ name: "ArchPillar", pos: [cx + sx, 6.5, cz], size: [1.8, 12.2, 1.8], color: [132, 34, 34], material: MAT.Brick }));
+    parts.push(partXml({ name: "ArchGoldCap", pos: [cx + sx, 13.0, cz], size: [2.4, 1.1, 2.4], color: [242, 196, 58], material: MAT.Metal }));
+  }
+  // คานและหลังคาซุ้มทรงไทย
+  parts.push(partXml({ name: "ArchBeam", pos: [cx, 13.2, cz], size: [15.0, 1.8, 2.6], color: [118, 28, 28], material: MAT.Wood }));
+  parts.push(partXml({ name: "ArchRoof", pos: [cx, 14.8, cz], size: [16.5, 1.2, 3.6], color: [242, 196, 58], material: MAT.Metal }));
+  parts.push(partXml({ name: "ArchSpire", pos: [cx, 16.6, cz], size: [1.4, 2.6, 1.4], color: [255, 215, 72], material: MAT.Neon }));
+
+  // ม่านพลังวาร์ปตรงกลาง (เดินทะลุเพื่อวาร์ป หรือกด E)
+  parts.push(
+    partXml({
+      name: "PortalCore",
+      pos: [cx, 6.8, cz],
+      size: [9.4, 11.4, 1.1],
+      color: portalColor,
+      material: MAT.Neon,
+      transparency: 0.28,
+      canCollide: false,
+      children:
+        pointLightXml(portalColor, 2.6, 30) +
+        promptXml(`WarpPortalPrompt_${zoneId}`, `วาร์ปไปด่าน ${zoneId}`, title, 12) +
+        billboardXml(title, subText, 6.4, portalColor, "PortalSign", 270, 74),
+    })
+  );
+
+  return modelXml(`Portal_Zone${zoneId}`, parts.join("\n"));
+}
+
+// แท่นวาร์ปกลับหมู่บ้านในแต่ละโซนมอนสเตอร์
+function buildReturnPortal(zoneId, cx, cz) {
+  return modelXml(
+    `ReturnHub_Zone${zoneId}`,
+    [
+      partXml({ name: "Base", pos: [cx, 0.4, cz], size: [7, 0.8, 7], color: [88, 76, 62], material: MAT.Cobblestone }),
+      partXml({
+        name: "ReturnCore",
+        pos: [cx, 4.4, cz],
+        size: [4.8, 7.2, 1.0],
+        color: [255, 212, 85],
+        material: MAT.Neon,
+        transparency: 0.3,
+        canCollide: false,
+        children:
+          pointLightXml([255, 212, 95], 2.0, 24) +
+          promptXml("ReturnHubPrompt", "วาร์ปกลับลานกลางหมู่บ้าน", "ประตูกลับหมู่บ้านไทย", 12) +
+          billboardXml("กลับลานกลางหมู่บ้าน", "เดินเข้าหรือกด [E]", 4.6, [255, 224, 110]),
+      }),
+    ].join("\n")
+  );
+}
+
+// ต้นไม้ / ไผ่ประดับกลางคืน
 function buildTree(cx, cz, trunkColor, leafColor, height = 14, radius = 6) {
   return modelXml(
     "Tree",
@@ -344,72 +585,18 @@ function buildTree(cx, cz, trunkColor, leafColor, height = 14, radius = 6) {
 // สร้างหุ่นซ้อม 5 ขั้นในฐานกลาง
 function buildTrainingDummies() {
   const dummies = [
-    {
-      tier: 1,
-      name: "หุ่นฟางพันเชือก (ขั้น 1)",
-      sub: "พลัง 0+ | +5 พลัง/ครั้ง",
-      z: -26,
-      bodyColor: [214, 182, 96],
-      mat: MAT.WoodPlanks,
-      glow: false,
-    },
-    {
-      tier: 2,
-      name: "ต้นกล้วยซ้อมมวยไทย (ขั้น 2)",
-      sub: "พลัง 120+ | +22 พลัง/ครั้ง",
-      z: -13,
-      bodyColor: [78, 178, 72],
-      mat: MAT.Grass,
-      glow: false,
-    },
-    {
-      tier: 3,
-      name: "หุ่นไม้กลึงไม้สัก (ขั้น 3)",
-      sub: "พลัง 800+ | +95 พลัง/ครั้ง",
-      z: 0,
-      bodyColor: [132, 76, 40],
-      mat: MAT.Wood,
-      glow: false,
-    },
-    {
-      tier: 4,
-      name: "เสาหินลงอักขระ (ขั้น 4)",
-      sub: "พลัง 4.5K+ | +420 พลัง/ครั้ง",
-      z: 13,
-      bodyColor: [115, 118, 132],
-      mat: MAT.Slate,
-      glow: true,
-      glowColor: [130, 175, 255],
-    },
-    {
-      tier: 5,
-      name: "ศิลาทองคำ / หุ่นเหล็กไหล (ขั้น 5)",
-      sub: "พลัง 25K+ | +2.2K พลัง/ครั้ง",
-      z: 26,
-      bodyColor: [255, 208, 62],
-      mat: MAT.Neon,
-      glow: true,
-      glowColor: [255, 215, 70],
-    },
+    { tier: 1, name: "หุ่นฟางพันเชือก (ขั้น 1)", sub: "พลัง 0+ | +5 พลัง/ครั้ง", z: -26, bodyColor: [214, 182, 96], mat: MAT.WoodPlanks, glow: false },
+    { tier: 2, name: "ต้นกล้วยซ้อมมวยไทย (ขั้น 2)", sub: "พลัง 120+ | +22 พลัง/ครั้ง", z: -13, bodyColor: [78, 178, 72], mat: MAT.Grass, glow: false },
+    { tier: 3, name: "หุ่นไม้กลึงไม้สัก (ขั้น 3)", sub: "พลัง 800+ | +95 พลัง/ครั้ง", z: 0, bodyColor: [132, 76, 40], mat: MAT.Wood, glow: false },
+    { tier: 4, name: "เสาหินลงอักขระ (ขั้น 4)", sub: "พลัง 4.5K+ | +420 พลัง/ครั้ง", z: 13, bodyColor: [115, 118, 132], mat: MAT.Slate, glow: true, glowColor: [130, 175, 255] },
+    { tier: 5, name: "ศิลาทองคำ / หุ่นเหล็กไหล (ขั้น 5)", sub: "พลัง 25K+ | +2.2K พลัง/ครั้ง", z: 26, bodyColor: [255, 208, 62], mat: MAT.Neon, glow: true, glowColor: [255, 215, 70] },
   ];
 
   const items = dummies.map((d) => {
     const x = 38;
     const parts = [
-      partXml({
-        name: "Pedestal",
-        pos: [x, 0.75, d.z],
-        size: [6, 1.5, 6],
-        color: [98, 64, 38],
-        material: MAT.Wood,
-      }),
-      partXml({
-        name: "Post",
-        pos: [x, 2.5, d.z],
-        size: [0.9, 2.2, 0.9],
-        color: [85, 55, 32],
-        material: MAT.Wood,
-      }),
+      partXml({ name: "Pedestal", pos: [x, 0.75, d.z], size: [6, 1.5, 6], color: [98, 64, 38], material: MAT.Wood }),
+      partXml({ name: "Post", pos: [x, 2.5, d.z], size: [0.9, 2.2, 0.9], color: [85, 55, 32], material: MAT.Wood }),
       partXml({
         name: "Torso",
         pos: [x, 5.2, d.z],
@@ -418,23 +605,10 @@ function buildTrainingDummies() {
         material: d.mat,
         children:
           billboardXml(d.name, d.sub, 4.4, d.glow ? d.glowColor : [255, 235, 140]) +
-          (d.glow ? pointLightXml(d.glowColor, 1.8, 14) : ""),
+          (d.glow ? pointLightXml(d.glowColor, 1.8, 16) : ""),
       }),
-      partXml({
-        name: "Arms",
-        pos: [x, 5.6, d.z],
-        size: [0.7, 0.7, 5.2],
-        color: d.bodyColor,
-        material: d.mat,
-      }),
-      partXml({
-        name: "Head",
-        pos: [x, 7.9, d.z],
-        size: [1.7, 1.7, 1.7],
-        color: d.bodyColor,
-        material: d.mat,
-        shape: 0,
-      }),
+      partXml({ name: "Arms", pos: [x, 5.6, d.z], size: [0.7, 0.7, 5.2], color: d.bodyColor, material: d.mat }),
+      partXml({ name: "Head", pos: [x, 7.9, d.z], size: [1.7, 1.7, 1.7], color: d.bodyColor, material: d.mat, shape: 0 }),
     ];
     return modelXml(`Dummy_${d.tier}`, parts.join("\n"));
   });
@@ -442,38 +616,60 @@ function buildTrainingDummies() {
   return folderXml("TrainingDummies", items.join("\n"));
 }
 
-// สร้างแมพตรงกลาง (Hub)
+// สร้างกำแพงแก้วรอบหมู่บ้านไทย
+function buildPerimeterWall() {
+  const parts = [];
+  const R = 84;
+  // กำแพง 4 ด้าน
+  parts.push(partXml({ name: "WallNorth", pos: [0, 2.2, -R], size: [R * 2, 4.4, 2.2], color: [198, 188, 170], material: MAT.Concrete }));
+  parts.push(partXml({ name: "WallSouth", pos: [0, 2.2, R], size: [R * 2, 4.4, 2.2], color: [198, 188, 170], material: MAT.Concrete }));
+  parts.push(partXml({ name: "WallWest", pos: [-R, 2.2, 0], size: [2.2, 4.4, R * 2], color: [198, 188, 170], material: MAT.Concrete }));
+  parts.push(partXml({ name: "WallEast", pos: [R, 2.2, 0], size: [2.2, 4.4, R * 2], color: [198, 188, 170], material: MAT.Concrete }));
+  // เสาหัวเม็ดทองตามแนวกำแพง
+  for (let i = -84; i <= 84; i += 28) {
+    for (const [px, pz] of [[i, -R], [i, R], [-R, i], [R, i]]) {
+      parts.push(partXml({ name: "WallPost", pos: [px, 3.2, pz], size: [3.2, 6.4, 3.2], color: [212, 200, 178], material: MAT.Concrete }));
+      parts.push(partXml({ name: "LotusFinial", pos: [px, 7.1, pz], size: [1.5, 1.8, 1.5], color: [245, 200, 62], material: MAT.Metal, shape: 0 }));
+    }
+  }
+  return folderXml("VillageWall", parts.join("\n"));
+}
+
+// สร้างแมพตรงกลาง (Hub บรรยากาศกลางคืนไทย ๆ + บ้านเรือนไทย + ซุ้มวาร์ป 5 ด่าน)
 function buildHub() {
   const items = [];
 
-  // พื้นลานกลางสไตล์วัด/หมู่บ้านไทย
-  items.push(
-    partXml({
-      name: "HubGround",
-      pos: [0, -1, 0],
-      size: [130, 2, 130],
-      color: [204, 186, 148],
-      material: MAT.Cobblestone,
-    })
-  );
-  // ขอบทองรอบลาน
-  items.push(
-    partXml({
-      name: "HubInnerRing",
-      pos: [0, 0.08, 0],
-      size: [54, 0.2, 54],
-      color: [168, 52, 42],
-      material: MAT.Brick,
-    })
-  );
+  // พื้นหญ้ากลางคืนรอบนอก + ลานหินกลางหมู่บ้าน
+  items.push(partXml({ name: "HubOuterGrass", pos: [0, -1.8, 0], size: [220, 1.6, 220], color: [34, 64, 42], material: MAT.Grass }));
+  items.push(partXml({ name: "HubGround", pos: [0, -1, 0], size: [170, 2, 170], color: [72, 68, 80], material: MAT.Cobblestone }));
 
-  // จุดเกิดผู้เล่น
+  // ลานวงในสไตล์วัด/หมู่บ้านไทย (ขอบทอง + อิฐแดงเข้ม)
+  items.push(partXml({ name: "HubInnerGoldBorder", pos: [0, 0.05, -4], size: [48, 0.14, 48], color: [228, 182, 58], material: MAT.Metal }));
+  items.push(partXml({ name: "HubInnerRing", pos: [0, 0.1, -4], size: [45, 0.2, 45], color: [128, 36, 36], material: MAT.Brick }));
+
+  // ทางเดินหินเชื่อมจุดสำคัญ
+  items.push(partXml({ name: "PathNorthSouth", pos: [0, 0.06, -10], size: [12, 0.18, 108], color: [112, 102, 92], material: MAT.Slate }));
+  items.push(partXml({ name: "PathEastWest", pos: [0, 0.06, 0], size: [108, 0.18, 10], color: [112, 102, 92], material: MAT.Slate }));
+  // พื้นลานซุ้มประตูวาร์ป 5 ด่าน (ฝั่งทิศเหนือ)
+  items.push(
+    partXml({
+      name: "PortalPlazaFloor",
+      pos: [0, 0.12, -58],
+      size: [116, 0.25, 22],
+      color: [54, 52, 68],
+      material: MAT.Slate,
+      children: billboardXml("ซุ้มประตูวาร์ป 5 ด่าน", "ด่าน 1 เข้าได้ทันที | ด่าน 2-5 ปลดล็อกเมื่อพลังถึง!", 14, [255, 224, 105]),
+    })
+  );
+  items.push(partXml({ name: "PortalPlazaTrim", pos: [0, 0.16, -47], size: [116, 0.2, 1.0], color: [242, 196, 58], material: MAT.Metal }));
+
+  // จุดเกิดผู้เล่น (หันหน้าเข้าศาลาไทยและซุ้มวาร์ป 5 ด่าน)
   items.push(`<Item class="SpawnLocation" referent="${nextRef()}">
     <Properties>
       <string name="Name">HubSpawn</string>
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
-      ${cframeXml(0, 0.5, 22)}
+      ${cframeXml(0, 0.5, 22, 0)}
       <Vector3 name="size"><X>10</X><Y>1</Y><Z>10</Z></Vector3>
       <Color3uint8 name="Color3uint8">${color3uint8(245, 200, 62)}</Color3uint8>
       <token name="Material">${MAT.SmoothPlastic}</token>
@@ -489,27 +685,37 @@ function buildHub() {
       0,
       0,
       -4,
-      1.1,
-      [158, 30, 30],
-      "ลานกลางหมู่บ้านไทย (Safe Zone)",
-      "ฟันหุ่นซ้อม -> ตีดาบ/อัปเกรด -> ลงฟาร์ม 5 โซน"
+      1.05,
+      [148, 28, 28],
+      "หมู่บ้านไทยยามราตรี (Safe Zone)",
+      "ฟันหุ่นเพิ่มพลัง -> ตีดาบ -> เดินเข้าซุ้มวาร์ปด่าน 1-5"
     )
   );
+
+  // บ้านเรือนไทยใต้ถุนสูง 5 หลังล้อมหมู่บ้าน
+  items.push(buildThaiHouse("ThaiHouse_South", 0, 62, 180, 1.05));
+  items.push(buildThaiHouse("ThaiHouse_SouthWest", -48, 56, 155, 0.95));
+  items.push(buildThaiHouse("ThaiHouse_SouthEast", 48, 56, -155, 0.95));
+  items.push(buildThaiHouse("ThaiHouse_West", -70, 2, 90, 0.92));
+  items.push(buildThaiHouse("ThaiHouse_East", 68, 0, -90, 0.92));
+
+  // สระบัวกลางคืนเรืองแสง 2 ฝั่งทางเข้า
+  items.push(buildLotusPond("LotusPond_Left", -19, 34, 18, 14));
+  items.push(buildLotusPond("LotusPond_Right", 19, 34, 18, 14));
 
   // โรงตีดาบและร้านอัปเกรด (ฝั่งตะวันตกของ Hub)
   items.push(
     buildThaiSala(
       "ThaiForgeShop",
-      -40,
+      -44,
       0,
       -12,
-      0.85,
-      [175, 65, 25],
+      0.82,
+      [168, 62, 24],
       "โรงตีดาบ & ร้านค้าไทย",
       "กด [E] อัปเกรดอาวุธ ชุดเกราะ รองเท้า จุติ"
     )
   );
-  // แท่นโต้ตอบโรงตีดาบ + ProximityPrompt
   items.push(
     partXml({
       name: "ForgeAnvilPad",
@@ -518,7 +724,7 @@ function buildHub() {
       color: [255, 130, 40],
       material: MAT.Neon,
       children:
-        pointLightXml([255, 145, 50], 2.5, 20) +
+        pointLightXml([255, 145, 50], 2.5, 22) +
         promptXml("ForgePrompt", "เปิดโรงตีดาบ / ร้านค้า", "ช่างตีดาบไทย"),
     })
   );
@@ -527,11 +733,11 @@ function buildHub() {
   items.push(
     buildThaiSala(
       "AmuletGachaShrine",
-      -40,
+      -44,
       0,
       18,
-      0.78,
-      [98, 42, 145],
+      0.76,
+      [96, 40, 145],
       "ซุ้มเปิดผอบเครื่องรางไทย",
       "กด [E] สุ่ม กุมารทอง / นางกวัก / พญาครุฑ"
     )
@@ -544,7 +750,7 @@ function buildHub() {
       color: [205, 110, 255],
       material: MAT.Neon,
       children:
-        pointLightXml([205, 115, 255], 2.4, 20) +
+        pointLightXml([205, 115, 255], 2.4, 22) +
         promptXml("GachaPrompt", "เปิดผอบสุ่มเครื่องราง (500 เหรียญ)", "ผอบอาคม"),
     })
   );
@@ -555,72 +761,95 @@ function buildHub() {
       name: "TrainingGround",
       pos: [38, 0.1, 0],
       size: [20, 0.25, 66],
-      color: [148, 108, 66],
+      color: [122, 82, 48],
       material: MAT.WoodPlanks,
-      children: billboardXml("ลานซ้อมฟันดาบ 5 ขั้น", "ฟันหุ่นเพื่อเพิ่มพลังปลดล็อกโซน!", 9, [110, 235, 255]),
+      children: billboardXml("ลานซ้อมฟันดาบ 5 ขั้น", "ฟันหุ่นเพิ่มพลังเพื่อปลดล็อกวาร์ปด่าน 2-5!", 9, [110, 235, 255]),
     })
   );
 
-  // สะพานเชื่อมจากลานกลางไปยัง 5 โซนมอนสเตอร์
-  // เหนือ -> โซน 1
-  items.push(partXml({ name: "Bridge_Zone1", pos: [0, -0.5, -92], size: [18, 1, 60], color: [135, 88, 48], material: MAT.WoodPlanks }));
-  // ตะวันตก -> โซน 2
-  items.push(partXml({ name: "Bridge_Zone2", pos: [-92, -0.5, 0], size: [60, 1, 18], color: [105, 96, 102], material: MAT.Cobblestone }));
-  // ใต้ -> โซน 3
-  items.push(partXml({ name: "Bridge_Zone3", pos: [0, -0.5, 92], size: [18, 1, 60], color: [122, 92, 56], material: MAT.WoodPlanks }));
-  // ตะวันออก -> โซน 4
-  items.push(partXml({ name: "Bridge_Zone4", pos: [92, -0.5, 0], size: [60, 1, 18], color: [92, 72, 68], material: MAT.Slate }));
-  // เฉียงตะวันออกเฉียงเหนือ -> โซน 5 ป่าหิมพานต์
-  items.push(partXml({ name: "Bridge_Zone5", pos: [92, -0.5, -92], size: [18, 1, 95], color: [228, 188, 72], material: MAT.SmoothPlastic, rotY: 45 }));
+  // ซุ้มประตูวาร์ปด่าน 1 - 5 เรียงสวยงามทางทิศเหนือของลานกลาง
+  const portalConfigs = [
+    { id: 1, x: -44, title: "ด่าน 1: ป่าชานหมู่บ้าน", sub: "ปลดล็อกแล้ว! | บอส: เสือสมิง", color: [95, 235, 125] },
+    { id: 2, x: -22, title: "ด่าน 2: ป่าช้าและวัดร้าง", sub: "ต้องใช้พลัง 300+ | บอส: ผีเปรต", color: [185, 125, 255] },
+    { id: 3, x: 0, title: "ด่าน 3: ลุ่มน้ำโขงและหนองน้ำ", sub: "ต้องใช้พลัง 2.2K+ | บอส: พญาชาละวัน", color: [75, 215, 255] },
+    { id: 4, x: 22, title: "ด่าน 4: ถ้ำลับและหุบเขาอาถรรพ์", sub: "ต้องใช้พลัง 12K+ | บอส: ยักษ์วัดแจ้ง", color: [255, 125, 65] },
+    { id: 5, x: 44, title: "ด่าน 5: ป่าหิมพานต์", sub: "ต้องใช้พลัง 75K+ | พญานาค & พญาครุฑ", color: [255, 215, 65] },
+  ];
+  const portalModels = portalConfigs.map((p) => buildWarpPortal(p.id, p.x, -58, p.title, p.sub, p.color));
+  items.push(folderXml("WarpPortals", portalModels.join("\n")));
 
-  // ซุ้มประตูทางออก 5 โซน
-  items.push(buildGateway("Gate_Zone1", 0, -64, 0, "โซน 1: ป่าชานหมู่บ้าน", "ปลดล็อกเริ่มต้น | บอส: เสือสมิง", [105, 235, 115]));
-  items.push(buildGateway("Gate_Zone2", -64, 0, 90, "โซน 2: ป่าช้าและวัดร้าง", "พลัง 300+ | บอส: ผีเปรต", [185, 125, 255]));
-  items.push(buildGateway("Gate_Zone3", 0, 64, 0, "โซน 3: ลุ่มน้ำโขงและหนองน้ำ", "พลัง 2.2K+ | บอส: พญาชาละวัน", [85, 215, 255]));
-  items.push(buildGateway("Gate_Zone4", 64, 0, 90, "โซน 4: ถ้ำลับและหุบเขาอาถรรพ์", "พลัง 12K+ | บอส: ยักษ์วัดแจ้ง", [255, 125, 65]));
-  items.push(buildGateway("Gate_Zone5", 52, -52, 45, "โซน 5: ป่าหิมพานต์ (End-Game)", "พลัง 75K+ | พญานาค & พญาครุฑ", [255, 215, 65]));
+  // โคมไฟเสาไม้ไทยเรียงตามทางเดินและรอบลานกลาง
+  const lanternCoords = [
+    [-9, 18], [9, 18],
+    [-9, 36], [9, 36],
+    [-26, -24], [24, -24],
+    [-26, 20], [24, 20],
+    [-55, -45], [-33, -45], [-11, -45], [11, -45], [33, -45], [55, -45],
+    [-26, 48], [26, 48],
+  ];
+  items.push(folderXml("NightLanterns", lanternCoords.map(([lx, lz]) => buildStreetLantern(lx, lz)).join("\n")));
+
+  // ต้นไม้บรรยากาศกลางคืนประดับมุมหมู่บ้าน
+  const hubTrees = [
+    [-72, -70], [-66, -34], [72, -70], [66, -34],
+    [-74, 42], [-74, 72], [74, 42], [74, 72],
+    [-26, 68], [26, 68],
+  ];
+  items.push(
+    folderXml(
+      "VillageTrees",
+      hubTrees.map(([tx, tz]) => buildTree(tx, tz, [74, 48, 30], [32, 82, 46], 15, 8)).join("\n")
+    )
+  );
+
+  // กำแพงแก้วล้อมหมู่บ้าน
+  items.push(buildPerimeterWall());
 
   return folderXml("Hub", items.join("\n"));
 }
 
-// สร้าง 5 โซนมอนสเตอร์
+// สร้าง 5 โซนมอนสเตอร์ (พร้อมประตูวาร์ปกลับหมู่บ้านทุกด่าน)
 function buildZones() {
   const items = [];
 
   // โซน 1: ป่าชานหมู่บ้าน (Z = -180)
-  items.push(partXml({ name: "Zone1_Ground", pos: [0, -1, -180], size: [120, 2, 120], color: [76, 138, 62], material: MAT.Grass }));
+  items.push(partXml({ name: "Zone1_Ground", pos: [0, -1, -180], size: [120, 2, 120], color: [52, 96, 48], material: MAT.Grass }));
+  items.push(buildReturnPortal(1, 14, -125));
   for (const [tx, tz] of [[-46, -145], [46, -145], [-48, -215], [48, -215], [-25, -225], [25, -225]]) {
-    items.push(buildTree(tx, tz, [105, 72, 42], [52, 148, 58], 14, 8));
+    items.push(buildTree(tx, tz, [82, 54, 34], [38, 102, 46], 14, 8));
   }
 
   // โซน 2: ป่าช้าและวัดร้าง (X = -185)
-  items.push(partXml({ name: "Zone2_Ground", pos: [-185, -1, 0], size: [120, 2, 120], color: [68, 72, 64], material: MAT.Slate }));
-  // เจดีย์เก่าประดับวัดร้าง
-  items.push(partXml({ name: "OldChediBase", pos: [-222, 6, -34], size: [14, 12, 14], color: [132, 124, 114], material: MAT.Brick }));
-  items.push(partXml({ name: "OldChediTop", pos: [-222, 16, -34], size: [8, 10, 8], color: [148, 138, 126], material: MAT.Brick }));
+  items.push(partXml({ name: "Zone2_Ground", pos: [-185, -1, 0], size: [120, 2, 120], color: [58, 60, 56], material: MAT.Slate }));
+  items.push(buildReturnPortal(2, -125, 14));
+  items.push(partXml({ name: "OldChediBase", pos: [-222, 6, -34], size: [14, 12, 14], color: [112, 106, 98], material: MAT.Brick }));
+  items.push(partXml({ name: "OldChediTop", pos: [-222, 16, -34], size: [8, 10, 8], color: [126, 118, 108], material: MAT.Brick }));
   for (const [tx, tz] of [[-150, -45], [-150, 45], [-220, 42]]) {
-    items.push(buildTree(tx, tz, [64, 54, 48], [58, 78, 62], 15, 7));
+    items.push(buildTree(tx, tz, [54, 46, 42], [46, 62, 50], 15, 7));
   }
 
   // โซน 3: ลุ่มน้ำโขงและหนองน้ำ (Z = 185)
-  items.push(partXml({ name: "Zone3_Ground", pos: [0, -1, 185], size: [120, 2, 120], color: [52, 125, 138], material: MAT.Sand }));
-  items.push(partXml({ name: "Zone3_Water", pos: [0, -0.2, 185], size: [108, 0.4, 108], color: [48, 162, 188], material: MAT.SmoothPlastic, transparency: 0.35, canCollide: false }));
+  items.push(partXml({ name: "Zone3_Ground", pos: [0, -1, 185], size: [120, 2, 120], color: [42, 92, 106], material: MAT.Sand }));
+  items.push(partXml({ name: "Zone3_Water", pos: [0, -0.2, 185], size: [108, 0.4, 108], color: [36, 128, 152], material: MAT.SmoothPlastic, transparency: 0.35, canCollide: false }));
+  items.push(buildReturnPortal(3, 14, 125));
   for (const [tx, tz] of [[-46, 150], [46, 150], [-48, 222], [48, 222]]) {
-    items.push(buildTree(tx, tz, [92, 68, 42], [42, 138, 92], 13, 8));
+    items.push(buildTree(tx, tz, [74, 54, 34], [32, 96, 68], 13, 8));
   }
 
   // โซน 4: ถ้ำลับและหุบเขาอาถรรพ์ (X = 185)
-  items.push(partXml({ name: "Zone4_Ground", pos: [185, -1, 0], size: [120, 2, 120], color: [62, 46, 48], material: MAT.Slate }));
+  items.push(partXml({ name: "Zone4_Ground", pos: [185, -1, 0], size: [120, 2, 120], color: [52, 38, 42], material: MAT.Slate }));
+  items.push(buildReturnPortal(4, 125, 14));
   for (const [px, pz] of [[148, -42], [148, 42], [225, -42], [225, 42]]) {
-    items.push(partXml({ name: "CavePillar", pos: [px, 12, pz], size: [8, 24, 8], color: [78, 54, 52], material: MAT.Slate }));
-    items.push(partXml({ name: "Brazier", pos: [px, 24.8, pz], size: [4, 2, 4], color: [255, 95, 35], material: MAT.Neon, children: pointLightXml([255, 110, 45], 2.5, 32) }));
+    items.push(partXml({ name: "CavePillar", pos: [px, 12, pz], size: [8, 24, 8], color: [72, 50, 48], material: MAT.Slate }));
+    items.push(partXml({ name: "Brazier", pos: [px, 24.8, pz], size: [4, 2, 4], color: [255, 95, 35], material: MAT.Neon, children: pointLightXml([255, 110, 45], 2.5, 34) }));
   }
 
   // โซน 5: ป่าหิมพานต์ (X = 185, Z = -185)
-  items.push(partXml({ name: "Zone5_Ground", pos: [185, -1, -185], size: [130, 2, 130], color: [195, 152, 58], material: MAT.Cobblestone }));
+  items.push(partXml({ name: "Zone5_Ground", pos: [185, -1, -185], size: [130, 2, 130], color: [168, 130, 52], material: MAT.Cobblestone }));
   items.push(partXml({ name: "Zone5_MagicCore", pos: [185, 0.1, -185], size: [42, 0.25, 42], color: [255, 210, 75], material: MAT.Neon, transparency: 0.45, canCollide: false }));
+  items.push(buildReturnPortal(5, 135, -122));
   for (const [tx, tz] of [[140, -140], [230, -140], [140, -230], [230, -230]]) {
-    items.push(buildTree(tx, tz, [225, 180, 62], [255, 120, 155], 17, 10));
+    items.push(buildTree(tx, tz, [205, 162, 58], [245, 115, 152], 17, 10));
   }
 
   return folderXml("MonsterZones", items.join("\n"));
@@ -659,12 +888,43 @@ function buildRbxlx() {
   <Item class="Lighting" referent="${nextRef()}">
     <Properties>
       <string name="Name">Lighting</string>
-      <float name="ClockTime">16.6</float>
-      <float name="Brightness">2.1</float>
-      <Color3 name="Ambient"><R>0.48</R><G>0.42</G><B>0.38</B></Color3>
-      <Color3 name="OutdoorAmbient"><R>0.55</R><G>0.48</G><B>0.42</B></Color3>
+      <float name="ClockTime">20.8</float>
+      <float name="Brightness">1.65</float>
+      <Color3 name="Ambient"><R>0.16</R><G>0.16</G><B>0.24</B></Color3>
+      <Color3 name="OutdoorAmbient"><R>0.20</R><G>0.22</G><B>0.34</B></Color3>
+      <Color3 name="FogColor"><R>0.07</R><G>0.08</G><B>0.16</B></Color3>
+      <float name="FogStart">150</float>
+      <float name="FogEnd">580</float>
       <bool name="GlobalShadows">true</bool>
     </Properties>
+    <Item class="Sky" referent="${nextRef()}">
+      <Properties>
+        <string name="Name">ThaiNightSky</string>
+        <bool name="CelestialBodiesShown">true</bool>
+        <int name="StarCount">3500</int>
+        <float name="MoonAngularSize">18</float>
+      </Properties>
+    </Item>
+    <Item class="Atmosphere" referent="${nextRef()}">
+      <Properties>
+        <string name="Name">NightAtmosphere</string>
+        <float name="Density">0.24</float>
+        <float name="Offset">0.15</float>
+        <Color3 name="Color"><R>0.14</R><G>0.16</G><B>0.28</B></Color3>
+        <Color3 name="Decay"><R>0.08</R><G>0.09</G><B>0.16</B></Color3>
+        <float name="Glare">0.12</float>
+        <float name="Haze">1.1</float>
+      </Properties>
+    </Item>
+    <Item class="BloomEffect" referent="${nextRef()}">
+      <Properties>
+        <string name="Name">LanternBloom</string>
+        <bool name="Enabled">true</bool>
+        <float name="Intensity">0.55</float>
+        <float name="Size">24</float>
+        <float name="Threshold">1.05</float>
+      </Properties>
+    </Item>
   </Item>
   <Item class="ReplicatedStorage" referent="${nextRef()}">
     <Properties><string name="Name">ReplicatedStorage</string></Properties>
@@ -689,4 +949,3 @@ function buildRbxlx() {
 }
 
 buildRbxlx();
-

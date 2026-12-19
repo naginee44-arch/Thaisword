@@ -603,7 +603,46 @@ for _, zoneCfg in ipairs(GameConfig.Zones) do
 	end
 end
 
--- เชื่อมต่อ ProximityPrompt ที่โรงตีดาบ / ซุ้มเปิดผอบ และตั้งค่าหุ่นซ้อมในฐานกลาง
+local PortalTouchDebounce = {}
+
+local function warpPlayerToHub(player)
+	local char = player.Character
+	local hrp = char and char:FindFirstChild("HumanoidRootPart")
+	if hrp then
+		hrp.CFrame = CFrame.new(GameConfig.HubSpawn)
+		CombatFeedback:FireClient(player, { notice = "วาร์ปกลับลานกลางหมู่บ้านไทยแล้ว" })
+		return true
+	end
+	return false
+end
+
+local function tryWarpPlayerToZone(player, zoneId)
+	local data = PlayerData[player.UserId]
+	local zoneCfg = zoneId and GameConfig.Zones[zoneId]
+	if not data or not zoneCfg then
+		return false
+	end
+	if data.Power < zoneCfg.RequiredPower then
+		CombatFeedback:FireClient(player, {
+			notice = "ล็อก! ด่าน " .. tostring(zoneCfg.Id) .. " (" .. zoneCfg.Name .. ") ต้องใช้พลังอย่างน้อย "
+				.. GameConfig.FormatNumber(zoneCfg.RequiredPower)
+				.. " (ตอนนี้มี " .. GameConfig.FormatNumber(data.Power) .. ")",
+		})
+		return false
+	end
+	local char = player.Character
+	local hrp = char and char:FindFirstChild("HumanoidRootPart")
+	if hrp then
+		hrp.CFrame = CFrame.new(zoneCfg.WarpPosition)
+		CombatFeedback:FireClient(player, {
+			notice = "วาร์ปไปยังด่าน " .. tostring(zoneCfg.Id) .. ": " .. zoneCfg.Name .. " แล้ว!",
+		})
+		return true
+	end
+	return false
+end
+
+-- เชื่อมต่อ ProximityPrompt ที่โรงตีดาบ / ซุ้มเปิดผอบ / ซุ้มประตูวาร์ป 5 ด่าน และตั้งค่าหุ่นซ้อมในฐานกลาง
 task.spawn(function()
 	local hub = workspace:WaitForChild("Hub", 10)
 	if hub then
@@ -617,7 +656,64 @@ task.spawn(function()
 					desc.Triggered:Connect(function(player)
 						OpenGacha:FireClient(player)
 					end)
+				else
+					local zoneStr = string.match(desc.Name, "^WarpPortalPrompt_(%d+)$")
+					if zoneStr then
+						local zId = tonumber(zoneStr)
+						desc.Triggered:Connect(function(player)
+							tryWarpPlayerToZone(player, zId)
+						end)
+					end
 				end
+			end
+		end
+
+		local portalsFolder = hub:FindFirstChild("WarpPortals")
+		if portalsFolder then
+			for _, zoneCfg in ipairs(GameConfig.Zones) do
+				local portalModel = portalsFolder:FindFirstChild("Portal_Zone" .. tostring(zoneCfg.Id))
+				local core = portalModel and portalModel:FindFirstChild("PortalCore")
+				if core and core:IsA("BasePart") then
+					local zId = zoneCfg.Id
+					core.Touched:Connect(function(hit)
+						local char = hit and hit.Parent
+						local player = char and Players:GetPlayerFromCharacter(char)
+						if not player then
+							return
+						end
+						local now = os.clock()
+						if (PortalTouchDebounce[player.UserId] or 0) > now then
+							return
+						end
+						PortalTouchDebounce[player.UserId] = now + 1.4
+						tryWarpPlayerToZone(player, zId)
+					end)
+				end
+			end
+		end
+	end
+
+	local zonesFolder = workspace:FindFirstChild("MonsterZones")
+	if zonesFolder then
+		for _, desc in ipairs(zonesFolder:GetDescendants()) do
+			if desc:IsA("ProximityPrompt") and desc.Name == "ReturnHubPrompt" then
+				desc.Triggered:Connect(function(player)
+					warpPlayerToHub(player)
+				end)
+			elseif desc:IsA("BasePart") and desc.Name == "ReturnCore" then
+				desc.Touched:Connect(function(hit)
+					local char = hit and hit.Parent
+					local player = char and Players:GetPlayerFromCharacter(char)
+					if not player then
+						return
+					end
+					local now = os.clock()
+					if (PortalTouchDebounce[player.UserId] or 0) > now then
+						return
+					end
+					PortalTouchDebounce[player.UserId] = now + 1.4
+					warpPlayerToHub(player)
+				end)
 			end
 		end
 	end
@@ -1084,31 +1180,11 @@ ActionRequest.OnServerEvent:Connect(function(player, payload)
 		})
 
 	elseif action == "WarpHub" then
-		local char = player.Character
-		local hrp = char and char:FindFirstChild("HumanoidRootPart")
-		if hrp then
-			hrp.CFrame = CFrame.new(GameConfig.HubSpawn)
-			CombatFeedback:FireClient(player, { notice = "วาร์ปกลับลานกลางหมู่บ้านแล้ว" })
-		end
+		warpPlayerToHub(player)
 
 	elseif action == "WarpZone" then
 		local zoneId = tonumber(payload.id)
-		local zoneCfg = zoneId and GameConfig.Zones[zoneId]
-		if not zoneCfg then
-			return
-		end
-		if data.Power < zoneCfg.RequiredPower then
-			CombatFeedback:FireClient(player, {
-				notice = "โซน " .. zoneCfg.Name .. " ต้องใช้พลังอย่างน้อย " .. GameConfig.FormatNumber(zoneCfg.RequiredPower),
-			})
-			return
-		end
-		local char = player.Character
-		local hrp = char and char:FindFirstChild("HumanoidRootPart")
-		if hrp then
-			hrp.CFrame = CFrame.new(zoneCfg.WarpPosition)
-			CombatFeedback:FireClient(player, { notice = "วาร์ปไปยัง " .. zoneCfg.Name .. " แล้ว!" })
-		end
+		tryWarpPlayerToZone(player, zoneId)
 
 	elseif action == "BuyPass" then
 		local key = tostring(payload.key or "")

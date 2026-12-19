@@ -1,0 +1,961 @@
+-- GameConfig.luau (ReplicatedStorage.GameConfig)
+-- ชุดข้อมูลเกม Roblox Simulator / Auto-Battle RPG แนวไทย (ครบ 10 อาวุธ, 7 ชุดเกราะ, 7 รองเท้า, 5 โซน+บอส, 5 หุ่นซ้อม, ระบบเปิดผอบเครื่องราง & จุติ)
+
+local GameConfig = {}
+
+GameConfig.HubSpawn = Vector3.new(0, 5, 22)
+GameConfig.ForgePosition = Vector3.new(-36, 5, 0)
+GameConfig.TrainingPosition = Vector3.new(28, 5, 0)
+
+-- ============================================================================
+-- 1. อาวุธไทย ๆ 10 ขั้น (Common -> Mythic)
+-- ============================================================================
+GameConfig.Swords = {
+	{
+		Id = 1,
+		Tier = "Common",
+		Name = "ดาบไม้ซ้อม",
+		Description = "ดาบไม้ขัดเรียบธรรมดา พลังโจมตีพื้นฐาน",
+		Cost = 0,
+		DamageMultiplier = 1,
+		AttackBonus = 0,
+		SpeedBonus = 0,
+		CritChance = 0.05,
+		Hits = 1,
+		AoERadius = 0,
+		GhostBonus = 0,
+		PoisonDPS = 0,
+		BladeColor = Color3.fromRGB(168, 122, 74),
+		HiltColor = Color3.fromRGB(92, 60, 32),
+		GuardColor = Color3.fromRGB(122, 84, 48),
+		Material = Enum.Material.Wood,
+		BladeLength = 3.3,
+		WeaponStyle = "Sword",
+	},
+	{
+		Id = 2,
+		Tier = "Common",
+		Name = "มีดพร้า / ดาบปลายตัด",
+		Description = "มีดเหล็กชาวบ้าน ด้ามไม้พันเชือก (+5% โจมตี)",
+		Cost = 120,
+		DamageMultiplier = 2.2,
+		AttackBonus = 0.05,
+		SpeedBonus = 0,
+		CritChance = 0.05,
+		Hits = 1,
+		AoERadius = 0,
+		GhostBonus = 0,
+		PoisonDPS = 0,
+		BladeColor = Color3.fromRGB(148, 154, 162),
+		HiltColor = Color3.fromRGB(108, 74, 42),
+		GuardColor = Color3.fromRGB(185, 165, 118),
+		Material = Enum.Material.Metal,
+		BladeLength = 3.1,
+		WeaponStyle = "Cleaver",
+	},
+	{
+		Id = 3,
+		Tier = "Uncommon",
+		Name = "ดาบเมือง (ดาบล้านนา)",
+		Description = "ดาบโค้งปลายแหลม ฟักไม้สวยงาม (ตีไวขึ้น +12%)",
+		Cost = 550,
+		DamageMultiplier = 4.8,
+		AttackBonus = 0.08,
+		SpeedBonus = 0.12,
+		CritChance = 0.08,
+		Hits = 1,
+		AoERadius = 0,
+		GhostBonus = 0,
+		PoisonDPS = 0,
+		BladeColor = Color3.fromRGB(205, 212, 222),
+		HiltColor = Color3.fromRGB(128, 32, 32),
+		GuardColor = Color3.fromRGB(224, 178, 66),
+		Material = Enum.Material.Metal,
+		BladeLength = 3.9,
+		WeaponStyle = "Sword",
+	},
+	{
+		Id = 4,
+		Tier = "Uncommon",
+		Name = "ง้าว (ของ้าว)",
+		Description = "ด้ามยาว ใบดาบโค้งใหญ่ (กวาดมอน AoE รอบเป้าหมาย)",
+		Cost = 1800,
+		DamageMultiplier = 9.5,
+		AttackBonus = 0.1,
+		SpeedBonus = 0,
+		CritChance = 0.08,
+		Hits = 1,
+		AoERadius = 12,
+		GhostBonus = 0,
+		PoisonDPS = 0,
+		BladeColor = Color3.fromRGB(190, 198, 210),
+		HiltColor = Color3.fromRGB(98, 52, 28),
+		GuardColor = Color3.fromRGB(222, 175, 58),
+		Material = Enum.Material.Metal,
+		BladeLength = 5.4,
+		WeaponStyle = "Polearm",
+	},
+	{
+		Id = 5,
+		Tier = "Rare",
+		Name = "ดาบคู่ (เพลงดาบไทย)",
+		Description = "ถือสองมือ ด้ามพันสายสิญจน์ (คอมโบ 2 ฮิตต่อครั้ง!)",
+		Cost = 6500,
+		DamageMultiplier = 18,
+		AttackBonus = 0.12,
+		SpeedBonus = 0.15,
+		CritChance = 0.1,
+		Hits = 2,
+		AoERadius = 0,
+		GhostBonus = 0,
+		PoisonDPS = 0,
+		BladeColor = Color3.fromRGB(220, 228, 238),
+		HiltColor = Color3.fromRGB(240, 235, 215),
+		GuardColor = Color3.fromRGB(228, 185, 72),
+		Material = Enum.Material.Metal,
+		BladeLength = 3.7,
+		WeaponStyle = "Dual",
+	},
+	{
+		Id = 6,
+		Tier = "Rare",
+		Name = "ตรีศูล (สามง่าม)",
+		Description = "หอกสามง่ามทองเหลือง มีแสงวิบวับ (+15% โอกาสคริติคอล)",
+		Cost = 22000,
+		DamageMultiplier = 42,
+		AttackBonus = 0.15,
+		SpeedBonus = 0.08,
+		CritChance = 0.25,
+		Hits = 1,
+		AoERadius = 8,
+		GhostBonus = 0,
+		PoisonDPS = 0,
+		BladeColor = Color3.fromRGB(245, 205, 78),
+		HiltColor = Color3.fromRGB(155, 112, 32),
+		GuardColor = Color3.fromRGB(255, 225, 110),
+		Material = Enum.Material.Neon,
+		Glow = true,
+		GlowColor = Color3.fromRGB(255, 215, 85),
+		BladeLength = 5.2,
+		WeaponStyle = "Trident",
+	},
+	{
+		Id = 7,
+		Tier = "Epic",
+		Name = "ดาบฟ้าฟื้น",
+		Description = "ดาบสีเงินอมดำ ไอหมอกม่วง-น้ำเงิน (ปล่อยคลื่นดาบ AoE!)",
+		Cost = 75000,
+		DamageMultiplier = 105,
+		AttackBonus = 0.25,
+		SpeedBonus = 0.15,
+		CritChance = 0.2,
+		Hits = 1,
+		AoERadius = 16,
+		GhostBonus = 0.25,
+		PoisonDPS = 0,
+		BladeColor = Color3.fromRGB(115, 145, 235),
+		HiltColor = Color3.fromRGB(32, 26, 62),
+		GuardColor = Color3.fromRGB(245, 205, 75),
+		Material = Enum.Material.Neon,
+		Glow = true,
+		GlowColor = Color3.fromRGB(130, 110, 255),
+		Particles = true,
+		BladeLength = 4.9,
+		WeaponStyle = "Sword",
+	},
+	{
+		Id = 8,
+		Tier = "Epic",
+		Name = "พระแสงขรรค์",
+		Description = "ดาบศักดิ์สิทธิ์สองคม ด้ามทองคำ (+60% ดาเมจใส่มอนประเภทผี!)",
+		Cost = 240000,
+		DamageMultiplier = 240,
+		AttackBonus = 0.3,
+		SpeedBonus = 0.18,
+		CritChance = 0.22,
+		Hits = 1,
+		AoERadius = 14,
+		GhostBonus = 0.6,
+		PoisonDPS = 0,
+		BladeColor = Color3.fromRGB(255, 235, 150),
+		HiltColor = Color3.fromRGB(210, 165, 42),
+		GuardColor = Color3.fromRGB(255, 80, 95),
+		Material = Enum.Material.Neon,
+		Glow = true,
+		GlowColor = Color3.fromRGB(255, 225, 110),
+		Particles = true,
+		BladeLength = 4.8,
+		WeaponStyle = "Sword",
+	},
+	{
+		Id = 9,
+		Tier = "Legendary",
+		Name = "กริชพญานาค",
+		Description = "ดาบคลื่นลายเกล็ดนาค ออร่าเขียว/ทอง (โจมตีติดพิษ DoT!)",
+		Cost = 850000,
+		DamageMultiplier = 620,
+		AttackBonus = 0.4,
+		SpeedBonus = 0.22,
+		CritChance = 0.28,
+		Hits = 2,
+		AoERadius = 16,
+		GhostBonus = 0.35,
+		PoisonDPS = 0.45, -- ติดพิษเพิ่ม 45% ของดาเมจต่อเนื่อง
+		BladeColor = Color3.fromRGB(58, 235, 140),
+		HiltColor = Color3.fromRGB(240, 195, 55),
+		GuardColor = Color3.fromRGB(255, 220, 85),
+		Material = Enum.Material.Neon,
+		Glow = true,
+		GlowColor = Color3.fromRGB(65, 255, 155),
+		Particles = true,
+		BladeLength = 4.2,
+		WeaponStyle = "Kris",
+	},
+	{
+		Id = 10,
+		Tier = "Mythic",
+		Name = "ดาบสุริยันจันทรา (ศาสตราเทวะ)",
+		Description = "ดาบทองคำเปลวเพลิง อักขระยันต์ลอย (ฟันคลื่นอักขระรอบทิศ!)",
+		Cost = 3200000,
+		DamageMultiplier = 1800,
+		AttackBonus = 0.6,
+		SpeedBonus = 0.28,
+		CritChance = 0.35,
+		Hits = 2,
+		AoERadius = 26,
+		GhostBonus = 0.75,
+		PoisonDPS = 0.5,
+		BladeColor = Color3.fromRGB(255, 215, 72),
+		HiltColor = Color3.fromRGB(190, 32, 32),
+		GuardColor = Color3.fromRGB(255, 242, 165),
+		Material = Enum.Material.Neon,
+		Glow = true,
+		GlowColor = Color3.fromRGB(255, 160, 45),
+		Particles = true,
+		BladeLength = 5.6,
+		WeaponStyle = "Sword",
+	},
+}
+
+-- ============================================================================
+-- 2. ชุดเกราะ / เสื้อผ้าไทย ๆ 7 ระดับ (เพิ่มพลังโจมตี + คูณเหรียญ/พลัง + ออร่า)
+-- ============================================================================
+GameConfig.Armors = {
+	{
+		Id = 1,
+		Name = "ชุดม่อฮ่อม / ผ้าขาวม้า",
+		Description = "ชุดชาวบ้านธรรมดา ใส่ผ้าขาวม้าคาดเอว",
+		Cost = 0,
+		DamageBonus = 0,
+		GoldMultiplier = 1.0,
+		PowerMultiplier = 1.0,
+		Color = Color3.fromRGB(52, 74, 118),
+		AccentColor = Color3.fromRGB(185, 52, 52),
+	},
+	{
+		Id = 2,
+		Name = "ชุดเสือป่า / เสื้อยันต์แดง",
+		Description = "เสื้อยันต์เกราะเพชร +25% โจมตี และ +20% พลังซ้อม",
+		Cost = 350,
+		DamageBonus = 0.25,
+		GoldMultiplier = 1.15,
+		PowerMultiplier = 1.2,
+		Color = Color3.fromRGB(165, 28, 28),
+		AccentColor = Color3.fromRGB(240, 200, 75),
+	},
+	{
+		Id = 3,
+		Name = "ชุดนักรบบางระจัน",
+		Description = "โจงกระเบนสีเข้ม ผ้าประเจียดโพกหัว (+65% โจมตี, x1.45 เหรียญ)",
+		Cost = 2200,
+		DamageBonus = 0.65,
+		GoldMultiplier = 1.45,
+		PowerMultiplier = 1.5,
+		Color = Color3.fromRGB(78, 42, 34),
+		AccentColor = Color3.fromRGB(210, 40, 40),
+	},
+	{
+		Id = 4,
+		Name = "ชุดเกราะหนัง / เกราะอกทองเหลือง",
+		Description = "เกราะทหารอยุธยาตอกหมุดทองเหลือง (+140% โจมตี, x1.9 เหรียญ)",
+		Cost = 14000,
+		DamageBonus = 1.4,
+		GoldMultiplier = 1.9,
+		PowerMultiplier = 2.0,
+		Color = Color3.fromRGB(122, 78, 40),
+		AccentColor = Color3.fromRGB(235, 190, 68),
+	},
+	{
+		Id = 5,
+		Name = "ชุดฤาษี / จอมขมังเวทลายเสือ",
+		Description = "ผ้าคลุมลายหนังเสือ ออร่าสายสิญจน์ (+280% โจมตี, x2.7 เหรียญ)",
+		Cost = 85000,
+		DamageBonus = 2.8,
+		GoldMultiplier = 2.7,
+		PowerMultiplier = 3.0,
+		Color = Color3.fromRGB(218, 128, 32),
+		AccentColor = Color3.fromRGB(255, 240, 175),
+		HasAura = true,
+	},
+	{
+		Id = 6,
+		Name = "ชุดราชปะแตนทอง / เกราะพระยา",
+		Description = "ชุดขุนนางไทยสีทองอร่าม ประดับทับทรวง (+550% โจมตี, x4 เหรียญ)",
+		Cost = 420000,
+		DamageBonus = 5.5,
+		GoldMultiplier = 4.0,
+		PowerMultiplier = 4.5,
+		Color = Color3.fromRGB(245, 205, 72),
+		AccentColor = Color3.fromRGB(255, 248, 220),
+		HasAura = true,
+	},
+	{
+		Id = 7,
+		Name = "ชุดเกราะทศกัณฐ์ / หนุมาน",
+		Description = "ชฎาและเกราะทองลายกนกเรืองแสง (+1200% โจมตี, x7 เหรียญ!)",
+		Cost = 2200000,
+		DamageBonus = 12.0,
+		GoldMultiplier = 7.0,
+		PowerMultiplier = 7.5,
+		Color = Color3.fromRGB(255, 192, 42),
+		AccentColor = Color3.fromRGB(255, 65, 35),
+		HasAura = true,
+		HasCrown = true,
+	},
+}
+
+-- ============================================================================
+-- 3. รองเท้า / สนับแข้ง 7 ระดับ (WalkSpeed สำหรับวิ่งฟาร์มอัตโนมัติ!)
+-- ============================================================================
+GameConfig.Boots = {
+	{
+		Id = 1,
+		Name = "เท้าเปล่า / รองเท้าสานหญ้า",
+		Description = "ความเร็วเริ่มต้น (WalkSpeed 16)",
+		Cost = 0,
+		WalkSpeed = 16,
+		TrailColor = nil,
+	},
+	{
+		Id = 2,
+		Name = "รองเท้าแตะช้างดาว",
+		Description = "ไอเทมมีมในตำนาน! วิ่งไวขึ้นเล็กน้อย (WalkSpeed 20)",
+		Cost = 180,
+		WalkSpeed = 20,
+		TrailColor = Color3.fromRGB(80, 165, 255),
+	},
+	{
+		Id = 3,
+		Name = "รองเท้าหนังวัวโบราณ",
+		Description = "รองเท้าทหารไทยยุคเก่า คล่องตัวขึ้น (WalkSpeed 25)",
+		Cost = 1200,
+		WalkSpeed = 25,
+		TrailColor = Color3.fromRGB(165, 112, 62),
+	},
+	{
+		Id = 4,
+		Name = "ผ้าพันแข้งลายเสือ (นักมวย)",
+		Description = "วิ่งไวขึ้น + เพิ่มความคล่องตัว (WalkSpeed 30)",
+		Cost = 8500,
+		WalkSpeed = 30,
+		TrailColor = Color3.fromRGB(238, 145, 38),
+	},
+	{
+		Id = 5,
+		Name = "เกือกทอง (รองเท้าขุนศึก)",
+		Description = "วิ่งไวมาก มีประกายทองตามหลัง (WalkSpeed 36)",
+		Cost = 55000,
+		WalkSpeed = 36,
+		TrailColor = Color3.fromRGB(255, 215, 65),
+	},
+	{
+		Id = 6,
+		Name = "รองเท้าลมพายุ (วายุภักษ์)",
+		Description = "ปีกนกข้อเท้า วิ่งไวสุดๆ พร้อมลมหมุน (WalkSpeed 44)",
+		Cost = 280000,
+		WalkSpeed = 44,
+		TrailColor = Color3.fromRGB(120, 245, 255),
+	},
+	{
+		Id = 7,
+		Name = "เกือกแก้ว / รองเท้าพญาครุฑ",
+		Description = "ระดับสูงสุด วิ่งแทบจะวาร์ป ประกายไฟแดงทอง (WalkSpeed 54!)",
+		Cost = 1400000,
+		WalkSpeed = 54,
+		TrailColor = Color3.fromRGB(255, 95, 45),
+	},
+}
+
+-- ============================================================================
+-- 4. ระบบเปิดผอบ / สุ่มเครื่องราง (Amulet Gacha - แทนไข่สัตว์เลี้ยง)
+-- ============================================================================
+GameConfig.AmuletBoxCost = 500
+GameConfig.Amulets = {
+	{
+		Id = "Kuman",
+		Name = "กุมารทอง",
+		Rarity = "Common",
+		Weight = 40,
+		Description = "+30% พลังโจมตีทั้งหมด",
+		DamageBonus = 0.30,
+		GoldBonus = 0.10,
+		SpeedBonus = 0,
+		Color = Color3.fromRGB(255, 210, 85),
+	},
+	{
+		Id = "NangKwak",
+		Name = "นางกวัก",
+		Rarity = "Uncommon",
+		Weight = 30,
+		Description = "+55% เหรียญดรอปจากมอนสเตอร์",
+		DamageBonus = 0.10,
+		GoldBonus = 0.55,
+		SpeedBonus = 0,
+		Color = Color3.fromRGB(255, 145, 190),
+	},
+	{
+		Id = "KwaiThanu",
+		Name = "ควายธนูจิ๋ว",
+		Rarity = "Rare",
+		Weight = 18,
+		Description = "+80% พลังโจมตี ช่วยพุ่งชนมอน!",
+		DamageBonus = 0.80,
+		GoldBonus = 0.15,
+		SpeedBonus = 0.05,
+		Color = Color3.fromRGB(175, 85, 45),
+	},
+	{
+		Id = "PhayaTor",
+		Name = "พญาต่อเงินต่อทอง",
+		Rarity = "Epic",
+		Weight = 9,
+		Description = "ฟันไวขึ้น +22% และ +45% เหรียญ!",
+		DamageBonus = 0.45,
+		GoldBonus = 0.45,
+		SpeedBonus = 0.22,
+		Color = Color3.fromRGB(255, 232, 70),
+	},
+	{
+		Id = "GarudaMini",
+		Name = "เครื่องรางพญาครุฑ",
+		Rarity = "Mythic",
+		Weight = 3,
+		Description = "+180% โจมตี, +120% เหรียญ, ฟันไว +25%!",
+		DamageBonus = 1.80,
+		GoldBonus = 1.20,
+		SpeedBonus = 0.25,
+		Color = Color3.fromRGB(255, 78, 45),
+	},
+}
+
+-- ============================================================================
+-- 5. หุ่นซ้อมฟันดาบในฐานกลางตามลำดับขั้น (Training Dummies)
+-- ============================================================================
+GameConfig.TrainingDummies = {
+	{
+		Tier = 1,
+		Name = "หุ่นฟางพันเชือก (ขั้น 1)",
+		RequiredPower = 0,
+		PowerGain = 5,
+		Position = Vector3.new(38, 3.5, -26),
+	},
+	{
+		Tier = 2,
+		Name = "ต้นกล้วยซ้อมมวยไทย (ขั้น 2)",
+		RequiredPower = 120,
+		PowerGain = 22,
+		Position = Vector3.new(38, 3.5, -13),
+	},
+	{
+		Tier = 3,
+		Name = "หุ่นไม้กลึงไม้สัก (ขั้น 3)",
+		RequiredPower = 800,
+		PowerGain = 95,
+		Position = Vector3.new(38, 3.5, 0),
+	},
+	{
+		Tier = 4,
+		Name = "เสาหินลงอักขระ (ขั้น 4)",
+		RequiredPower = 4500,
+		PowerGain = 420,
+		Position = Vector3.new(38, 3.5, 13),
+	},
+	{
+		Tier = 5,
+		Name = "ศิลาทองคำ / หุ่นเหล็กไหล (ขั้น 5)",
+		RequiredPower = 25000,
+		PowerGain = 2200,
+		Position = Vector3.new(38, 3.5, 26),
+	},
+}
+
+-- ============================================================================
+-- 6. โซนมอนสเตอร์ไทย & บอสประจำด่าน 5 โซน
+-- ============================================================================
+GameConfig.Zones = {
+	{
+		Id = 1,
+		Name = "ป่าชานหมู่บ้าน",
+		Subtitle = "โซน 1 (Lv.1-10) | บอส: เสือสมิง",
+		RequiredPower = 0,
+		WarpPosition = Vector3.new(0, 5, -125),
+		Center = Vector3.new(0, 3, -180),
+		SpawnRadius = 40,
+		MaxMonsters = 6,
+		Monsters = {
+			{
+				Name = "หมูป่าเขี้ยวตัน",
+				MaxHealth = 65,
+				GoldReward = 18,
+				PowerReward = 9,
+				Scale = 0.95,
+				BodyColor = Color3.fromRGB(108, 74, 52),
+				HeadColor = Color3.fromRGB(92, 62, 44),
+				AccentColor = Color3.fromRGB(235, 230, 215),
+				Weight = 50,
+			},
+			{
+				Name = "งูเห่าดง",
+				MaxHealth = 110,
+				GoldReward = 30,
+				PowerReward = 16,
+				Scale = 0.9,
+				BodyColor = Color3.fromRGB(48, 128, 62),
+				HeadColor = Color3.fromRGB(62, 155, 76),
+				AccentColor = Color3.fromRGB(235, 210, 65),
+				Weight = 35,
+			},
+			{
+				Name = "[บอส] เสือสมิง",
+				MaxHealth = 380,
+				GoldReward = 120,
+				PowerReward = 65,
+				Scale = 1.55,
+				BodyColor = Color3.fromRGB(220, 122, 28),
+				HeadColor = Color3.fromRGB(235, 140, 38),
+				AccentColor = Color3.fromRGB(42, 26, 18),
+				IsBoss = true,
+				Weight = 15,
+			},
+		},
+	},
+	{
+		Id = 2,
+		Name = "ป่าช้าและวัดร้าง",
+		Subtitle = "โซน 2 (Lv.11-25) | บอส: ผีเปรต",
+		RequiredPower = 300,
+		WarpPosition = Vector3.new(-125, 5, 0),
+		Center = Vector3.new(-185, 3, 0),
+		SpawnRadius = 42,
+		MaxMonsters = 6,
+		Monsters = {
+			{
+				Name = "ผีกองกอย",
+				MaxHealth = 520,
+				GoldReward = 145,
+				PowerReward = 75,
+				Scale = 0.92,
+				BodyColor = Color3.fromRGB(78, 86, 72),
+				HeadColor = Color3.fromRGB(165, 175, 155),
+				AccentColor = Color3.fromRGB(190, 45, 45),
+				IsGhost = true,
+				Weight = 35,
+			},
+			{
+				Name = "ผีกระสือ",
+				MaxHealth = 780,
+				GoldReward = 220,
+				PowerReward = 115,
+				Scale = 1.05,
+				BodyColor = Color3.fromRGB(75, 28, 88),
+				HeadColor = Color3.fromRGB(215, 225, 215),
+				AccentColor = Color3.fromRGB(95, 255, 125),
+				IsGhost = true,
+				Weight = 30,
+			},
+			{
+				Name = "ผีตาโขน",
+				MaxHealth = 1050,
+				GoldReward = 310,
+				PowerReward = 160,
+				Scale = 1.15,
+				BodyColor = Color3.fromRGB(185, 48, 48),
+				HeadColor = Color3.fromRGB(245, 232, 185),
+				AccentColor = Color3.fromRGB(245, 195, 55),
+				IsGhost = true,
+				Weight = 22,
+			},
+			{
+				Name = "[บอส] ผีเปรต",
+				MaxHealth = 3200,
+				GoldReward = 1150,
+				PowerReward = 520,
+				Scale = 1.2,
+				TallMultiplier = 3.2, -- ตัวสูงปรี๊ดตามสเปก!
+				BodyColor = Color3.fromRGB(132, 122, 118),
+				HeadColor = Color3.fromRGB(152, 142, 138),
+				AccentColor = Color3.fromRGB(195, 255, 145),
+				IsGhost = true,
+				IsBoss = true,
+				Weight = 13,
+			},
+		},
+	},
+	{
+		Id = 3,
+		Name = "ลุ่มน้ำโขงและหนองน้ำ",
+		Subtitle = "โซน 3 (Lv.26-40) | บอส: พญาชาละวัน",
+		RequiredPower = 2200,
+		WarpPosition = Vector3.new(0, 5, 125),
+		Center = Vector3.new(0, 3, 185),
+		SpawnRadius = 42,
+		MaxMonsters = 6,
+		Monsters = {
+			{
+				Name = "จระเข้ยักษ์",
+				MaxHealth = 4800,
+				GoldReward = 1350,
+				PowerReward = 650,
+				Scale = 1.3,
+				BodyColor = Color3.fromRGB(48, 108, 62),
+				HeadColor = Color3.fromRGB(58, 128, 72),
+				AccentColor = Color3.fromRGB(210, 195, 110),
+				Weight = 45,
+			},
+			{
+				Name = "ผีพรายน้ำ",
+				MaxHealth = 6800,
+				GoldReward = 1950,
+				PowerReward = 920,
+				Scale = 1.15,
+				BodyColor = Color3.fromRGB(42, 132, 165),
+				HeadColor = Color3.fromRGB(150, 228, 240),
+				AccentColor = Color3.fromRGB(95, 245, 255),
+				IsGhost = true,
+				Weight = 40,
+			},
+			{
+				Name = "[บอส] พญาชาละวัน",
+				MaxHealth = 22000,
+				GoldReward = 7500,
+				PowerReward = 3200,
+				Scale = 2.0,
+				BodyColor = Color3.fromRGB(32, 32, 36),
+				HeadColor = Color3.fromRGB(235, 188, 52),
+				AccentColor = Color3.fromRGB(255, 215, 70),
+				IsGiant = true,
+				IsBoss = true,
+				Weight = 15,
+			},
+		},
+	},
+	{
+		Id = 4,
+		Name = "ถ้ำลับและหุบเขาอาถรรพ์",
+		Subtitle = "โซน 4 (Lv.41-60) | บอส: ยักษ์วัดแจ้ง",
+		RequiredPower = 12000,
+		WarpPosition = Vector3.new(125, 5, 0),
+		Center = Vector3.new(185, 3, 0),
+		SpawnRadius = 42,
+		MaxMonsters = 6,
+		Monsters = {
+			{
+				Name = "กุมารทองยักษ์",
+				MaxHealth = 32000,
+				GoldReward = 9200,
+				PowerReward = 4100,
+				Scale = 1.35,
+				BodyColor = Color3.fromRGB(232, 180, 62),
+				HeadColor = Color3.fromRGB(245, 200, 95),
+				AccentColor = Color3.fromRGB(195, 38, 38),
+				IsGhost = true,
+				Weight = 32,
+			},
+			{
+				Name = "หุ่นพยนต์",
+				MaxHealth = 45000,
+				GoldReward = 13500,
+				PowerReward = 5800,
+				Scale = 1.3,
+				BodyColor = Color3.fromRGB(185, 152, 78),
+				HeadColor = Color3.fromRGB(205, 172, 95),
+				AccentColor = Color3.fromRGB(175, 75, 255),
+				Weight = 32,
+			},
+			{
+				Name = "ควายธนู",
+				MaxHealth = 64000,
+				GoldReward = 19500,
+				PowerReward = 8200,
+				Scale = 1.5,
+				BodyColor = Color3.fromRGB(62, 42, 36),
+				HeadColor = Color3.fromRGB(78, 52, 44),
+				AccentColor = Color3.fromRGB(255, 95, 45),
+				Weight = 23,
+			},
+			{
+				Name = "[บอส] ยักษ์วัดแจ้ง",
+				MaxHealth = 195000,
+				GoldReward = 68000,
+				PowerReward = 26000,
+				Scale = 2.15,
+				BodyColor = Color3.fromRGB(36, 112, 62),
+				HeadColor = Color3.fromRGB(48, 138, 76),
+				AccentColor = Color3.fromRGB(255, 210, 58),
+				IsGiant = true,
+				IsBoss = true,
+				Weight = 13,
+			},
+		},
+	},
+	{
+		Id = 5,
+		Name = "ป่าหิมพานต์ (End-Game)",
+		Subtitle = "โซน 5 | บอสใหญ่: พญานาค 7 เศียร & พญาครุฑ",
+		RequiredPower = 75000,
+		WarpPosition = Vector3.new(125, 5, -125),
+		Center = Vector3.new(185, 3, -185),
+		SpawnRadius = 46,
+		MaxMonsters = 6,
+		Monsters = {
+			{
+				Name = "กินรีนักรบ",
+				MaxHealth = 260000,
+				GoldReward = 82000,
+				PowerReward = 35000,
+				Scale = 1.35,
+				BodyColor = Color3.fromRGB(245, 210, 120),
+				HeadColor = Color3.fromRGB(255, 232, 185),
+				AccentColor = Color3.fromRGB(255, 115, 165),
+				Weight = 34,
+			},
+			{
+				Name = "คชสีห์",
+				MaxHealth = 380000,
+				GoldReward = 125000,
+				PowerReward = 52000,
+				Scale = 1.65,
+				BodyColor = Color3.fromRGB(235, 175, 55),
+				HeadColor = Color3.fromRGB(215, 215, 225),
+				AccentColor = Color3.fromRGB(255, 80, 45),
+				Weight = 30,
+			},
+			{
+				Name = "ราชสีห์หิมพานต์",
+				MaxHealth = 520000,
+				GoldReward = 175000,
+				PowerReward = 72000,
+				Scale = 1.75,
+				BodyColor = Color3.fromRGB(255, 245, 220),
+				HeadColor = Color3.fromRGB(255, 220, 95),
+				AccentColor = Color3.fromRGB(255, 130, 40),
+				Weight = 22,
+			},
+			{
+				Name = "[บอสใหญ่] พญานาค 7 เศียร",
+				MaxHealth = 1650000,
+				GoldReward = 650000,
+				PowerReward = 240000,
+				Scale = 2.35,
+				BodyColor = Color3.fromRGB(32, 185, 112),
+				HeadColor = Color3.fromRGB(58, 235, 145),
+				AccentColor = Color3.fromRGB(255, 215, 60),
+				IsGiant = true,
+				IsBoss = true,
+				Weight = 7,
+			},
+			{
+				Name = "[บอสใหญ่] พญาครุฑ",
+				MaxHealth = 2100000,
+				GoldReward = 850000,
+				PowerReward = 320000,
+				Scale = 2.4,
+				BodyColor = Color3.fromRGB(205, 38, 32),
+				HeadColor = Color3.fromRGB(255, 205, 55),
+				AccentColor = Color3.fromRGB(255, 145, 35),
+				IsGiant = true,
+				IsBoss = true,
+				Weight = 7,
+			},
+		},
+	},
+}
+
+-- ============================================================================
+-- 7. อัปเกรดสเตตัส & ระบบจุติ (Rebirth)
+-- ============================================================================
+GameConfig.Upgrades = {
+	Attack = {
+		Name = "อัปเกรดพลังโจมตี",
+		BaseCost = 60,
+		CostScale = 1.55,
+		MaxLevel = 50,
+		BonusPerLevel = 0.25,
+	},
+	Speed = {
+		Name = "อัปเกรดความเร็วฟัน",
+		BaseCost = 100,
+		CostScale = 1.7,
+		MaxLevel = 15,
+		BaseCooldown = 0.85,
+		ReductionPerLevel = 0.035,
+	},
+	Gold = {
+		Name = "อัปเกรดโชคเหรียญ",
+		BaseCost = 120,
+		CostScale = 1.65,
+		MaxLevel = 30,
+		BonusPerLevel = 0.25,
+	},
+}
+
+-- ============================================================================
+-- 8. ระบบ x2 & ร้านเติมเงิน Robux (GamePasses & Developer Products)
+-- หมายเหตุ: เมื่อ Publish เกมขึ้น Roblox แล้ว ให้เปลี่ยน GamePassId / ProductId จาก 0 เป็น ID จริงจาก Creator Hub
+-- (ระหว่างทดสอบใน Roblox Studio หาก ID เป็น 0 จะทำงานในโหมดทดสอบ กดซื้อจำลองได้ทันที!)
+-- ============================================================================
+GameConfig.GamePasses = {
+	{
+		Key = "X2Gold",
+		Name = "เหรียญ x2 ถาวร (2x Gold)",
+		Description = "ได้รับเหรียญจากมอนสเตอร์และบอสคูณ 2 ตลอดไป!",
+		RobuxPrice = 199,
+		GamePassId = 0, -- ใส่ GamePass ID จริงที่นี่
+		Color = Color3.fromRGB(255, 215, 65),
+	},
+	{
+		Key = "X2Power",
+		Name = "พลัง x2 ถาวร (2x Power)",
+		Description = "ซ้อมหุ่นและตีมอนได้พลังคูณ 2 ตลอดไป!",
+		RobuxPrice = 199,
+		GamePassId = 0, -- ใส่ GamePass ID จริงที่นี่
+		Color = Color3.fromRGB(95, 225, 255),
+	},
+	{
+		Key = "X2Damage",
+		Name = "ดาเมจ x2 ถาวร (2x Damage)",
+		Description = "ฟันมอนสเตอร์และบอสแรงขึ้น 2 เท่าถาวร!",
+		RobuxPrice = 299,
+		GamePassId = 0, -- ใส่ GamePass ID จริงที่นี่
+		Color = Color3.fromRGB(255, 95, 75),
+	},
+	{
+		Key = "VIP",
+		Name = "VIP ขุนศึก (x1.5 ทุกอย่าง + วิ่งไว +6)",
+		Description = "เหรียญ x1.5, พลัง x1.5, ดาเมจ x1.5 และ WalkSpeed +6 ถาวร!",
+		RobuxPrice = 399,
+		GamePassId = 0, -- ใส่ GamePass ID จริงที่นี่
+		Color = Color3.fromRGB(210, 120, 255),
+	},
+}
+
+GameConfig.DevProducts = {
+	{
+		Key = "BoostGold15m",
+		Name = "ยาคูณ 2 เหรียญ (15 นาที)",
+		Description = "เพิ่มเหรียญดรอป x2 เป็นเวลา 15 นาที (ซ้อนกับ GamePass ได้เป็น x4!)",
+		RobuxPrice = 49,
+		ProductId = 0, -- ใส่ Developer Product ID จริงที่นี่
+		RewardType = "GoldBoost",
+		Amount = 900, -- 900 วินาที = 15 นาที
+		Color = Color3.fromRGB(255, 200, 60),
+	},
+	{
+		Key = "BoostPower15m",
+		Name = "ยาคูณ 2 พลัง (15 นาที)",
+		Description = "เพิ่มพลังซ้อมและฟาร์ม x2 เป็นเวลา 15 นาที (ซ้อนกับ GamePass ได้เป็น x4!)",
+		RobuxPrice = 49,
+		ProductId = 0, -- ใส่ Developer Product ID จริงที่นี่
+		RewardType = "PowerBoost",
+		Amount = 900,
+		Color = Color3.fromRGB(85, 210, 255),
+	},
+	{
+		Key = "GoldPackSmall",
+		Name = "ถุงเหรียญ +25,000 เหรียญ",
+		Description = "รับทันที 25,000 เหรียญ ไว้ตีดาบและเปิดผอบ!",
+		RobuxPrice = 99,
+		ProductId = 0, -- ใส่ Developer Product ID จริงที่นี่
+		RewardType = "Gold",
+		Amount = 25000,
+		Color = Color3.fromRGB(95, 225, 115),
+	},
+	{
+		Key = "GoldPackLarge",
+		Name = "หีบสมบัติ +250,000 เหรียญ",
+		Description = "รับทันที 250,000 เหรียญ ลัดขั้นไปดาบฟ้าฟื้นได้ไวสุดๆ!",
+		RobuxPrice = 399,
+		ProductId = 0, -- ใส่ Developer Product ID จริงที่นี่
+		RewardType = "Gold",
+		Amount = 250000,
+		Color = Color3.fromRGB(255, 165, 45),
+	},
+}
+
+function GameConfig.GetRebirthRequirement(rebirths)
+	return math.floor(100000 * (4 ^ (rebirths or 0)))
+end
+
+function GameConfig.GetAmuletById(id)
+	for _, a in ipairs(GameConfig.Amulets) do
+		if a.Id == id then
+			return a
+		end
+	end
+	return nil
+end
+
+function GameConfig.GetUpgradeCost(upgradeKey, currentLevel)
+	local cfg = GameConfig.Upgrades[upgradeKey]
+	if not cfg then
+		return math.huge
+	end
+	return math.floor(cfg.BaseCost * (cfg.CostScale ^ currentLevel))
+end
+
+function GameConfig.GetSwingCooldown(speedLevel, swordId, amuletId)
+	local cfg = GameConfig.Upgrades.Speed
+	local base = cfg.BaseCooldown - (speedLevel * cfg.ReductionPerLevel)
+	local sword = GameConfig.Swords[swordId] or GameConfig.Swords[1]
+	local amulet = GameConfig.GetAmuletById(amuletId)
+	local speedMult = 1 + (sword.SpeedBonus or 0) + (amulet and amulet.SpeedBonus or 0)
+	return math.max(0.18, base / speedMult)
+end
+
+function GameConfig.GetPlayerDamage(data, isGhostTarget)
+	local sword = GameConfig.Swords[data.SwordId] or GameConfig.Swords[1]
+	local armor = GameConfig.Armors[data.ArmorId] or GameConfig.Armors[1]
+	local amulet = GameConfig.GetAmuletById(data.AmuletId)
+	local rebirthMult = 1 + ((data.Rebirths or 0) * 1.5)
+	local passes = data.Passes or {}
+	local passDmgMult = (passes.X2Damage and 2 or 1) * (passes.VIP and 1.5 or 1)
+
+	local atkBonus = 1
+		+ ((data.AttackLevel or 0) * GameConfig.Upgrades.Attack.BonusPerLevel)
+		+ (sword.AttackBonus or 0)
+		+ (armor.DamageBonus or 0)
+		+ (amulet and amulet.DamageBonus or 0)
+
+	local baseDmg = 10 + ((data.Power or 0) * 0.65)
+	local total = baseDmg * sword.DamageMultiplier * atkBonus * rebirthMult * passDmgMult
+
+	if isGhostTarget and (sword.GhostBonus or 0) > 0 then
+		total = total * (1 + sword.GhostBonus)
+	end
+
+	return math.floor(total)
+end
+
+function GameConfig.FormatNumber(n)
+	n = math.floor(tonumber(n) or 0)
+	if n >= 1e9 then
+		return string.format("%.2fB", n / 1e9)
+	elseif n >= 1e6 then
+		return string.format("%.2fM", n / 1e6)
+	elseif n >= 1e3 then
+		return string.format("%.1fK", n / 1e3)
+	end
+	return tostring(n)
+end
+
+return GameConfig

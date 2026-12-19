@@ -3,9 +3,9 @@
 
 local GameConfig = {}
 
-GameConfig.HubSpawn = Vector3.new(0, 5, 22)
-GameConfig.ForgePosition = Vector3.new(-36, 5, 0)
-GameConfig.TrainingPosition = Vector3.new(28, 5, 0)
+GameConfig.HubSpawn = Vector3.new(0, 5, 34)
+GameConfig.ForgePosition = Vector3.new(-62, 5, -28)
+GameConfig.TrainingPosition = Vector3.new(62, 5, 0)
 
 -- ============================================================================
 -- 1. อาวุธไทย ๆ 10 ขั้น (Common -> Mythic)
@@ -238,14 +238,16 @@ GameConfig.Swords = {
 }
 
 -- ============================================================================
--- 2. ชุดเกราะ / เสื้อผ้าไทย ๆ 7 ระดับ (เพิ่มพลังโจมตี + คูณเหรียญ/พลัง + ออร่า)
+-- 2. ชุดเกราะ / เสื้อผ้าไทย ๆ 7 ระดับ (สเกล K -> Qa: MaxHP + Defense + คูณเหรียญ/พลัง)
 -- ============================================================================
 GameConfig.Armors = {
 	{
 		Id = 1,
 		Name = "ชุดม่อฮ่อม / ผ้าขาวม้า",
-		Description = "ชุดชาวบ้านธรรมดา ใส่ผ้าขาวม้าคาดเอว",
+		Description = "ชุดชาวบ้านเริ่มต้น (+150 HP, +10 DEF)",
 		Cost = 0,
+		MaxHealth = 150,
+		Defense = 10,
 		DamageBonus = 0,
 		GoldMultiplier = 1.0,
 		PowerMultiplier = 1.0,
@@ -255,44 +257,52 @@ GameConfig.Armors = {
 	{
 		Id = 2,
 		Name = "ชุดเสือป่า / เสื้อยันต์แดง",
-		Description = "เสื้อยันต์เกราะเพชร +25% โจมตี และ +20% พลังซ้อม",
-		Cost = 350,
+		Description = "เสื้อยันต์เกราะเพชร (+5K HP, +500 DEF, +25% โจมตี)",
+		Cost = 2.5e3,
+		MaxHealth = 5e3,
+		Defense = 500,
 		DamageBonus = 0.25,
-		GoldMultiplier = 1.15,
-		PowerMultiplier = 1.2,
+		GoldMultiplier = 1.25,
+		PowerMultiplier = 1.3,
 		Color = Color3.fromRGB(165, 28, 28),
 		AccentColor = Color3.fromRGB(240, 200, 75),
 	},
 	{
 		Id = 3,
 		Name = "ชุดนักรบบางระจัน",
-		Description = "โจงกระเบนสีเข้ม ผ้าประเจียดโพกหัว (+65% โจมตี, x1.45 เหรียญ)",
-		Cost = 2200,
+		Description = "สายสิญจน์ไขว้อก ผ้าประเจียด (+150K HP, +15K DEF, x1.6 เหรียญ)",
+		Cost = 50e3,
+		MaxHealth = 150e3,
+		Defense = 15e3,
 		DamageBonus = 0.65,
-		GoldMultiplier = 1.45,
-		PowerMultiplier = 1.5,
+		GoldMultiplier = 1.6,
+		PowerMultiplier = 1.75,
 		Color = Color3.fromRGB(78, 42, 34),
 		AccentColor = Color3.fromRGB(210, 40, 40),
 	},
 	{
 		Id = 4,
-		Name = "ชุดเกราะหนัง / เกราะอกทองเหลือง",
-		Description = "เกราะทหารอยุธยาตอกหมุดทองเหลือง (+140% โจมตี, x1.9 เหรียญ)",
-		Cost = 14000,
+		Name = "เกราะขุนศึกอยุธยา",
+		Description = "เกราะอกทองเหลือง+หมวกขุนศึก (+5M HP, +500K DEF, x2.2 เหรียญ)",
+		Cost = 5e6,
+		MaxHealth = 5e6,
+		Defense = 500e3,
 		DamageBonus = 1.4,
-		GoldMultiplier = 1.9,
-		PowerMultiplier = 2.0,
+		GoldMultiplier = 2.2,
+		PowerMultiplier = 2.4,
 		Color = Color3.fromRGB(122, 78, 40),
 		AccentColor = Color3.fromRGB(235, 190, 68),
 	},
 	{
 		Id = 5,
 		Name = "ชุดฤาษี / จอมขมังเวทลายเสือ",
-		Description = "ผ้าคลุมลายหนังเสือ ออร่าสายสิญจน์ (+280% โจมตี, x2.7 เหรียญ)",
-		Cost = 85000,
+		Description = "ออร่าสายสิญจน์ (+500M HP, +50M DEF, x3.2 เหรียญ)",
+		Cost = 5e9,
+		MaxHealth = 500e6,
+		Defense = 50e6,
 		DamageBonus = 2.8,
-		GoldMultiplier = 2.7,
-		PowerMultiplier = 3.0,
+		GoldMultiplier = 3.2,
+		PowerMultiplier = 3.5,
 		Color = Color3.fromRGB(218, 128, 32),
 		AccentColor = Color3.fromRGB(255, 240, 175),
 		HasAura = true,
@@ -300,23 +310,27 @@ GameConfig.Armors = {
 	{
 		Id = 6,
 		Name = "ชุดราชปะแตนทอง / เกราะพระยา",
-		Description = "ชุดขุนนางไทยสีทองอร่าม ประดับทับทรวง (+550% โจมตี, x4 เหรียญ)",
-		Cost = 420000,
+		Description = "เกราะขุนนางทองอร่าม (+250B HP, +25B DEF, x5 เหรียญ)",
+		Cost = 5e12,
+		MaxHealth = 250e9,
+		Defense = 25e9,
 		DamageBonus = 5.5,
-		GoldMultiplier = 4.0,
-		PowerMultiplier = 4.5,
+		GoldMultiplier = 5.0,
+		PowerMultiplier = 5.5,
 		Color = Color3.fromRGB(245, 205, 72),
 		AccentColor = Color3.fromRGB(255, 248, 220),
 		HasAura = true,
 	},
 	{
 		Id = 7,
-		Name = "ชุดเกราะทศกัณฐ์ / หนุมาน",
-		Description = "ชฎาและเกราะทองลายกนกเรืองแสง (+1200% โจมตี, x7 เหรียญ!)",
-		Cost = 2200000,
+		Name = "ชุดเกราะเทพหนุมาน / ทศกัณฐ์",
+		Description = "ชฎาและเกราะเทพเรืองแสง (+250T HP, +25T DEF, x10 เหรียญ!)",
+		Cost = 25e15,
+		MaxHealth = 250e12,
+		Defense = 25e12,
 		DamageBonus = 12.0,
-		GoldMultiplier = 7.0,
-		PowerMultiplier = 7.5,
+		GoldMultiplier = 10.0,
+		PowerMultiplier = 10.0,
 		Color = Color3.fromRGB(255, 192, 42),
 		AccentColor = Color3.fromRGB(255, 65, 35),
 		HasAura = true,
@@ -325,63 +339,77 @@ GameConfig.Armors = {
 }
 
 -- ============================================================================
--- 3. รองเท้า / สนับแข้ง 7 ระดับ (WalkSpeed สำหรับวิ่งฟาร์มอัตโนมัติ!)
+-- 3. รองเท้า / สนับแข้ง 7 ระดับ (WalkSpeed 16..58 คุมง่ายไม่ทะลุกำแพง + Dodge + คูณเหรียญ)
 -- ============================================================================
 GameConfig.Boots = {
 	{
 		Id = 1,
-		Name = "เท้าเปล่า / รองเท้าสานหญ้า",
+		Name = "รองเท้าสานหญ้า",
 		Description = "ความเร็วเริ่มต้น (WalkSpeed 16)",
 		Cost = 0,
 		WalkSpeed = 16,
+		DodgeChance = 0,
+		GoldBonus = 0,
 		TrailColor = nil,
 	},
 	{
 		Id = 2,
 		Name = "รองเท้าแตะช้างดาว",
-		Description = "ไอเทมมีมในตำนาน! วิ่งไวขึ้นเล็กน้อย (WalkSpeed 20)",
-		Cost = 180,
-		WalkSpeed = 20,
+		Description = "ตำนานขาว-น้ำเงิน! (Speed 22, หลบ +5%, เหรียญ +10%)",
+		Cost = 1.5e3,
+		WalkSpeed = 22,
+		DodgeChance = 0.05,
+		GoldBonus = 0.1,
 		TrailColor = Color3.fromRGB(80, 165, 255),
 	},
 	{
 		Id = 3,
 		Name = "รองเท้าหนังวัวโบราณ",
-		Description = "รองเท้าทหารไทยยุคเก่า คล่องตัวขึ้น (WalkSpeed 25)",
-		Cost = 1200,
-		WalkSpeed = 25,
+		Description = "รองเท้าทหารไทย (Speed 28, หลบ +10%, เหรียญ +25%)",
+		Cost = 35e3,
+		WalkSpeed = 28,
+		DodgeChance = 0.1,
+		GoldBonus = 0.25,
 		TrailColor = Color3.fromRGB(165, 112, 62),
 	},
 	{
 		Id = 4,
 		Name = "ผ้าพันแข้งลายเสือ (นักมวย)",
-		Description = "วิ่งไวขึ้น + เพิ่มความคล่องตัว (WalkSpeed 30)",
-		Cost = 8500,
-		WalkSpeed = 30,
+		Description = "คล่องตัวสูง (Speed 35, หลบ +15%, เหรียญ +50%)",
+		Cost = 3.5e6,
+		WalkSpeed = 35,
+		DodgeChance = 0.15,
+		GoldBonus = 0.5,
 		TrailColor = Color3.fromRGB(238, 145, 38),
 	},
 	{
 		Id = 5,
-		Name = "เกือกทอง (รองเท้าขุนศึก)",
-		Description = "วิ่งไวมาก มีประกายทองตามหลัง (WalkSpeed 36)",
-		Cost = 55000,
-		WalkSpeed = 36,
+		Name = "เกือกทองติดปีก (ขุนศึก)",
+		Description = "วิ่งไวประกายทอง (Speed 42, หลบ +22%, เหรียญ +100%)",
+		Cost = 3.5e9,
+		WalkSpeed = 42,
+		DodgeChance = 0.22,
+		GoldBonus = 1.0,
 		TrailColor = Color3.fromRGB(255, 215, 65),
 	},
 	{
 		Id = 6,
 		Name = "รองเท้าลมพายุ (วายุภักษ์)",
-		Description = "ปีกนกข้อเท้า วิ่งไวสุดๆ พร้อมลมหมุน (WalkSpeed 44)",
-		Cost = 280000,
-		WalkSpeed = 44,
+		Description = "ปีกนกข้อเท้า (Speed 50, หลบ +30%, เหรียญ +200%)",
+		Cost = 3.5e12,
+		WalkSpeed = 50,
+		DodgeChance = 0.3,
+		GoldBonus = 2.0,
 		TrailColor = Color3.fromRGB(120, 245, 255),
 	},
 	{
 		Id = 7,
 		Name = "เกือกแก้ว / รองเท้าพญาครุฑ",
-		Description = "ระดับสูงสุด วิ่งแทบจะวาร์ป ประกายไฟแดงทอง (WalkSpeed 54!)",
-		Cost = 1400000,
-		WalkSpeed = 54,
+		Description = "ระดับสูงสุดคุมง่าย (Speed 58, หลบ +40%, เหรียญ +400%!)",
+		Cost = 15e15,
+		WalkSpeed = 58,
+		DodgeChance = 0.4,
+		GoldBonus = 4.0,
 		TrailColor = Color3.fromRGB(255, 95, 45),
 	},
 }
@@ -457,42 +485,42 @@ GameConfig.TrainingDummies = {
 		Name = "หุ่นฟาง (ขั้น 1)",
 		RequiredPower = 0,
 		PowerGain = 10,
-		Position = Vector3.new(38, 3.5, -28),
+		Position = Vector3.new(74, 3.5, -45),
 	},
 	{
 		Tier = 2,
 		Name = "ต้นกล้วย (ขั้น 2)",
 		RequiredPower = 500,
 		PowerGain = 250,
-		Position = Vector3.new(38, 3.5, -17),
+		Position = Vector3.new(74, 3.5, -27),
 	},
 	{
 		Tier = 3,
 		Name = "หุ่นไม้สัก (ขั้น 3)",
 		RequiredPower = 50e3,
 		PowerGain = 15e3,
-		Position = Vector3.new(38, 3.5, -6),
+		Position = Vector3.new(74, 3.5, -9),
 	},
 	{
 		Tier = 4,
 		Name = "เสาหินอักขระ (ขั้น 4)",
 		RequiredPower = 100e6,
 		PowerGain = 2.5e6,
-		Position = Vector3.new(38, 3.5, 6),
+		Position = Vector3.new(74, 3.5, 9),
 	},
 	{
 		Tier = 5,
 		Name = "ศิลาทองคำ (ขั้น 5)",
 		RequiredPower = 100e9,
 		PowerGain = 500e6,
-		Position = Vector3.new(38, 3.5, 17),
+		Position = Vector3.new(74, 3.5, 27),
 	},
 	{
 		Tier = 6,
 		Name = "แท่นเหล็กไหล (ขั้น 6)",
 		RequiredPower = 100e12,
 		PowerGain = 100e9,
-		Position = Vector3.new(38, 3.5, 28),
+		Position = Vector3.new(74, 3.5, 45),
 	},
 }
 
@@ -505,8 +533,8 @@ GameConfig.Zones = {
 		Name = "ป่าชานหมู่บ้าน",
 		Subtitle = "โซน 1 (ระดับ K) | บอส: เสือสมิง",
 		RequiredPower = 0,
-		WarpPosition = Vector3.new(0, 5, -125),
-		Center = Vector3.new(0, 3, -180),
+		WarpPosition = Vector3.new(0, 5, -225),
+		Center = Vector3.new(0, 3, -280),
 		SpawnRadius = 40,
 		MaxMonsters = 6,
 		Monsters = {
@@ -554,8 +582,8 @@ GameConfig.Zones = {
 		Name = "ป่าช้าและวัดร้าง",
 		Subtitle = "โซน 2 (ระดับ M) | บอส: ผีเปรต",
 		RequiredPower = 100e3,
-		WarpPosition = Vector3.new(-125, 5, 0),
-		Center = Vector3.new(-185, 3, 0),
+		WarpPosition = Vector3.new(-225, 5, 0),
+		Center = Vector3.new(-285, 3, 0),
 		SpawnRadius = 42,
 		MaxMonsters = 6,
 		Monsters = {
@@ -620,8 +648,8 @@ GameConfig.Zones = {
 		Name = "ลุ่มน้ำโขงและถ้ำนาคา",
 		Subtitle = "โซน 3 (ระดับ B) | บอส: พญาชาละวัน",
 		RequiredPower = 100e6,
-		WarpPosition = Vector3.new(0, 5, 125),
-		Center = Vector3.new(0, 3, 185),
+		WarpPosition = Vector3.new(0, 5, 225),
+		Center = Vector3.new(0, 3, 285),
 		SpawnRadius = 42,
 		MaxMonsters = 6,
 		Monsters = {
@@ -671,8 +699,8 @@ GameConfig.Zones = {
 		Name = "หุบเขายักษ์",
 		Subtitle = "โซน 4 (ระดับ T) | บอส: ยักษ์วัดแจ้ง",
 		RequiredPower = 100e9,
-		WarpPosition = Vector3.new(125, 5, 0),
-		Center = Vector3.new(185, 3, 0),
+		WarpPosition = Vector3.new(225, 5, 0),
+		Center = Vector3.new(285, 3, 0),
 		SpawnRadius = 42,
 		MaxMonsters = 6,
 		Monsters = {
@@ -721,8 +749,8 @@ GameConfig.Zones = {
 		Name = "ป่าหิมพานต์ (End-Game)",
 		Subtitle = "โซน 5 (ระดับ Qa-Qi) | บอสใหญ่: พญาครุฑ & พญานาค 7 เศียร",
 		RequiredPower = 100e12,
-		WarpPosition = Vector3.new(125, 5, -125),
-		Center = Vector3.new(185, 3, -185),
+		WarpPosition = Vector3.new(225, 5, -225),
+		Center = Vector3.new(285, 3, -285),
 		SpawnRadius = 46,
 		MaxMonsters = 6,
 		Monsters = {
@@ -891,6 +919,31 @@ GameConfig.DevProducts = {
 		Amount = 250000,
 		Color = Color3.fromRGB(255, 165, 45),
 	},
+}
+
+-- ============================================================================
+-- 9. ระบบดึงผู้เล่น (Playtime Rewards + Quests + Promo Codes)
+-- ============================================================================
+GameConfig.PlaytimeRewards = {
+	{ Id = 1, Minutes = 5, Title = "ออนไลน์ 5 นาที", Gold = 2500, Power = 1000 },
+	{ Id = 2, Minutes = 10, Title = "ออนไลน์ 10 นาที", Gold = 15000, Power = 8000 },
+	{ Id = 3, Minutes = 20, Title = "ออนไลน์ 20 นาที", Gold = 120000, Power = 50000 },
+	{ Id = 4, Minutes = 30, Title = "ออนไลน์ 30 นาที (บัฟ x2 พลัง 15 นาที!)", Gold = 500000, Power = 250000, PowerBoostSec = 900 },
+}
+
+GameConfig.Quests = {
+	{ Id = "train_50", Title = "ฝึกฟันหุ่นซ้อม 50 ครั้ง", StatKey = "DummyHits", Target = 50, Gold = 5000, Power = 2500 },
+	{ Id = "kill_10", Title = "กำจัดมอนสเตอร์ 10 ตัว", StatKey = "MonstersKilled", Target = 10, Gold = 25000, Power = 15000 },
+	{ Id = "boss_1", Title = "ปราบบอสประจำโซน 1 ตัว", StatKey = "BossesKilled", Target = 1, Gold = 250000, Power = 100000 },
+	{ Id = "gacha_1", Title = "เปิดผอบสุ่มเครื่องราง 1 ครั้ง", StatKey = "GachaRolls", Target = 1, Gold = 15000, Power = 10000 },
+}
+
+GameConfig.PromoCodes = {
+	THAISWORD = { Gold = 10000, Power = 2500, Label = "+10K เหรียญ & +2.5K พลัง" },
+	NEWBIE = { Gold = 2500, Power = 1000, Label = "+2.5K เหรียญ & +1K พลัง" },
+	FREEGOLD = { Gold = 50000, Power = 0, Label = "+50K เหรียญฟรี!" },
+	HIMAVANTA = { Gold = 100000, Power = 25000, Label = "+100K เหรียญ & +25K พลัง" },
+	YAKSHA = { Gold = 0, Power = 50000, Label = "+50K พลังซ้อม!" },
 }
 
 function GameConfig.GetRebirthRequirement(rebirths)

@@ -2,6 +2,7 @@
 # ตัวสร้างไฟล์แมพ Roblox Studio (.rbxlx) แนวไทยบรรยากาศกลางคืน (Python 3 mirror ของ build_rbxlx.js)
 
 import math
+import re
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -118,7 +119,7 @@ def part_xml(
     )
 
 
-def point_light_xml(color=(255, 200, 110), brightness=2.2, light_range=28) -> str:
+def point_light_xml(color=(255, 200, 110), brightness=2.2, light_range=34, shadows=True) -> str:
     return (
         f'<Item class="PointLight" referent="{next_ref()}">\n'
         f"    <Properties>\n"
@@ -126,6 +127,7 @@ def point_light_xml(color=(255, 200, 110), brightness=2.2, light_range=28) -> st
         f'      <Color3 name="Color"><R>{color[0]/255:.3f}</R><G>{color[1]/255:.3f}</G><B>{color[2]/255:.3f}</B></Color3>\n'
         f'      <float name="Brightness">{brightness}</float>\n'
         f'      <float name="Range">{light_range}</float>\n'
+        f'      <bool name="Shadows">{"true" if shadows else "false"}</bool>\n'
         f"    </Properties>\n"
         f"  </Item>"
     )
@@ -490,26 +492,63 @@ def build_return_portal(zone_id, cx, cz) -> str:
     )
 
 
-def build_tree(cx, cz, trunk_color, leaf_color, height=14, radius=6) -> str:
+def build_tree(cx, cz, trunk_color, leaf_color, height=16, radius=8) -> str:
+    dark_leaf = tuple(max(12, int(v * 0.78)) for v in leaf_color)
+    light_leaf = tuple(min(255, int(v * 1.12)) for v in leaf_color)
     return model_xml(
         "Tree",
-        part_xml(name="Trunk", pos=(cx, height * 0.5, cz), size=(1.6, height, 1.6), color=trunk_color, material=MAT["Wood"])
-        + part_xml(name="Leaves", pos=(cx, height + radius * 0.3, cz), size=(radius, radius, radius), color=leaf_color, material=MAT["Grass"], shape=0),
+        "\n".join(
+            [
+                part_xml(name="RootBase", pos=(cx, 0.9, cz), size=(3.2, 1.8, 3.2), color=trunk_color, material=MAT["Wood"], shape=0),
+                part_xml(name="Trunk", pos=(cx, height * 0.5, cz), size=(height, 1.9, 1.9), color=trunk_color, material=MAT["Wood"], shape=2, rot_z=90),
+                part_xml(name="CanopyMain", pos=(cx, height + radius * 0.25, cz), size=(radius * 1.25, radius * 0.95, radius * 1.25), color=leaf_color, material=MAT["Grass"], shape=0),
+                part_xml(name="CanopyL", pos=(cx - radius * 0.42, height, cz + radius * 0.2), size=(radius * 0.9, radius * 0.75, radius * 0.9), color=dark_leaf, material=MAT["Grass"], shape=0),
+                part_xml(name="CanopyR", pos=(cx + radius * 0.42, height + 0.5, cz - radius * 0.22), size=(radius * 0.95, radius * 0.78, radius * 0.95), color=light_leaf, material=MAT["Grass"], shape=0),
+                part_xml(name="CanopyTop", pos=(cx, height + radius * 0.65, cz), size=(radius * 0.8, radius * 0.65, radius * 0.8), color=light_leaf, material=MAT["Grass"], shape=0),
+            ]
+        ),
     )
+
+
+def build_rock_cluster(cx, cz, scale=1.0) -> str:
+    return model_xml(
+        "RockCluster",
+        "\n".join(
+            [
+                part_xml(name="Rock1", pos=(cx, 1.1 * scale, cz), size=(4.2 * scale, 2.4 * scale, 3.6 * scale), color=(88, 90, 92), material=MAT["Slate"], shape=0),
+                part_xml(name="Rock2", pos=(cx + 2.2 * scale, 0.8 * scale, cz + 1.4 * scale), size=(2.8 * scale, 1.8 * scale, 2.6 * scale), color=(76, 82, 78), material=MAT["Cobblestone"], shape=0),
+                part_xml(name="MossRock", pos=(cx - 1.8 * scale, 0.65 * scale, cz - 1.2 * scale), size=(2.4 * scale, 1.4 * scale, 2.2 * scale), color=(62, 86, 56), material=MAT["Grass"], shape=0),
+            ]
+        ),
+    )
+
+
+def build_wooden_bridge(cx, cz, rot_y=0) -> str:
+    parts = []
+    for lx, ly, tilt in ((-6, 0.5, -12), (-3, 1.15, -8), (0, 1.45, 0), (3, 1.15, 8), (6, 0.5, 12)):
+        pos = local_to_world(cx, 0, cz, rot_y, lx, ly, 0)
+        parts.append(part_xml(name="BridgeDeck", pos=pos, size=(3.6, 0.45, 7.2), color=(112, 72, 42), material=MAT["WoodPlanks"], rot_y=rot_y, rot_z=tilt))
+    for sz in (-3.3, 3.3):
+        p1 = local_to_world(cx, 0, cz, rot_y, 0, 2.6, sz)
+        parts.append(part_xml(name="BridgeRail", pos=p1, size=(14.5, 0.35, 0.35), color=(88, 52, 28), material=MAT["Wood"], rot_y=rot_y))
+        for sx in (-6, 0, 6):
+            pp = local_to_world(cx, 0, cz, rot_y, sx, 1.6, sz)
+            parts.append(part_xml(name="BridgePost", pos=pp, size=(0.45, 2.4, 0.45), color=(82, 48, 26), material=MAT["Wood"], rot_y=rot_y))
+    return model_xml("ThaiWoodenBridge", "\n".join(parts))
 
 
 def build_training_dummies() -> str:
     dummies = [
-        (1, "straw", "หุ่นฟาง (ขั้น 1)", "เริ่มต้น | +10 พลัง/ครั้ง", -28, (212, 178, 92), (138, 92, 46), (185, 42, 42), MAT["WoodPlanks"], MAT["Wood"], False, None),
-        (2, "banana", "ต้นกล้วย (ขั้น 2)", "พลัง 500+ | +250 พลัง/ครั้ง", -17, (92, 168, 64), (214, 194, 145), (64, 142, 52), MAT["Grass"], MAT["WoodPlanks"], False, None),
-        (3, "straw", "หุ่นไม้สัก (ขั้น 3)", "พลัง 50K+ | +15K พลัง/ครั้ง", -6, (122, 68, 36), (242, 238, 224), (235, 190, 62), MAT["Wood"], MAT["SmoothPlastic"], False, None),
-        (4, "stele", "เสาหินอักขระ (ขั้น 4)", "พลัง 100M+ | +2.5M พลัง/ครั้ง", 6, (82, 86, 98), (255, 212, 72), (255, 220, 88), MAT["Slate"], MAT["Neon"], True, (255, 212, 78)),
-        (5, "stele", "ศิลาทองคำ (ขั้น 5)", "พลัง 100B+ | +500M พลัง/ครั้ง", 17, (212, 162, 46), (255, 232, 105), (255, 115, 45), MAT["Metal"], MAT["Neon"], True, (255, 215, 70)),
-        (6, "stele", "แท่นเหล็กไหล (ขั้น 6)", "พลัง 100T+ | +100B พลัง/ครั้ง", 28, (38, 34, 54), (185, 95, 255), (115, 235, 255), MAT["Metal"], MAT["Neon"], True, (185, 105, 255)),
+        (1, "straw", "หุ่นฟาง (ขั้น 1)", "เริ่มต้น | +10 พลัง/ครั้ง", -45, (204, 170, 90), (128, 86, 44), (168, 38, 38), MAT["WoodPlanks"], MAT["Wood"], False, None),
+        (2, "banana", "ต้นกล้วย (ขั้น 2)", "พลัง 500+ | +250 พลัง/ครั้ง", -27, (84, 146, 58), (204, 184, 136), (58, 128, 48), MAT["Grass"], MAT["WoodPlanks"], False, None),
+        (3, "straw", "หุ่นไม้สัก (ขั้น 3)", "พลัง 50K+ | +15K พลัง/ครั้ง", -9, (112, 62, 34), (236, 232, 218), (224, 180, 58), MAT["Wood"], MAT["SmoothPlastic"], False, None),
+        (4, "stele", "เสาหินอักขระ (ขั้น 4)", "พลัง 100M+ | +2.5M พลัง/ครั้ง", 9, (78, 82, 92), (255, 212, 72), (255, 220, 88), MAT["Slate"], MAT["Neon"], True, (255, 212, 78)),
+        (5, "stele", "ศิลาทองคำ (ขั้น 5)", "พลัง 100B+ | +500M พลัง/ครั้ง", 27, (198, 152, 46), (255, 232, 105), (255, 115, 45), MAT["Metal"], MAT["Neon"], True, (255, 215, 70)),
+        (6, "stele", "แท่นเหล็กไหล (ขั้น 6)", "พลัง 100T+ | +100B พลัง/ครั้ง", 45, (38, 34, 54), (185, 95, 255), (115, 235, 255), MAT["Metal"], MAT["Neon"], True, (185, 105, 255)),
     ]
     items = []
     for tier, style, name, sub, z, body_col, rope_col, band_col, mat, rope_mat, glow, glow_col in dummies:
-        x = 38
+        x = 74
         parts = []
         torso_children = (
             billboard_xml(name, sub, 6.2 if style == "banana" else 4.2, glow_col if glow else (255, 235, 140), "SignBillboard", 6.2, 1.85, 32)
@@ -560,127 +599,138 @@ def build_training_dummies() -> str:
 
 def build_perimeter_wall() -> str:
     parts = []
-    R = 84
-    parts.append(part_xml(name="WallNorth", pos=(0, 2.2, -R), size=(R * 2, 4.4, 2.2), color=(198, 188, 170), material=MAT["Concrete"]))
-    parts.append(part_xml(name="WallSouth", pos=(0, 2.2, R), size=(R * 2, 4.4, 2.2), color=(198, 188, 170), material=MAT["Concrete"]))
-    parts.append(part_xml(name="WallWest", pos=(-R, 2.2, 0), size=(2.2, 4.4, R * 2), color=(198, 188, 170), material=MAT["Concrete"]))
-    parts.append(part_xml(name="WallEast", pos=(R, 2.2, 0), size=(2.2, 4.4, R * 2), color=(198, 188, 170), material=MAT["Concrete"]))
-    for i in range(-84, 85, 28):
+    R = 128
+    parts.append(part_xml(name="WallNorth", pos=(0, 2.4, -R), size=(R * 2, 4.8, 2.6), color=(186, 176, 158), material=MAT["Cobblestone"]))
+    parts.append(part_xml(name="WallSouth", pos=(0, 2.4, R), size=(R * 2, 4.8, 2.6), color=(186, 176, 158), material=MAT["Cobblestone"]))
+    parts.append(part_xml(name="WallWest", pos=(-R, 2.4, 0), size=(2.6, 4.8, R * 2), color=(186, 176, 158), material=MAT["Cobblestone"]))
+    parts.append(part_xml(name="WallEast", pos=(R, 2.4, 0), size=(2.6, 4.8, R * 2), color=(186, 176, 158), material=MAT["Cobblestone"]))
+    for i in range(-128, 129, 32):
         for px, pz in ((i, -R), (i, R), (-R, i), (R, i)):
-            parts.append(part_xml(name="WallPost", pos=(px, 3.2, pz), size=(3.2, 6.4, 3.2), color=(212, 200, 178), material=MAT["Concrete"]))
-            parts.append(part_xml(name="LotusFinial", pos=(px, 7.1, pz), size=(1.5, 1.8, 1.5), color=(245, 200, 62), material=MAT["Metal"], shape=0))
+            parts.append(part_xml(name="WallPost", pos=(px, 3.6, pz), size=(3.6, 7.2, 3.6), color=(198, 188, 168), material=MAT["Cobblestone"]))
+            parts.append(part_xml(name="LotusFinial", pos=(px, 8.0, pz), size=(1.7, 2.1, 1.7), color=(232, 188, 58), material=MAT["Metal"], shape=0))
     return folder_xml("VillageWall", "\n".join(parts))
 
 
 def build_hub() -> str:
     items = [
-        part_xml(name="HubOuterGrass", pos=(0, -1.8, 0), size=(220, 1.6, 220), color=(42, 82, 42), material=MAT["Grass"]),
-        part_xml(name="HubGround", pos=(0, -1, 0), size=(170, 2, 170), color=(58, 106, 52), material=MAT["Grass"]),
-        part_xml(name="HubDirtPlaza", pos=(0, 0.04, 2), size=(64, 0.16, 68), color=(164, 128, 82), material=MAT["Sand"]),
-        part_xml(name="PathNorthSouth", pos=(0, 0.06, -12), size=(14, 0.18, 108), color=(172, 136, 88), material=MAT["Sand"]),
-        part_xml(name="PathEastWest", pos=(0, 0.06, 0), size=(112, 0.18, 12), color=(172, 136, 88), material=MAT["Sand"]),
-        part_xml(name="HubInnerGoldBorder", pos=(0, 0.09, -4), size=(28, 0.14, 28), color=(228, 182, 58), material=MAT["Metal"]),
-        part_xml(name="HubInnerRing", pos=(0, 0.12, -4), size=(25, 0.18, 25), color=(132, 42, 38), material=MAT["Brick"]),
+        part_xml(name="HubOuterGrass", pos=(0, -1.9, 0), size=(320, 1.8, 320), color=(38, 72, 38), material=MAT["Grass"]),
+        part_xml(name="HubGround", pos=(0, -1, 0), size=(260, 2, 260), color=(52, 94, 46), material=MAT["Grass"]),
+        part_xml(name="HubDirtPlaza", pos=(0, 0.04, 2), size=(86, 0.16, 92), color=(152, 122, 82), material=MAT["Sand"]),
+        part_xml(name="PathNorthSouth", pos=(0, 0.06, -10), size=(20, 0.18, 188), color=(158, 128, 86), material=MAT["Sand"]),
+        part_xml(name="PathEastWest", pos=(0, 0.06, 0), size=(176, 0.18, 18), color=(158, 128, 86), material=MAT["Sand"]),
+        part_xml(name="HubInnerGoldBorder", pos=(0, 0.09, -6), size=(36, 0.14, 36), color=(218, 174, 56), material=MAT["Metal"]),
+        part_xml(name="HubInnerRing", pos=(0, 0.12, -6), size=(32, 0.18, 32), color=(122, 42, 36), material=MAT["Brick"]),
         part_xml(
             name="PortalPlazaFloor",
-            pos=(0, 0.12, -58),
-            size=(116, 0.25, 22),
-            color=(72, 66, 78),
+            pos=(0, 0.25, -96),
+            size=(196, 0.5, 30),
+            color=(68, 64, 74),
             material=MAT["Cobblestone"],
-            children=billboard_xml("ซุ้มประตูวาร์ป 5 ด่าน", "ด่าน 1 เข้าได้ทันที | ด่าน 2-5 ปลดล็อกเมื่อพลังถึง!", 22.5, (255, 224, 105), "SignBillboard", 13.0, 3.0, 80),
+            children=billboard_xml("ซุ้มประตูวาร์ป 5 ด่าน", "ด่าน 1 เข้าได้ทันที | ด่าน 2-5 ปลดล็อกเมื่อพลังถึง!", 23.0, (255, 224, 105), "SignBillboard", 14.0, 3.2, 90),
         ),
-        part_xml(name="PortalPlazaTrim", pos=(0, 0.16, -47), size=(116, 0.2, 1.0), color=(242, 196, 58), material=MAT["Metal"]),
+        part_xml(name="PortalPlazaTrim", pos=(0, 0.3, -81), size=(196, 0.28, 1.4), color=(232, 186, 58), material=MAT["Metal"]),
         (
             f'<Item class="SpawnLocation" referent="{next_ref()}">\n'
             f"    <Properties>\n"
             f'      <string name="Name">HubSpawn</string>\n'
             f'      <bool name="Anchored">true</bool>\n'
             f'      <bool name="CanCollide">true</bool>\n'
-            f"      {cframe_xml(0, 0.5, 22, 0)}\n"
-            f'      <Vector3 name="size"><X>10</X><Y>1</Y><Z>10</Z></Vector3>\n'
-            f'      <Color3uint8 name="Color3uint8">{color3uint8(245, 200, 62)}</Color3uint8>\n'
-            f'      <token name="Material">{MAT["SmoothPlastic"]}</token>\n'
+            f"      {cframe_xml(0, 0.5, 34, 0)}\n"
+            f'      <Vector3 name="size"><X>12</X><Y>1</Y><Z>12</Z></Vector3>\n'
+            f'      <Color3uint8 name="Color3uint8">{color3uint8(228, 186, 68)}</Color3uint8>\n'
+            f'      <token name="Material">{MAT["Cobblestone"]}</token>\n'
             f'      <token name="TopSurface">0</token>\n'
             f'      <token name="BottomSurface">0</token>\n'
             f"    </Properties>\n"
             f"  </Item>"
         ),
-        build_thai_sala("CentralThaiSala", 0, 0, -4, 1.05, (148, 28, 28), "หมู่บ้านไทยยามราตรี (Safe Zone)", "ฟันหุ่นเพิ่มพลัง -> ตีดาบ -> เดินเข้าซุ้มวาร์ปด่าน 1-5"),
-        build_thai_house("ThaiHouse_South", 0, 62, 180, 1.05),
-        build_thai_house("ThaiHouse_SouthWest", -48, 56, 155, 0.95),
-        build_thai_house("ThaiHouse_SouthEast", 48, 56, -155, 0.95),
-        build_thai_house("ThaiHouse_West", -70, 2, 90, 0.92),
-        build_thai_house("ThaiHouse_East", 68, 0, -90, 0.92),
-        build_lotus_pond("LotusPond_Left", -19, 34, 18, 14),
-        build_lotus_pond("LotusPond_Right", 19, 34, 18, 14),
-        build_thai_sala("ThaiForgeShop", -44, 0, -12, 0.82, (168, 62, 24), "โรงตีดาบ & ร้านค้าไทย", "กด [E] อัปเกรดอาวุธ ชุดเกราะ รองเท้า จุติ"),
+        build_thai_sala("CentralThaiSala", 0, 0, -6, 1.25, (138, 28, 28), "หมู่บ้านไทยยามราตรี (Safe Zone)", "ฟันหุ่นเพิ่มพลัง -> ตีดาบ -> เข้าซุ้มวาร์ปด่าน 1-5"),
+        build_thai_house("ThaiHouse_SouthCenter", 0, 104, 180, 1.12),
+        build_thai_house("ThaiHouse_SouthWest", -68, 94, 155, 1.05),
+        build_thai_house("ThaiHouse_SouthEast", 68, 94, -155, 1.05),
+        build_thai_house("ThaiHouse_WestMid", -106, 2, 90, 1.0),
+        build_thai_house("ThaiHouse_EastNorth", 108, -36, -90, 1.0),
+        build_thai_house("ThaiHouse_EastSouth", 108, 36, -90, 1.0),
+        build_lotus_pond("LotusPond_Left", -38, 56, 32, 22),
+        build_lotus_pond("LotusPond_Right", 38, 56, 32, 22),
+        build_wooden_bridge(-38, 56, 0),
+        build_wooden_bridge(38, 56, 0),
+        build_rock_cluster(-56, 46, 1.2),
+        build_rock_cluster(-22, 68, 1.0),
+        build_rock_cluster(56, 46, 1.2),
+        build_rock_cluster(22, 68, 1.0),
+        build_rock_cluster(-88, -68, 1.4),
+        build_rock_cluster(94, -70, 1.3),
+        build_thai_sala("ThaiForgeShop", -76, 0, -28, 0.95, (158, 58, 24), "โรงตีดาบ & ร้านค้าไทย", "กด [E] อัปเกรดอาวุธ ชุดเกราะ รองเท้า จุติ"),
         part_xml(
             name="ForgeAnvilPad",
-            pos=(-34, 1.5, -12),
-            size=(4.5, 3, 4.5),
+            pos=(-62, 1.5, -28),
+            size=(5.0, 3, 5.0),
             color=(255, 130, 40),
             material=MAT["Neon"],
-            children=point_light_xml((255, 145, 50), 2.5, 22) + prompt_xml("ForgePrompt", "เปิดโรงตีดาบ / ร้านค้า", "ช่างตีดาบไทย"),
+            children=point_light_xml((255, 145, 50), 2.5, 28) + prompt_xml("ForgePrompt", "เปิดโรงตีดาบ / ร้านค้า", "ช่างตีดาบไทย"),
         ),
-        part_xml(name="ForgeFurnace", pos=(-44, 3.2, -20), size=(5.5, 6.4, 4.5), color=(96, 92, 94), material=MAT["Cobblestone"]),
-        part_xml(name="ForgeFire", pos=(-44, 2.2, -17.6), size=(3.2, 2.4, 0.8), color=(255, 115, 32), material=MAT["Neon"], children=point_light_xml((255, 125, 40), 2.6, 26)),
-        part_xml(name="ForgeBarrel", pos=(-33, 1.5, -18), size=(2.8, 2.2, 2.2), color=(118, 72, 38), material=MAT["Wood"], shape=2, rot_z=90),
-        part_xml(name="ForgeChest", pos=(-33, 1.2, -6), size=(3.4, 2.2, 2.4), color=(132, 74, 36), material=MAT["Wood"]),
-        part_xml(name="ForgeChestGold", pos=(-33, 2.0, -6), size=(3.6, 0.4, 2.6), color=(245, 200, 62), material=MAT["Metal"]),
-        build_thai_sala("AmuletGachaShrine", -44, 0, 18, 0.76, (96, 40, 145), "ซุ้มเปิดผอบเครื่องรางไทย", "กด [E] สุ่ม กุมารทอง / นางกวัก / พญาครุฑ"),
+        part_xml(name="ForgeFurnace", pos=(-76, 3.5, -40), size=(6.4, 7.0, 5.2), color=(88, 84, 86), material=MAT["Cobblestone"]),
+        part_xml(name="ForgeFire", pos=(-76, 2.4, -37.2), size=(3.6, 2.6, 0.9), color=(255, 115, 32), material=MAT["Neon"], children=point_light_xml((255, 125, 40), 2.8, 30)),
+        part_xml(name="ForgeBarrel", pos=(-60, 1.5, -36), size=(3.0, 2.4, 2.4), color=(112, 68, 36), material=MAT["Wood"], shape=2, rot_z=90),
+        part_xml(name="ForgeChest", pos=(-60, 1.3, -20), size=(3.8, 2.4, 2.6), color=(126, 70, 34), material=MAT["Wood"]),
+        part_xml(name="ForgeChestGold", pos=(-60, 2.2, -20), size=(4.0, 0.45, 2.8), color=(236, 192, 58), material=MAT["Metal"]),
+        build_thai_sala("AmuletGachaShrine", -76, 0, 32, 0.88, (92, 38, 138), "ซุ้มเปิดผอบเครื่องรางไทย", "กด [E] สุ่ม กุมารทอง / นางกวัก / พญาครุฑ"),
         part_xml(
             name="GachaPedestal",
-            pos=(-34, 1.5, 18),
-            size=(4.2, 3, 4.2),
-            color=(228, 182, 58),
+            pos=(-62, 1.5, 32),
+            size=(4.6, 3, 4.6),
+            color=(222, 178, 56),
             material=MAT["Metal"],
-            children=point_light_xml((135, 225, 255), 2.6, 26) + prompt_xml("GachaPrompt", "เปิดผอบสุ่มเครื่องราง (500 เหรียญ)", "ผอบแก้วอาคม"),
+            children=point_light_xml((135, 225, 255), 2.6, 28) + prompt_xml("GachaPrompt", "เปิดผอบสุ่มเครื่องราง (500 เหรียญ)", "ผอบแก้วอาคม"),
         ),
-        part_xml(name="GachaCrystalDome", pos=(-34, 4.8, 18), size=(4.2, 4.2, 4.2), color=(145, 232, 255), material=MAT["Neon"], shape=0, transparency=0.45, can_collide=False),
+        part_xml(name="GachaCrystalDome", pos=(-62, 5.0, 32), size=(4.6, 4.6, 4.6), color=(145, 232, 255), material=MAT["Neon"], shape=0, transparency=0.45, can_collide=False),
         part_xml(
             name="TrainingGround",
-            pos=(38, 0.1, 0),
-            size=(24, 0.25, 68),
-            color=(162, 126, 78),
+            pos=(74, 0.1, 0),
+            size=(36, 0.25, 116),
+            color=(156, 122, 78),
             material=MAT["Sand"],
-            children=billboard_xml("ลานซ้อมฟันดาบ 5 ขั้น", "กด [E] ที่หุ่นเพื่อออโต้ฟันปลดล็อกด่าน!", 12.5, (110, 235, 255), "SignBillboard", 10.0, 2.6, 60),
+            children=billboard_xml("ลานซ้อมฟันดาบ 6 ขั้น", "กด [E] ที่หุ่นเพื่อออโต้ฟันปลดล็อกด่าน!", 14.0, (110, 235, 255), "SignBillboard", 11.0, 2.8, 70),
         ),
-        part_xml(name="TrainFenceRailN", pos=(38, 2.2, -34), size=(24, 0.45, 0.45), color=(118, 74, 40), material=MAT["Wood"]),
-        part_xml(name="TrainFenceRailNL", pos=(38, 1.1, -34), size=(24, 0.4, 0.4), color=(118, 74, 40), material=MAT["Wood"]),
-        part_xml(name="TrainFenceRailS", pos=(38, 2.2, 34), size=(24, 0.45, 0.45), color=(118, 74, 40), material=MAT["Wood"]),
-        part_xml(name="TrainFenceRailSL", pos=(38, 1.1, 34), size=(24, 0.4, 0.4), color=(118, 74, 40), material=MAT["Wood"]),
-        part_xml(name="TrainFenceSideN", pos=(26, 2.2, -22), size=(0.45, 0.45, 22), color=(118, 74, 40), material=MAT["Wood"]),
-        part_xml(name="TrainFenceSideS", pos=(26, 2.2, 22), size=(0.45, 0.45, 22), color=(118, 74, 40), material=MAT["Wood"]),
-        part_xml(name="MarketStallRoof", pos=(24, 7.2, 42), size=(10, 0.8, 7), color=(168, 128, 66), material=MAT["Grass"], rot_x=14),
-        part_xml(name="MarketStallCounter", pos=(24, 2.0, 42), size=(8.5, 2.4, 3.2), color=(118, 72, 38), material=MAT["WoodPlanks"]),
-        part_xml(name="ClayJar1", pos=(18, 1.3, 42), size=(2.2, 2.4, 2.2), color=(152, 86, 52), material=MAT["Brick"], shape=0),
-        part_xml(name="ClayJar2", pos=(29, 1.3, 43), size=(2.2, 2.4, 2.2), color=(152, 86, 52), material=MAT["Brick"], shape=0),
-        part_xml(name="ClayJar3", pos=(-22, 1.3, 24), size=(2.2, 2.4, 2.2), color=(152, 86, 52), material=MAT["Brick"], shape=0),
+        part_xml(name="TrainFenceRailN", pos=(74, 2.3, -58), size=(36, 0.48, 0.48), color=(108, 68, 36), material=MAT["Wood"]),
+        part_xml(name="TrainFenceRailNL", pos=(74, 1.15, -58), size=(36, 0.42, 0.42), color=(108, 68, 36), material=MAT["Wood"]),
+        part_xml(name="TrainFenceRailS", pos=(74, 2.3, 58), size=(36, 0.48, 0.48), color=(108, 68, 36), material=MAT["Wood"]),
+        part_xml(name="TrainFenceRailSL", pos=(74, 1.15, 58), size=(36, 0.42, 0.42), color=(108, 68, 36), material=MAT["Wood"]),
+        part_xml(name="TrainFenceSideN", pos=(56, 2.3, -36), size=(0.48, 0.48, 44), color=(108, 68, 36), material=MAT["Wood"]),
+        part_xml(name="TrainFenceSideS", pos=(56, 2.3, 36), size=(0.48, 0.48, 44), color=(108, 68, 36), material=MAT["Wood"]),
+        part_xml(name="MarketStallRoof", pos=(36, 7.2, 82), size=(11, 0.85, 7.5), color=(158, 122, 62), material=MAT["Grass"], rot_x=14),
+        part_xml(name="MarketStallCounter", pos=(36, 2.0, 82), size=(9.5, 2.4, 3.4), color=(112, 68, 36), material=MAT["WoodPlanks"]),
+        part_xml(name="ClayJar1", pos=(29, 1.3, 82), size=(2.2, 2.4, 2.2), color=(142, 80, 48), material=MAT["Brick"], shape=0),
+        part_xml(name="ClayJar2", pos=(43, 1.3, 83), size=(2.2, 2.4, 2.2), color=(142, 80, 48), material=MAT["Brick"], shape=0),
+        part_xml(name="ClayJar3", pos=(-24, 1.3, 36), size=(2.2, 2.4, 2.2), color=(142, 80, 48), material=MAT["Brick"], shape=0),
+        part_xml(name="ClayJar4", pos=(24, 1.3, 36), size=(2.2, 2.4, 2.2), color=(142, 80, 48), material=MAT["Brick"], shape=0),
     ]
 
     portal_configs = [
-        (1, -44, "ด่าน 1: ป่าชานหมู่บ้าน", "ปลดล็อกแล้ว! | บอส: เสือสมิง", (95, 235, 125)),
-        (2, -22, "ด่าน 2: ป่าช้าและวัดร้าง", "ต้องใช้พลัง 100K+ | บอส: ผีเปรต", (185, 125, 255)),
+        (1, -76, "ด่าน 1: ป่าชานหมู่บ้าน", "ปลดล็อกแล้ว! | บอส: เสือสมิง", (95, 235, 125)),
+        (2, -38, "ด่าน 2: ป่าช้าและวัดร้าง", "ต้องใช้พลัง 100K+ | บอส: ผีเปรต", (185, 125, 255)),
         (3, 0, "ด่าน 3: ลุ่มน้ำโขงและถ้ำนาคา", "ต้องใช้พลัง 100M+ | บอส: พญาชาละวัน", (75, 215, 255)),
-        (4, 22, "ด่าน 4: หุบเขายักษ์", "ต้องใช้พลัง 100B+ | บอส: ยักษ์วัดแจ้ง", (255, 125, 65)),
-        (5, 44, "ด่าน 5: ป่าหิมพานต์", "ต้องใช้พลัง 100T+ | พญาครุฑ & พญานาค", (255, 215, 65)),
+        (4, 38, "ด่าน 4: หุบเขายักษ์", "ต้องใช้พลัง 100B+ | บอส: ยักษ์วัดแจ้ง", (255, 125, 65)),
+        (5, 76, "ด่าน 5: ป่าหิมพานต์", "ต้องใช้พลัง 100T+ | พญาครุฑ & พญานาค", (255, 215, 65)),
     ]
-    items.append(folder_xml("WarpPortals", "\n".join(build_warp_portal(z, x, -58, t, s, c) for z, x, t, s, c in portal_configs)))
+    items.append(folder_xml("WarpPortals", "\n".join(build_warp_portal(z, x, -96, t, s, c) for z, x, t, s, c in portal_configs)))
 
     lantern_coords = [
-        (-9, 18), (9, 18), (-9, 36), (9, 36),
-        (-26, -24), (24, -24), (-26, 20), (24, 20),
-        (-55, -45), (-33, -45), (-11, -45), (11, -45), (33, -45), (55, -45),
-        (-26, 48), (26, 48),
+        (-14, 24), (14, 24), (-14, 52), (14, 52), (-14, -46), (14, -46),
+        (-42, -16), (42, -16), (-42, 16), (42, 16),
+        (-92, -78), (-56, -78), (-20, -78), (20, -78), (56, -78), (92, -78),
+        (-46, 82), (46, 82),
     ]
-    items.append(folder_xml("NightLanterns", "\n".join(build_street_lantern(lx, lz) for lx, lz in lantern_coords)))
+    items.append(folder_xml("NightLanterns", "\n".join(build_street_lantern(lx, lz, 11) for lx, lz in lantern_coords)))
 
     hub_trees = [
-        (-72, -70), (-66, -34), (72, -70), (66, -34),
-        (-74, 42), (-74, 72), (74, 42), (74, 72),
-        (-26, 68), (26, 68),
+        (-112, -108), (-110, -56), (112, -108), (110, -72),
+        (-112, 64), (-112, 110), (112, 72), (112, 110),
+        (-36, 108), (36, 108), (-44, -56), (44, -56),
+        (98, -8), (-94, -62),
     ]
-    items.append(folder_xml("VillageTrees", "\n".join(build_tree(tx, tz, (74, 48, 30), (32, 82, 46), 15, 8) for tx, tz in hub_trees)))
+    items.append(folder_xml("VillageTrees", "\n".join(build_tree(tx, tz, (74, 48, 30), (38, 86, 44), 17, 9) for tx, tz in hub_trees)))
     items.append(build_perimeter_wall())
 
     return folder_xml("Hub", "\n".join(items))
@@ -713,8 +763,22 @@ def build_next_zone_gate(target_zone_id, cx, cz, rot_y, title, sub, glow_color, 
     return model_xml(f"Gate_ToZone{target_zone_id}", "\n".join(parts))
 
 
+def shift_xml_coords(xml_str: str, dx: float, dz: float) -> str:
+    def _repl(m):
+        x = float(m.group(1)) + dx
+        y = m.group(2)
+        z = float(m.group(3)) + dz
+        return f'<CoordinateFrame name="CFrame">\n    <X>{x:.4f}</X><Y>{y}</Y><Z>{z:.4f}</Z>'
+    return re.sub(
+        r'<CoordinateFrame name="CFrame">\s*<X>([^<]+)</X><Y>([^<]+)</Y><Z>([^<]+)</Z>',
+        _repl,
+        xml_str,
+    )
+
+
 def build_zones() -> str:
-    items = []
+    z1, z2, z3, z4, z5 = [], [], [], [], []
+    items = z1
 
     # ZONE 1: ป่าชานหมู่บ้าน (Z = -180)
     items.append(part_xml(name="Zone1_Ground", pos=(0, -1, -180), size=(130, 2, 130), color=(72, 122, 56), material=MAT["Grass"]))
@@ -747,7 +811,8 @@ def build_zones() -> str:
     for tx, tz in ((-52, -132), (52, -132), (-54, -228), (54, -228), (26, -234)):
         items.append(build_tree(tx, tz, (82, 54, 34), (46, 118, 48), 14, 8))
 
-    # ZONE 2: ป่าช้าและวัดร้าง (X = -185)
+    # ZONE 2: ป่าช้าและวัดร้าง (X = -285)
+    items = z2
     items.append(part_xml(name="Zone2_Ground", pos=(-185, -1, 0), size=(130, 2, 130), color=(62, 58, 70), material=MAT["Slate"]))
     items.append(build_return_portal(2, -125, 16))
     items.append(
@@ -771,7 +836,8 @@ def build_zones() -> str:
     for tx, tz in ((-148, -46), (-148, 46), (-230, 44), (-234, -10)):
         items.append(build_tree(tx, tz, (48, 40, 44), (58, 48, 72), 15, 7))
 
-    # ZONE 3: ลุ่มน้ำโขงและถ้ำนาคา (Z = 185)
+    # ZONE 3: ลุ่มน้ำโขงและถ้ำนาคา (Z = 285)
+    items = z3
     items.append(part_xml(name="Zone3_Ground", pos=(0, -1, 185), size=(130, 2, 130), color=(54, 102, 72), material=MAT["Grass"]))
     items.append(part_xml(name="Zone3_Water", pos=(0, -0.15, 185), size=(112, 0.45, 112), color=(36, 152, 162), material=MAT["SmoothPlastic"], transparency=0.28, can_collide=False))
     items.append(build_return_portal(3, 16, 125))
@@ -790,7 +856,8 @@ def build_zones() -> str:
     for tx, tz in ((-52, 152), (52, 145), (-50, 226), (52, 226)):
         items.append(build_tree(tx, tz, (74, 54, 34), (38, 122, 68), 14, 8))
 
-    # ZONE 4: หุบเขายักษ์ & ป้อมปราการยักษ์ (X = 185)
+    # ZONE 4: หุบเขายักษ์ & ป้อมปราการยักษ์ (X = 285)
+    items = z4
     items.append(part_xml(name="Zone4_Ground", pos=(185, -1, 0), size=(130, 2, 130), color=(118, 92, 66), material=MAT["Sand"]))
     items.append(build_return_portal(4, 125, 16))
     items.append(part_xml(name="FortWallBack", pos=(236, 9, 0), size=(8, 18, 108), color=(138, 116, 88), material=MAT["Cobblestone"]))
@@ -815,7 +882,8 @@ def build_zones() -> str:
     items.append(part_xml(name="YakshaBossArena", pos=(204, 0.7, 0), size=(42, 1.4, 42), color=(152, 128, 92), material=MAT["Cobblestone"], children=billboard_xml("ลานบอสยักษ์วัดแจ้ง", "บอสประจำด่าน 4", 11, (255, 195, 65), "ArenaSign", 9.5, 2.4, 55)))
     items.append(build_next_zone_gate(5, 185, -50, 0, "ทางไปด่าน 5: ป่าหิมพานต์", "ต้องใช้พลัง 100T+", (255, 215, 65), (228, 178, 52)))
 
-    # ZONE 5: ป่าหิมพานต์ (X = 185, Z = -185)
+    # ZONE 5: ป่าหิมพานต์ (X = 285, Z = -285)
+    items = z5
     items.append(part_xml(name="Zone5_Ground", pos=(185, -1, -185), size=(136, 2, 136), color=(214, 182, 92), material=MAT["Cobblestone"]))
     for cx, cz, r in ((124, -185, 22), (246, -185, 22), (185, -124, 22), (185, -246, 22), (134, -134, 18), (236, -134, 18), (134, -236, 18), (236, -236, 18)):
         items.append(part_xml(name="HimavantaCloud", pos=(cx, -2.5, cz), size=(r, 7, r), color=(248, 244, 236), material=MAT["SmoothPlastic"], shape=0, transparency=0.15, can_collide=False))
@@ -832,7 +900,14 @@ def build_zones() -> str:
     ):
         items.append(build_tree(tx, tz, (205, 162, 62), leaf_col, 17, 10))
 
-    return folder_xml("MonsterZones", "\n".join(items))
+    all_zones = [
+        shift_xml_coords("\n".join(z1), 0, -100),
+        shift_xml_coords("\n".join(z2), -100, 0),
+        shift_xml_coords("\n".join(z3), 0, 100),
+        shift_xml_coords("\n".join(z4), 100, 0),
+        shift_xml_coords("\n".join(z5), 100, -100),
+    ]
+    return folder_xml("MonsterZones", "\n".join(all_zones))
 
 
 def script_item_xml(class_name, name, source_code) -> str:
@@ -867,41 +942,53 @@ def build_rbxlx():
   <Item class="Lighting" referent="{next_ref()}">
     <Properties>
       <string name="Name">Lighting</string>
-      <float name="ClockTime">20.8</float>
-      <float name="Brightness">1.65</float>
-      <Color3 name="Ambient"><R>0.16</R><G>0.16</G><B>0.24</B></Color3>
-      <Color3 name="OutdoorAmbient"><R>0.20</R><G>0.22</G><B>0.34</B></Color3>
-      <Color3 name="FogColor"><R>0.07</R><G>0.08</G><B>0.16</B></Color3>
-      <float name="FogStart">150</float>
-      <float name="FogEnd">580</float>
+      <token name="Technology">4</token>
+      <float name="ClockTime">20.6</float>
+      <float name="Brightness">1.8</float>
+      <float name="EnvironmentDiffuseScale">0.65</float>
+      <float name="EnvironmentSpecularScale">0.85</float>
+      <Color3 name="Ambient"><R>0.18</R><G>0.18</G><B>0.26</B></Color3>
+      <Color3 name="OutdoorAmbient"><R>0.22</R><G>0.24</G><B>0.36</B></Color3>
+      <Color3 name="FogColor"><R>0.07</R><G>0.08</G><B>0.15</B></Color3>
+      <float name="FogStart">190</float>
+      <float name="FogEnd">720</float>
       <bool name="GlobalShadows">true</bool>
     </Properties>
     <Item class="Sky" referent="{next_ref()}">
       <Properties>
         <string name="Name">ThaiNightSky</string>
         <bool name="CelestialBodiesShown">true</bool>
-        <int name="StarCount">3500</int>
-        <float name="MoonAngularSize">18</float>
+        <int name="StarCount">4000</int>
+        <float name="MoonAngularSize">16</float>
       </Properties>
     </Item>
     <Item class="Atmosphere" referent="{next_ref()}">
       <Properties>
         <string name="Name">NightAtmosphere</string>
-        <float name="Density">0.24</float>
-        <float name="Offset">0.15</float>
-        <Color3 name="Color"><R>0.14</R><G>0.16</G><B>0.28</B></Color3>
+        <float name="Density">0.22</float>
+        <float name="Offset">0.2</float>
+        <Color3 name="Color"><R>0.15</R><G>0.17</G><B>0.28</B></Color3>
         <Color3 name="Decay"><R>0.08</R><G>0.09</G><B>0.16</B></Color3>
-        <float name="Glare">0.12</float>
-        <float name="Haze">1.1</float>
+        <float name="Glare">0.1</float>
+        <float name="Haze">1.0</float>
       </Properties>
     </Item>
     <Item class="BloomEffect" referent="{next_ref()}">
       <Properties>
         <string name="Name">LanternBloom</string>
         <bool name="Enabled">true</bool>
-        <float name="Intensity">0.55</float>
-        <float name="Size">24</float>
-        <float name="Threshold">1.05</float>
+        <float name="Intensity">0.36</float>
+        <float name="Size">22</float>
+        <float name="Threshold">1.25</float>
+      </Properties>
+    </Item>
+    <Item class="ColorCorrectionEffect" referent="{next_ref()}">
+      <Properties>
+        <string name="Name">RealisticTone</string>
+        <bool name="Enabled">true</bool>
+        <float name="Brightness">0.03</float>
+        <float name="Contrast">0.12</float>
+        <float name="Saturation">0.12</float>
       </Properties>
     </Item>
   </Item>

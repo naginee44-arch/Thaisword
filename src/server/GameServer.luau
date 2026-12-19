@@ -70,12 +70,23 @@ local function getDefaultData()
 		},
 		GoldBoostUntil = 0,
 		PowerBoostUntil = 0,
+		JoinTime = os.time(),
+		ClaimedPlaytime = {},
+		ClaimedQuests = {},
+		RedeemedCodes = {},
+		Stats = {
+			DummyHits = 0,
+			MonstersKilled = 0,
+			BossesKilled = 0,
+			GachaRolls = 0,
+		},
 	}
 end
 
 local function getGoldPassMult(data)
 	local passes = data.Passes or {}
-	local m = (passes.X2Gold and 2 or 1) * (passes.VIP and 1.5 or 1)
+	local bootsCfg = GameConfig.Boots[data.BootsId] or GameConfig.Boots[1]
+	local m = (passes.X2Gold and 2 or 1) * (passes.VIP and 1.5 or 1) * (1 + (bootsCfg.GoldBonus or 0))
 	if (data.GoldBoostUntil or 0) > os.time() then
 		m = m * 2
 	end
@@ -458,12 +469,15 @@ local function applyCharacterGear(character, data)
 		end
 	end
 
-	-- WalkSpeed + VIP +6 + ฝุ่นประกายวิ่ง
+	-- WalkSpeed + VIP +6 + MaxHealth จากชุดเกราะ + ฝุ่นประกายวิ่ง
 	local bootsCfg = GameConfig.Boots[data.BootsId] or GameConfig.Boots[1]
 	local vipSpeed = (data.Passes and data.Passes.VIP) and 6 or 0
 	local hum = character:FindFirstChildOfClass("Humanoid")
 	if hum then
-		hum.WalkSpeed = (bootsCfg.WalkSpeed or 16) + vipSpeed
+		hum.WalkSpeed = math.min(60, (bootsCfg.WalkSpeed or 16) + vipSpeed)
+		local targetHp = (armorCfg and armorCfg.MaxHealth) or 150
+		hum.MaxHealth = targetHp
+		hum.Health = targetHp
 	end
 	if hrp then
 		local oldTrail = hrp:FindFirstChild("BootsParticles")
@@ -1749,6 +1763,79 @@ ActionRequest.OnServerEvent:Connect(function(player, payload)
 	elseif action == "WarpZone" then
 		local zoneId = tonumber(payload.id)
 		tryWarpPlayerToZone(player, zoneId)
+
+	elseif action == "ClaimPlaytime" then
+		local rId = tonumber(payload.id)
+		local reward = rId and GameConfig.PlaytimeRewards[rId]
+		if not reward then
+			return
+		end
+		data.ClaimedPlaytime = data.ClaimedPlaytime or {}
+		if data.ClaimedPlaytime[tostring(rId)] then
+			CombatFeedback:FireClient(player, { notice = "รับของขวัญชิ้นนี้ไปแล้ว!" })
+			return
+		end
+		local elapsed = os.time() - (data.JoinTime or os.time())
+		if elapsed < reward.Minutes * 60 then
+			local left = math.ceil((reward.Minutes * 60 - elapsed) / 60)
+			CombatFeedback:FireClient(player, { notice = "ต้องออนไลน์อีก " .. tostring(left) .. " นาที!" })
+			return
+		end
+		data.ClaimedPlaytime[tostring(rId)] = true
+		data.Gold += (reward.Gold or 0)
+		data.Power += (reward.Power or 0)
+		if reward.PowerBoostSec then
+			data.PowerBoostUntil = math.max(os.time(), data.PowerBoostUntil or 0) + reward.PowerBoostSec
+		end
+		syncPlayer(player)
+		CombatFeedback:FireClient(player, { notice = "รับของขวัญ " .. reward.Title .. " สำเร็จ!" })
+
+	elseif action == "ClaimQuest" then
+		local qId = tostring(payload.id or "")
+		local quest = nil
+		for _, q in ipairs(GameConfig.Quests) do
+			if q.Id == qId then
+				quest = q
+				break
+			end
+		end
+		if not quest then
+			return
+		end
+		data.ClaimedQuests = data.ClaimedQuests or {}
+		data.Stats = data.Stats or {}
+		if data.ClaimedQuests[qId] then
+			CombatFeedback:FireClient(player, { notice = "รับรางวัลเควสนี้ไปแล้ว!" })
+			return
+		end
+		local cur = data.Stats[quest.StatKey] or 0
+		if cur < quest.Target then
+			CombatFeedback:FireClient(player, { notice = "เควสยังไม่ครบ (" .. tostring(cur) .. "/" .. tostring(quest.Target) .. ")" })
+			return
+		end
+		data.ClaimedQuests[qId] = true
+		data.Gold += (quest.Gold or 0)
+		data.Power += (quest.Power or 0)
+		syncPlayer(player)
+		CombatFeedback:FireClient(player, { notice = "สำเร็จเควส: " .. quest.Title .. "!" })
+
+	elseif action == "RedeemCode" then
+		local code = string.upper(string.gsub(tostring(payload.code or ""), "%s+", ""))
+		local reward = GameConfig.PromoCodes[code]
+		if not reward then
+			CombatFeedback:FireClient(player, { notice = "ไม่พบโค้ด '" .. code .. "' หรือโค้ดหมดอายุแล้ว!" })
+			return
+		end
+		data.RedeemedCodes = data.RedeemedCodes or {}
+		if data.RedeemedCodes[code] then
+			CombatFeedback:FireClient(player, { notice = "คุณใช้โค้ด '" .. code .. "' ไปแล้ว!" })
+			return
+		end
+		data.RedeemedCodes[code] = true
+		data.Gold += (reward.Gold or 0)
+		data.Power += (reward.Power or 0)
+		syncPlayer(player)
+		CombatFeedback:FireClient(player, { notice = "ใช้โค้ด " .. code .. " สำเร็จ! (" .. reward.Label .. ")" })
 
 	elseif action == "BuyPass" then
 		local key = tostring(payload.key or "")

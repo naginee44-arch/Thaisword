@@ -315,6 +315,7 @@ local TAB_DEFS = {
 	{ Key = "Amulets", Label = "เปิดผอบ" },
 	{ Key = "Upgrades", Label = "อัปเกรด/จุติ" },
 	{ Key = "Robux", Label = "x2 / Robux" },
+	{ Key = "Gifts", Label = "ของขวัญ/โค้ด" },
 }
 local tabButtons = {}
 
@@ -957,13 +958,122 @@ local function rebuildForgeUI()
 				ActionRequest:FireServer({ action = "BuyProduct", key = prod.Key })
 			end)
 		end
+
+	elseif ActiveShopTab == "Gifts" then
+		local codeRow = Instance.new("Frame")
+		codeRow.Size = UDim2.new(1, -8, 0, 56)
+		codeRow.BackgroundColor3 = Color3.fromRGB(36, 30, 50)
+		codeRow.Parent = forgeScroll
+		addCorner(codeRow, 9)
+		addStroke(codeRow, Color3.fromRGB(235, 190, 68), 1.4)
+
+		local codeBox = Instance.new("TextBox")
+		codeBox.Size = UDim2.new(1, -160, 0, 38)
+		codeBox.Position = UDim2.new(0, 10, 0.5, -19)
+		codeBox.BackgroundColor3 = Color3.fromRGB(20, 18, 28)
+		codeBox.PlaceholderText = "กรอกโค้ด เช่น THAISWORD, NEWBIE, FREEGOLD"
+		codeBox.Text = ""
+		codeBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+		codeBox.Font = Enum.Font.SourceSansBold
+		codeBox.TextSize = 15
+		codeBox.Parent = codeRow
+		addCorner(codeBox, 7)
+
+		local redeemBtn = Instance.new("TextButton")
+		redeemBtn.Size = UDim2.new(0, 134, 0, 38)
+		redeemBtn.Position = UDim2.new(1, -144, 0.5, -19)
+		redeemBtn.BackgroundColor3 = Color3.fromRGB(45, 165, 88)
+		redeemBtn.Text = "แลกโค้ดฟรี!"
+		redeemBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+		redeemBtn.Font = Enum.Font.SourceSansBold
+		redeemBtn.TextSize = 16
+		redeemBtn.Parent = codeRow
+		addCorner(redeemBtn, 7)
+		redeemBtn.MouseButton1Click:Connect(function()
+			ActionRequest:FireServer({ action = "RedeemCode", code = codeBox.Text })
+			codeBox.Text = ""
+		end)
+
+		for _, r in ipairs(GameConfig.PlaytimeRewards) do
+			local claimed = State.ClaimedPlaytime and State.ClaimedPlaytime[tostring(r.Id)]
+			local elapsed = os.time() - (State.JoinTime or os.time())
+			local ready = elapsed >= (r.Minutes * 60)
+
+			local row = Instance.new("Frame")
+			row.Size = UDim2.new(1, -8, 0, 52)
+			row.BackgroundColor3 = Color3.fromRGB(38, 34, 48)
+			row.Parent = forgeScroll
+			addCorner(row, 8)
+
+			local lbl = Instance.new("TextLabel")
+			lbl.Size = UDim2.new(1, -155, 1, 0)
+			lbl.Position = UDim2.new(0, 12, 0, 0)
+			lbl.BackgroundTransparency = 1
+			lbl.Text = r.Title .. " | +" .. GameConfig.FormatNumber(r.Gold) .. " เหรียญ, +" .. GameConfig.FormatNumber(r.Power) .. " พลัง"
+			lbl.TextColor3 = Color3.fromRGB(255, 232, 125)
+			lbl.Font = Enum.Font.SourceSansBold
+			lbl.TextSize = 15
+			lbl.TextXAlignment = Enum.TextXAlignment.Left
+			lbl.Parent = row
+
+			local btn = Instance.new("TextButton")
+			btn.Size = UDim2.new(0, 134, 0, 36)
+			btn.Position = UDim2.new(1, -144, 0.5, -18)
+			btn.BackgroundColor3 = claimed and Color3.fromRGB(70, 70, 78) or (ready and Color3.fromRGB(45, 168, 88) or Color3.fromRGB(115, 82, 38))
+			btn.Text = claimed and "รับแล้ว" or (ready and "กดรับฟรี!" or ("รอ " .. tostring(math.max(1, math.ceil((r.Minutes * 60 - elapsed) / 60))) .. " นาที"))
+			btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+			btn.Font = Enum.Font.SourceSansBold
+			btn.TextSize = 15
+			btn.Parent = row
+			addCorner(btn, 7)
+			btn.MouseButton1Click:Connect(function()
+				ActionRequest:FireServer({ action = "ClaimPlaytime", id = r.Id })
+			end)
+		end
+
+		for _, q in ipairs(GameConfig.Quests) do
+			local claimed = State.ClaimedQuests and State.ClaimedQuests[q.Id]
+			local cur = (State.Stats and State.Stats[q.StatKey]) or 0
+			local ready = cur >= q.Target
+
+			local row = Instance.new("Frame")
+			row.Size = UDim2.new(1, -8, 0, 52)
+			row.BackgroundColor3 = Color3.fromRGB(34, 42, 46)
+			row.Parent = forgeScroll
+			addCorner(row, 8)
+
+			local lbl = Instance.new("TextLabel")
+			lbl.Size = UDim2.new(1, -155, 1, 0)
+			lbl.Position = UDim2.new(0, 12, 0, 0)
+			lbl.BackgroundTransparency = 1
+			lbl.Text = q.Title .. " (" .. tostring(math.min(cur, q.Target)) .. "/" .. tostring(q.Target) .. ") | +" .. GameConfig.FormatNumber(q.Gold) .. " เหรียญ"
+			lbl.TextColor3 = Color3.fromRGB(150, 235, 255)
+			lbl.Font = Enum.Font.SourceSansBold
+			lbl.TextSize = 15
+			lbl.TextXAlignment = Enum.TextXAlignment.Left
+			lbl.Parent = row
+
+			local btn = Instance.new("TextButton")
+			btn.Size = UDim2.new(0, 134, 0, 36)
+			btn.Position = UDim2.new(1, -144, 0.5, -18)
+			btn.BackgroundColor3 = claimed and Color3.fromRGB(70, 70, 78) or (ready and Color3.fromRGB(45, 168, 88) or Color3.fromRGB(68, 88, 112))
+			btn.Text = claimed and "สำเร็จแล้ว" or (ready and "รับรางวัล!" or "กำลังทำ")
+			btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+			btn.Font = Enum.Font.SourceSansBold
+			btn.TextSize = 15
+			btn.Parent = row
+			addCorner(btn, 7)
+			btn.MouseButton1Click:Connect(function()
+				ActionRequest:FireServer({ action = "ClaimQuest", id = q.Id })
+			end)
+		end
 	end
 end
 
 for _, def in ipairs(TAB_DEFS) do
 	local tb = Instance.new("TextButton")
 	tb.Name = "Tab_" .. def.Key
-	tb.Size = UDim2.new(0, 102, 0, 34)
+	tb.Size = UDim2.new(0, 88, 0, 34)
 	tb.BackgroundColor3 = Color3.fromRGB(48, 38, 44)
 	tb.Text = def.Label
 	tb.TextColor3 = Color3.fromRGB(255, 255, 255)
@@ -1749,7 +1859,7 @@ task.spawn(function()
 					local dRoot = dummy.PrimaryPart or dummy:FindFirstChildWhichIsA("BasePart")
 					if dRoot then
 						local dist = (hrp.Position - dRoot.Position).Magnitude
-						if dist > 85 then
+						if dist > 165 then
 							ActionRequest:FireServer({ action = "WarpHub" })
 							task.wait(0.4)
 						elseif dist > 8 then

@@ -159,6 +159,7 @@ def prompt_xml(name, action_text, object_text, max_dist=14) -> str:
         f'      <string name="ObjectText">{escape_xml(object_text)}</string>\n'
         f'      <float name="MaxActivationDistance">{max_dist}</float>\n'
         f'      <float name="HoldDuration">0</float>\n'
+        f'      <bool name="RequiresLineOfSight">false</bool>\n'
         f"    </Properties>\n"
         f"  </Item>"
     )
@@ -499,31 +500,44 @@ def build_tree(cx, cz, trunk_color, leaf_color, height=14, radius=6) -> str:
 
 def build_training_dummies() -> str:
     dummies = [
-        (1, "หุ่นฟางพันเชือก (ขั้น 1)", "พลัง 0+ | +5 พลัง/ครั้ง", -26, (214, 182, 96), MAT["WoodPlanks"], False, None),
-        (2, "ต้นกล้วยซ้อมมวยไทย (ขั้น 2)", "พลัง 120+ | +22 พลัง/ครั้ง", -13, (78, 178, 72), MAT["Grass"], False, None),
-        (3, "หุ่นไม้กลึงไม้สัก (ขั้น 3)", "พลัง 800+ | +95 พลัง/ครั้ง", 0, (132, 76, 40), MAT["Wood"], False, None),
-        (4, "เสาหินลงอักขระ (ขั้น 4)", "พลัง 4.5K+ | +420 พลัง/ครั้ง", 13, (115, 118, 132), MAT["Slate"], True, (130, 175, 255)),
-        (5, "ศิลาทองคำ / หุ่นเหล็กไหล (ขั้น 5)", "พลัง 25K+ | +2.2K พลัง/ครั้ง", 26, (255, 208, 62), MAT["Neon"], True, (255, 215, 70)),
+        (1, "หุ่นฟางพันเชือก (ขั้น 1)", "พลัง 0+ | +5 พลัง/ครั้ง", -26, (212, 178, 92), (138, 92, 46), (185, 42, 42), MAT["WoodPlanks"], MAT["Wood"], False, None),
+        (2, "ต้นกล้วยซ้อมมวยไทย (ขั้น 2)", "พลัง 120+ | +22 พลัง/ครั้ง", -13, (76, 158, 66), (214, 194, 145), (232, 185, 58), MAT["Grass"], MAT["WoodPlanks"], False, None),
+        (3, "หุ่นไม้สักมัดสายสิญจน์ (ขั้น 3)", "พลัง 800+ | +95 พลัง/ครั้ง", 0, (122, 68, 36), (242, 238, 224), (235, 190, 62), MAT["Wood"], MAT["SmoothPlastic"], False, None),
+        (4, "เสาหินลงอักขระ (ขั้น 4)", "พลัง 4.5K+ | +420 พลัง/ครั้ง", 13, (94, 98, 114), (125, 185, 255), (140, 200, 255), MAT["Slate"], MAT["Neon"], True, (130, 175, 255)),
+        (5, "หุ่นศิลาทองคำ / เหล็กไหล (ขั้น 5)", "พลัง 25K+ | +2.2K พลัง/ครั้ง", 26, (228, 178, 48), (255, 228, 95), (255, 105, 45), MAT["Metal"], MAT["Neon"], True, (255, 215, 70)),
     ]
     items = []
-    for tier, name, sub, z, body_col, mat, glow, glow_col in dummies:
+    for tier, name, sub, z, body_col, rope_col, band_col, mat, rope_mat, glow, glow_col in dummies:
         x = 38
         parts = [
-            part_xml(name="Pedestal", pos=(x, 0.75, z), size=(6, 1.5, 6), color=(98, 64, 38), material=MAT["Wood"]),
-            part_xml(name="Post", pos=(x, 2.5, z), size=(0.9, 2.2, 0.9), color=(85, 55, 32), material=MAT["Wood"]),
+            part_xml(name="Pedestal", pos=(x, 0.55, z), size=(6.4, 1.1, 6.4), color=(86, 54, 32), material=MAT["Wood"]),
+            part_xml(name="PedestalTrim", pos=(x, 1.25, z), size=(4.8, 0.45, 4.8), color=(112, 72, 42), material=MAT["WoodPlanks"]),
+            part_xml(name="Post", pos=(x, 2.7, z), size=(2.6, 0.95, 0.95), color=(78, 48, 28), material=MAT["Wood"], shape=2, rot_z=90),
             part_xml(
                 name="Torso",
                 pos=(x, 5.2, z),
-                size=(2.4, 3.8, 2.0),
+                size=(3.9, 2.35, 2.35),
                 color=body_col,
                 material=mat,
-                children=billboard_xml(name, sub, 3.8, glow_col if glow else (255, 235, 140), "SignBillboard", 6.0, 1.8, 32)
-                + prompt_xml(f"AutoTrainDummyPrompt_{tier}", "ออโต้ฟันหุ่นนี้", name, 11)
+                shape=2,
+                rot_z=90,
+                children=billboard_xml(name, sub, 3.8, glow_col if glow else (255, 235, 140), "SignBillboard", 6.2, 1.85, 32)
+                + prompt_xml(f"AutoTrainDummyPrompt_{tier}", "ออโต้ฟันหุ่นนี้ (กดซ้ำเพื่อหยุด)", name, 14)
                 + (point_light_xml(glow_col, 1.8, 16) if glow else ""),
             ),
-            part_xml(name="Arms", pos=(x, 5.6, z), size=(0.7, 0.7, 5.2), color=body_col, material=mat),
-            part_xml(name="Head", pos=(x, 7.9, z), size=(1.7, 1.7, 1.7), color=body_col, material=mat, shape=0),
+            part_xml(name="Arms", pos=(x, 5.8, z), size=(5.4, 0.72, 0.72), color=(108, 66, 38), material=MAT["Wood"], shape=2, rot_y=90),
+            part_xml(name="NeckRope", pos=(x, 7.25, z), size=(0.38, 1.55, 1.55), color=rope_col, material=rope_mat, shape=2, rot_z=90),
+            part_xml(name="Head", pos=(x, 8.2, z), size=(1.8, 1.8, 1.8), color=body_col, material=mat, shape=0),
+            part_xml(name="Headband", pos=(x, 8.55, z), size=(0.35, 1.92, 1.92), color=band_col, material=MAT["Neon"] if glow else MAT["SmoothPlastic"], shape=2, rot_z=90),
+            part_xml(name="HeadTopknot", pos=(x, 9.25, z), size=(0.75, 0.75, 0.75), color=rope_col, material=rope_mat, shape=0),
         ]
+        for i in range(5):
+            ry = 3.7 + i * 0.75
+            parts.append(part_xml(name=f"RopeCoil_{i+1}", pos=(x, ry, z), size=(0.24, 2.52, 2.52), color=rope_col, material=rope_mat, shape=2, rot_z=90))
+        for ang in (-42, 42):
+            parts.append(part_xml(name="ChestCrossRope", pos=(x, 5.3, z), size=(2.58, 0.22, 3.6), color=rope_col, material=rope_mat, rot_x=ang))
+        for oz in (-2.0, -1.5, 1.5, 2.0):
+            parts.append(part_xml(name="ArmRope", pos=(x, 5.8, z + oz), size=(0.24, 0.9, 0.9), color=rope_col, material=rope_mat, shape=2, rot_y=90))
         items.append(model_xml(f"Dummy_{tier}", "\n".join(parts)))
     return folder_xml("TrainingDummies", "\n".join(items))
 

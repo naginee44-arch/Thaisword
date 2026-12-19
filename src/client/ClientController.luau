@@ -7,6 +7,43 @@ local UserInputService = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
 local RunService = game:GetService("RunService")
 local ProximityPromptService = game:GetService("ProximityPromptService")
+local SoundService = game:GetService("SoundService")
+
+-- ============================================================================
+-- ระบบเสียงเอฟเฟกต์ (SFX) ใช้เสียงมาตรฐานของ Roblox เล่นได้ทันทีไม่ติดสิทธิ์
+-- ============================================================================
+
+local SFX_IDS = {
+	swing = { id = "rbxassetid://12222216", vol = 0.42, minPitch = 0.95, maxPitch = 1.14 },
+	hit = { id = "rbxassetid://12222200", vol = 0.48, minPitch = 0.92, maxPitch = 1.08 },
+	crit = { id = "rbxassetid://12222225", vol = 0.65, minPitch = 1.12, maxPitch = 1.25 },
+	kill = { id = "rbxassetid://12221967", vol = 0.55, minPitch = 1.0, maxPitch = 1.08 },
+	warp = { id = "rbxassetid://12222084", vol = 0.55, minPitch = 0.98, maxPitch = 1.05 },
+	upgrade = { id = "rbxassetid://12222140", vol = 0.6, minPitch = 1.0, maxPitch = 1.05 },
+	click = { id = "rbxassetid://12221976", vol = 0.35, minPitch = 1.0, maxPitch = 1.06 },
+	error = { id = "rbxassetid://12222046", vol = 0.45, minPitch = 0.95, maxPitch = 1.0 },
+}
+
+local function playSFX(kind)
+	local cfg = SFX_IDS[kind]
+	if not cfg then
+		return
+	end
+	local s = Instance.new("Sound")
+	s.SoundId = cfg.id
+	s.Volume = cfg.vol
+	s.PlaybackSpeed = cfg.minPitch + math.random() * (cfg.maxPitch - cfg.minPitch)
+	s.Parent = SoundService
+	s:Play()
+	s.Ended:Connect(function()
+		s:Destroy()
+	end)
+	task.delay(3, function()
+		if s and s.Parent then
+			s:Destroy()
+		end
+	end)
+end
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -208,6 +245,9 @@ local function createActionButton(text, bgColor)
 	end)
 	btn.MouseLeave:Connect(function()
 		TweenService:Create(btn, TweenInfo.new(0.12), { Size = UDim2.new(0, 144, 0, 48) }):Play()
+	end)
+	btn.MouseButton1Click:Connect(function()
+		playSFX("click")
 	end)
 	return btn
 end
@@ -525,14 +565,21 @@ trainClose.MouseButton1Click:Connect(function()
 	trainModal.Visible = false
 end)
 
--- เชื่อมต่อการกด [E] ที่หุ่นซ้อมแต่ละตัวในฉากเพื่อออโต้ฟันหุ่นตัวนั้นทันที!
+-- เชื่อมต่อการกด [E] ที่หุ่นซ้อมแต่ละตัวในฉากเพื่อออโต้ฟันหุ่นตัวนั้นทันที! (กดซ้ำตัวเดิม = หยุดซ้อม)
 ProximityPromptService.PromptTriggered:Connect(function(prompt, triggerPlayer)
 	if triggerPlayer ~= player then
 		return
 	end
 	local tierStr = string.match(prompt.Name, "^AutoTrainDummyPrompt_(%d+)$")
 	if tierStr then
-		startAutoTrainOnTier(tonumber(tierStr))
+		local t = tonumber(tierStr)
+		if AutoTrainEnabled and SelectedTrainDummyTier == t then
+			playSFX("click")
+			stopAutoTrain()
+		else
+			playSFX("click")
+			startAutoTrainOnTier(t)
+		end
 	end
 end)
 
@@ -1331,22 +1378,108 @@ RunService.RenderStepped:Connect(function(dt)
 	end
 end)
 
+local CachedAnimChar = nil
+local CachedSlashTracks = {}
+
+local function playCharacterSlashTrack(char, comboIdx)
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	if not hum then
+		return
+	end
+	local animator = hum:FindFirstChildOfClass("Animator")
+	if not animator then
+		animator = Instance.new("Animator")
+		animator.Parent = hum
+	end
+	if CachedAnimChar ~= char then
+		CachedAnimChar = char
+		table.clear(CachedSlashTracks)
+		local ids = (hum.RigType == Enum.HumanoidRigType.R6)
+			and { "rbxassetid://129967390", "rbxassetid://129967478", "rbxassetid://129967390" }
+			or { "rbxassetid://522635514", "rbxassetid://522638767", "rbxassetid://522635514" }
+		for i, animId in ipairs(ids) do
+			local anim = Instance.new("Animation")
+			anim.AnimationId = animId
+			local ok, track = pcall(function()
+				return animator:LoadAnimation(anim)
+			end)
+			if ok and track then
+				track.Priority = Enum.AnimationPriority.Action4
+				track.Looped = false
+				CachedSlashTracks[i] = track
+			end
+		end
+	end
+	local track = CachedSlashTracks[comboIdx] or CachedSlashTracks[1]
+	if track then
+		for _, t in ipairs(CachedSlashTracks) do
+			if t.IsPlaying then
+				t:Stop(0.05)
+			end
+		end
+		track:Play(0.05, 1, comboIdx == 3 and 1.35 or 1.15)
+	end
+end
+
+local function findBone(char, names)
+	for _, n in ipairs(names) do
+		local b = char:FindFirstChild(n, true)
+		if b and b:IsA("Bone") then
+			return b
+		end
+	end
+	return nil
+end
+
 local function playLocalSwingAnim()
 	SwingComboIndex = (SwingComboIndex % 3) + 1
 	SwingAnimStart = os.clock()
+	playSFX("swing")
 	spawnClientSlashArc(SwingComboIndex)
 
 	local char = player.Character
+	if char then
+		playCharacterSlashTrack(char, SwingComboIndex)
+
+		-- รองรับ Skinned Mesh / Dynamic Avatar ที่ใช้ Bone ด้วย
+		local rArmBone = findBone(char, { "RightUpperArm", "RightShoulder", "UpperArm_R" })
+		if rArmBone then
+			task.spawn(function()
+				local startT = os.clock()
+				while os.clock() - startT < 0.28 and rArmBone and rArmBone.Parent do
+					local t = (os.clock() - startT) / 0.28
+					local p = 1 - (1 - t) * (1 - t)
+					rArmBone.Transform = CFrame.Angles(math.rad(120 - p * 170), math.rad(-25 + p * 60), math.rad(25 - p * 50))
+					RunService.RenderStepped:Wait()
+				end
+				if rArmBone and rArmBone.Parent then
+					rArmBone.Transform = CFrame.new()
+				end
+			end)
+		end
+	end
+
+	-- เหวี่ยงตัวดาบในมือแบบต่อเนื่องตลอดจังหวะฟัน
 	for _, modelName in ipairs({ "ThaiSwordModel", "ThaiSwordOffhand" }) do
 		local sword = char and char:FindFirstChild(modelName)
 		local handle = sword and sword:FindFirstChild("Handle")
 		local weld = handle and handle:FindFirstChild("SwordHandWeld")
 		if weld then
-			local baseC0 = weld.C0
-			local tiltZ = (SwingComboIndex == 1) and -35 or ((SwingComboIndex == 2) and 35 or 0)
+			if not BaseC0Map[weld] then
+				BaseC0Map[weld] = weld.C0
+			end
+			local baseC0 = BaseC0Map[weld]
+			local combo = SwingComboIndex
 			task.spawn(function()
-				weld.C0 = baseC0 * CFrame.Angles(math.rad(75), 0, math.rad(tiltZ))
-				task.wait(0.14)
+				local startT = os.clock()
+				local dur = 0.28
+				while os.clock() - startT < dur and weld and weld.Parent do
+					local t = math.clamp((os.clock() - startT) / dur, 0, 1)
+					local swingArc = math.sin(t * math.pi)
+					local tiltZ = (combo == 1) and (-45 * swingArc) or ((combo == 2) and (45 * swingArc) or 0)
+					weld.C0 = baseC0 * CFrame.Angles(math.rad(95 * swingArc), math.rad(25 * swingArc), math.rad(tiltZ))
+					RunService.RenderStepped:Wait()
+				end
 				if weld and weld.Parent then
 					weld.C0 = baseC0
 				end
@@ -1510,8 +1643,26 @@ CombatFeedback.OnClientEvent:Connect(function(info)
 	end
 	if info.notice then
 		showNotice(info.notice)
+		local n = tostring(info.notice)
+		if string.find(n, "วาร์ป") then
+			playSFX("warp")
+		elseif string.find(n, "ล็อก") or string.find(n, "ไม่พอ") or string.find(n, "ยังไม่ถึง") then
+			playSFX("error")
+		elseif string.find(n, "อัปเกรด") or string.find(n, "ซื้อ") or string.find(n, "สุ่มได้") or string.find(n, "จุติ") then
+			playSFX("upgrade")
+		elseif string.find(n, "กำจัด") or string.find(n, "ปราบ") then
+			playSFX("kill")
+		end
 	end
 	if info.text and info.position then
+		local t = tostring(info.text)
+		if string.find(t, "CRIT") then
+			playSFX("crit")
+		elseif string.find(t, "เหรียญ") then
+			playSFX("kill")
+		else
+			playSFX("hit")
+		end
 		spawnFloatingText(info.position, info.text, info.color)
 	end
 end)

@@ -865,13 +865,13 @@ local function spawnMonsterInZone(zoneCfg)
 
 	local head, animStyle = buildCustomMonsterAppearance(model, root, mCfg, scale, tall)
 
-	-- ป้ายชื่อ + หลอดเลือดมอนสเตอร์ (ฟอนต์ FredokaOne + ขอบทองสำหรับบอส)
+	-- ป้ายชื่อ + หลอดเลือดมอนสเตอร์ (ขนาดแบบ 3D Studs ไม่ทะลุกำแพง ไม่ซ้อนกัน)
 	local bg = Instance.new("BillboardGui")
 	bg.Name = "HealthBillboard"
-	bg.Size = UDim2.new(0, mCfg.IsBoss and 240 or 205, 0, mCfg.IsBoss and 64 or 56)
+	bg.Size = UDim2.new(mCfg.IsBoss and 9.0 or 6.5, 0, mCfg.IsBoss and 2.5 or 1.9, 0)
 	bg.StudsOffset = Vector3.new(0, 2.8 * scale, 0)
-	bg.AlwaysOnTop = true
-	bg.MaxDistance = 130
+	bg.AlwaysOnTop = false
+	bg.MaxDistance = 55
 	bg.Parent = head
 
 	local nameLabel = Instance.new("TextLabel")
@@ -880,9 +880,9 @@ local function spawnMonsterInZone(zoneCfg)
 	nameLabel.BackgroundTransparency = 1
 	nameLabel.Text = (mCfg.IsBoss and "👑 " or "") .. mCfg.Name
 	nameLabel.TextColor3 = mCfg.IsBoss and Color3.fromRGB(255, 220, 75) or Color3.fromRGB(255, 248, 232)
-	nameLabel.TextStrokeColor3 = Color3.fromRGB(20, 12, 8)
-	nameLabel.TextStrokeTransparency = 0.08
-	nameLabel.Font = Enum.Font.FredokaOne
+	nameLabel.TextStrokeColor3 = Color3.fromRGB(14, 10, 16)
+	nameLabel.TextStrokeTransparency = 0.25
+	nameLabel.Font = Enum.Font.SourceSansBold
 	nameLabel.TextScaled = true
 	nameLabel.Parent = bg
 
@@ -890,7 +890,7 @@ local function spawnMonsterInZone(zoneCfg)
 	hpBack.Name = "HPBack"
 	hpBack.Size = UDim2.new(0.92, 0, 0.4, 0)
 	hpBack.Position = UDim2.new(0.04, 0, 0.55, 0)
-	hpBack.BackgroundColor3 = Color3.fromRGB(28, 22, 32)
+	hpBack.BackgroundColor3 = Color3.fromRGB(24, 20, 30)
 	hpBack.BorderSizePixel = 0
 	hpBack.Parent = bg
 
@@ -901,6 +901,7 @@ local function spawnMonsterInZone(zoneCfg)
 	local hpStroke = Instance.new("UIStroke")
 	hpStroke.Color = mCfg.IsBoss and Color3.fromRGB(255, 205, 65) or Color3.fromRGB(165, 130, 85)
 	hpStroke.Thickness = mCfg.IsBoss and 2 or 1.4
+	hpStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	hpStroke.Parent = hpBack
 
 	local fill = Instance.new("Frame")
@@ -919,9 +920,9 @@ local function spawnMonsterInZone(zoneCfg)
 	hpText.Size = UDim2.new(1, 0, 1, 0)
 	hpText.BackgroundTransparency = 1
 	hpText.TextColor3 = Color3.fromRGB(255, 255, 255)
-	hpText.TextStrokeColor3 = Color3.fromRGB(18, 12, 10)
-	hpText.TextStrokeTransparency = 0.15
-	hpText.Font = Enum.Font.FredokaOne
+	hpText.TextStrokeColor3 = Color3.fromRGB(14, 10, 16)
+	hpText.TextStrokeTransparency = 0.25
+	hpText.Font = Enum.Font.SourceSansBold
 	hpText.TextScaled = true
 	hpText.ZIndex = 2
 	hpText.Parent = hpBack

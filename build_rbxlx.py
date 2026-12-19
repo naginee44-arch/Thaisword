@@ -170,48 +170,61 @@ def billboard_xml(
     offset_y=5,
     title_color=(255, 225, 110),
     name="SignBillboard",
-    width=240,
-    height=66,
+    studs_w=9.0,
+    studs_h=2.5,
+    max_dist=60,
 ) -> str:
     sub_xml = ""
     if sub_text:
         sub_xml = (
             f'<Item class="TextLabel" referent="{next_ref()}">\n'
-            f"      <Properties>\n"
-            f'        <string name="Name">Sub</string>\n'
-            f'        <float name="BackgroundTransparency">1</float>\n'
-            f'        <UDim2 name="Position"><XS>0</XS><XO>0</XO><YS>0.55</YS><YO>0</YO></UDim2>\n'
-            f'        <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>0.45</YS><YO>0</YO></UDim2>\n'
-            f'        <string name="Text">{escape_xml(sub_text)}</string>\n'
-            f'        <Color3 name="TextColor3"><R>1</R><G>0.96</G><B>0.86</B></Color3>\n'
-            f'        <float name="TextStrokeTransparency">0.12</float>\n'
-            f'        <bool name="TextScaled">true</bool>\n'
-            f'        <token name="Font">39</token>\n'
-            f"      </Properties>\n"
-            f"    </Item>"
+            f"        <Properties>\n"
+            f'          <string name="Name">Sub</string>\n'
+            f'          <float name="BackgroundTransparency">1</float>\n'
+            f'          <UDim2 name="Position"><XS>0.04</XS><XO>0</XO><YS>0.56</YS><YO>0</YO></UDim2>\n'
+            f'          <UDim2 name="Size"><XS>0.92</XS><XO>0</XO><YS>0.38</YS><YO>0</YO></UDim2>\n'
+            f'          <string name="Text">{escape_xml(sub_text)}</string>\n'
+            f'          <Color3 name="TextColor3"><R>0.96</R><G>0.96</G><B>1</B></Color3>\n'
+            f'          <float name="TextStrokeTransparency">0.4</float>\n'
+            f'          <bool name="TextScaled">true</bool>\n'
+            f'          <token name="Font">39</token>\n'
+            f"        </Properties>\n"
+            f"      </Item>"
         )
     return (
         f'<Item class="BillboardGui" referent="{next_ref()}">\n'
         f"    <Properties>\n"
         f'      <string name="Name">{escape_xml(name)}</string>\n'
-        f'      <bool name="AlwaysOnTop">true</bool>\n'
-        f'      <float name="MaxDistance">120</float>\n'
-        f'      <UDim2 name="Size"><XS>0</XS><XO>{width}</XO><YS>0</YS><YO>{height}</YO></UDim2>\n'
+        f'      <bool name="AlwaysOnTop">false</bool>\n'
+        f'      <float name="MaxDistance">{max_dist}</float>\n'
+        f'      <UDim2 name="Size"><XS>{studs_w}</XS><XO>0</XO><YS>{studs_h}</YS><YO>0</YO></UDim2>\n'
         f'      <Vector3 name="StudsOffset"><X>0</X><Y>{offset_y}</Y><Z>0</Z></Vector3>\n'
         f"    </Properties>\n"
-        f'    <Item class="TextLabel" referent="{next_ref()}">\n'
+        f'    <Item class="Frame" referent="{next_ref()}">\n'
         f"      <Properties>\n"
-        f'        <string name="Name">Title</string>\n'
-        f'        <float name="BackgroundTransparency">1</float>\n'
-        f'        <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>0.55</YS><YO>0</YO></UDim2>\n'
-        f'        <string name="Text">{escape_xml(title_text)}</string>\n'
-        f'        <Color3 name="TextColor3"><R>{title_color[0]/255:.3f}</R><G>{title_color[1]/255:.3f}</G><B>{title_color[2]/255:.3f}</B></Color3>\n'
-        f'        <float name="TextStrokeTransparency">0.08</float>\n'
-        f'        <bool name="TextScaled">true</bool>\n'
-        f'        <token name="Font">36</token>\n'
+        f'        <string name="Name">Card</string>\n'
+        f'        <Color3 name="BackgroundColor3"><R>0.08</R><G>0.07</G><B>0.12</B></Color3>\n'
+        f'        <float name="BackgroundTransparency">0.28</float>\n'
+        f'        <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>\n'
         f"      </Properties>\n"
+        f'      <Item class="UICorner" referent="{next_ref()}">\n'
+        f'        <Properties><UDim name="CornerRadius"><S>0</S><O>8</O></UDim></Properties>\n'
+        f"      </Item>\n"
+        f'      <Item class="TextLabel" referent="{next_ref()}">\n'
+        f"        <Properties>\n"
+        f'          <string name="Name">Title</string>\n'
+        f'          <float name="BackgroundTransparency">1</float>\n'
+        f'          <UDim2 name="Position"><XS>0.04</XS><XO>0</XO><YS>0.06</YS><YO>0</YO></UDim2>\n'
+        f'          <UDim2 name="Size"><XS>0.92</XS><XO>0</XO><YS>0.50</YS><YO>0</YO></UDim2>\n'
+        f'          <string name="Text">{escape_xml(title_text)}</string>\n'
+        f'          <Color3 name="TextColor3"><R>{title_color[0]/255:.3f}</R><G>{title_color[1]/255:.3f}</G><B>{title_color[2]/255:.3f}</B></Color3>\n'
+        f'          <float name="TextStrokeTransparency">0.35</float>\n'
+        f'          <bool name="TextScaled">true</bool>\n'
+        f'          <token name="Font">4</token>\n'
+        f"        </Properties>\n"
+        f"      </Item>\n"
+        f"      {sub_xml}\n"
         f"    </Item>\n"
-        f"    {sub_xml}\n"
         f"  </Item>"
     )
 
@@ -447,7 +460,7 @@ def build_warp_portal(zone_id, cx, cz, title, sub_text, portal_color) -> str:
             can_collide=False,
             children=point_light_xml(portal_color, 2.6, 30)
             + prompt_xml(f"WarpPortalPrompt_{zone_id}", f"วาร์ปไปด่าน {zone_id}", title, 12)
-            + billboard_xml(title, sub_text, 6.4, portal_color, "PortalSign", 270, 74),
+            + billboard_xml(title, sub_text, 6.4, portal_color, "PortalSign", 10.5, 2.8, 65),
         )
     )
     return model_xml(f"Portal_Zone{zone_id}", "\n".join(parts))
@@ -504,7 +517,9 @@ def build_training_dummies() -> str:
                 size=(2.4, 3.8, 2.0),
                 color=body_col,
                 material=mat,
-                children=billboard_xml(name, sub, 4.4, glow_col if glow else (255, 235, 140)) + (point_light_xml(glow_col, 1.8, 16) if glow else ""),
+                children=billboard_xml(name, sub, 3.8, glow_col if glow else (255, 235, 140), "SignBillboard", 6.0, 1.8, 32)
+                + prompt_xml(f"AutoTrainDummyPrompt_{tier}", "ออโต้ฟันหุ่นนี้", name, 11)
+                + (point_light_xml(glow_col, 1.8, 16) if glow else ""),
             ),
             part_xml(name="Arms", pos=(x, 5.6, z), size=(0.7, 0.7, 5.2), color=body_col, material=mat),
             part_xml(name="Head", pos=(x, 7.9, z), size=(1.7, 1.7, 1.7), color=body_col, material=mat, shape=0),

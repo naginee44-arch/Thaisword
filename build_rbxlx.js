@@ -147,44 +147,56 @@ function promptXml(name, actionText, objectText, maxDist = 14) {
   </Item>`;
 }
 
-function billboardXml(titleText, subText = "", offsetY = 5, titleColor = [255, 225, 110], name = "SignBillboard", width = 240, height = 66) {
+function billboardXml(titleText, subText = "", offsetY = 5, titleColor = [255, 225, 110], name = "SignBillboard", studsW = 9.0, studsH = 2.5, maxDist = 60) {
   return `<Item class="BillboardGui" referent="${nextRef()}">
     <Properties>
       <string name="Name">${escapeXml(name)}</string>
-      <bool name="AlwaysOnTop">true</bool>
-      <float name="MaxDistance">120</float>
-      <UDim2 name="Size"><XS>0</XS><XO>${width}</XO><YS>0</YS><YO>${height}</YO></UDim2>
+      <bool name="AlwaysOnTop">false</bool>
+      <float name="MaxDistance">${maxDist}</float>
+      <UDim2 name="Size"><XS>${studsW}</XS><XO>0</XO><YS>${studsH}</YS><YO>0</YO></UDim2>
       <Vector3 name="StudsOffset"><X>0</X><Y>${offsetY}</Y><Z>0</Z></Vector3>
     </Properties>
-    <Item class="TextLabel" referent="${nextRef()}">
+    <Item class="Frame" referent="${nextRef()}">
       <Properties>
-        <string name="Name">Title</string>
-        <float name="BackgroundTransparency">1</float>
-        <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>0.55</YS><YO>0</YO></UDim2>
-        <string name="Text">${escapeXml(titleText)}</string>
-        <Color3 name="TextColor3"><R>${(titleColor[0] / 255).toFixed(3)}</R><G>${(titleColor[1] / 255).toFixed(3)}</G><B>${(titleColor[2] / 255).toFixed(3)}</B></Color3>
-        <float name="TextStrokeTransparency">0.08</float>
-        <bool name="TextScaled">true</bool>
-        <token name="Font">36</token>
+        <string name="Name">Card</string>
+        <Color3 name="BackgroundColor3"><R>0.08</R><G>0.07</G><B>0.12</B></Color3>
+        <float name="BackgroundTransparency">0.28</float>
+        <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       </Properties>
+      <Item class="UICorner" referent="${nextRef()}">
+        <Properties><UDim name="CornerRadius"><S>0</S><O>8</O></UDim></Properties>
+      </Item>
+      <Item class="TextLabel" referent="${nextRef()}">
+        <Properties>
+          <string name="Name">Title</string>
+          <float name="BackgroundTransparency">1</float>
+          <UDim2 name="Position"><XS>0.04</XS><XO>0</XO><YS>0.06</YS><YO>0</YO></UDim2>
+          <UDim2 name="Size"><XS>0.92</XS><XO>0</XO><YS>0.50</YS><YO>0</YO></UDim2>
+          <string name="Text">${escapeXml(titleText)}</string>
+          <Color3 name="TextColor3"><R>${(titleColor[0] / 255).toFixed(3)}</R><G>${(titleColor[1] / 255).toFixed(3)}</G><B>${(titleColor[2] / 255).toFixed(3)}</B></Color3>
+          <float name="TextStrokeTransparency">0.35</float>
+          <bool name="TextScaled">true</bool>
+          <token name="Font">4</token>
+        </Properties>
+      </Item>
+      ${
+        subText
+          ? `<Item class="TextLabel" referent="${nextRef()}">
+        <Properties>
+          <string name="Name">Sub</string>
+          <float name="BackgroundTransparency">1</float>
+          <UDim2 name="Position"><XS>0.04</XS><XO>0</XO><YS>0.56</YS><YO>0</YO></UDim2>
+          <UDim2 name="Size"><XS>0.92</XS><XO>0</XO><YS>0.38</YS><YO>0</YO></UDim2>
+          <string name="Text">${escapeXml(subText)}</string>
+          <Color3 name="TextColor3"><R>0.96</R><G>0.96</G><B>1</B></Color3>
+          <float name="TextStrokeTransparency">0.4</float>
+          <bool name="TextScaled">true</bool>
+          <token name="Font">39</token>
+        </Properties>
+      </Item>`
+          : ""
+      }
     </Item>
-    ${
-      subText
-        ? `<Item class="TextLabel" referent="${nextRef()}">
-      <Properties>
-        <string name="Name">Sub</string>
-        <float name="BackgroundTransparency">1</float>
-        <UDim2 name="Position"><XS>0</XS><XO>0</XO><YS>0.55</YS><YO>0</YO></UDim2>
-        <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>0.45</YS><YO>0</YO></UDim2>
-        <string name="Text">${escapeXml(subText)}</string>
-        <Color3 name="TextColor3"><R>1</R><G>0.96</G><B>0.86</B></Color3>
-        <float name="TextStrokeTransparency">0.12</float>
-        <bool name="TextScaled">true</bool>
-        <token name="Font">39</token>
-      </Properties>
-    </Item>`
-        : ""
-    }
   </Item>`;
 }
 
@@ -530,7 +542,7 @@ function buildWarpPortal(zoneId, cx, cz, title, subText, portalColor) {
       children:
         pointLightXml(portalColor, 2.6, 30) +
         promptXml(`WarpPortalPrompt_${zoneId}`, `วาร์ปไปด่าน ${zoneId}`, title, 12) +
-        billboardXml(title, subText, 6.4, portalColor, "PortalSign", 270, 74),
+        billboardXml(title, subText, 6.4, portalColor, "PortalSign", 10.5, 2.8, 65),
     })
   );
 
@@ -604,7 +616,8 @@ function buildTrainingDummies() {
         color: d.bodyColor,
         material: d.mat,
         children:
-          billboardXml(d.name, d.sub, 4.4, d.glow ? d.glowColor : [255, 235, 140]) +
+          billboardXml(d.name, d.sub, 3.8, d.glow ? d.glowColor : [255, 235, 140], "SignBillboard", 6.0, 1.8, 32) +
+          promptXml(`AutoTrainDummyPrompt_${d.tier}`, "ออโต้ฟันหุ่นนี้", d.name, 11) +
           (d.glow ? pointLightXml(d.glowColor, 1.8, 16) : ""),
       }),
       partXml({ name: "Arms", pos: [x, 5.6, d.z], size: [0.7, 0.7, 5.2], color: d.bodyColor, material: d.mat }),

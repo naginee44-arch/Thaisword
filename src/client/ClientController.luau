@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
 local RunService = game:GetService("RunService")
+local ProximityPromptService = game:GetService("ProximityPromptService")
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -38,6 +39,7 @@ local State = {
 local AutoFarmEnabled = false
 local AutoTrainEnabled = false
 local SelectedFarmZoneId = nil
+local SelectedTrainDummyTier = nil -- nil = หุ่นขั้นสูงสุดที่ปลดล็อก, 1..5 = เจาะจงหุ่นตัวนั้น
 local ActiveShopTab = "Weapons" -- Weapons | Armors | Boots | Amulets | Upgrades
 local LastClientSwing = 0
 
@@ -71,20 +73,32 @@ local function addStroke(inst, color, thickness)
 	local s = Instance.new("UIStroke")
 	s.Color = color or Color3.fromRGB(235, 190, 75)
 	s.Thickness = thickness or 2
+	s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	s.Parent = inst
 	return s
+end
+
+local function addGlossGradient(inst, topBoost, bottomShade)
+	local g = Instance.new("UIGradient")
+	g.Rotation = 90
+	g.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(topBoost or 255, topBoost or 255, topBoost or 255)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(bottomShade or 185, bottomShade or 185, bottomShade or 185)),
+	})
+	g.Parent = inst
+	return g
 end
 
 -- แถบสถานะด้านบน
 local topBar = Instance.new("Frame")
 topBar.Name = "TopBar"
-topBar.Size = UDim2.new(0, 720, 0, 56)
-topBar.Position = UDim2.new(0.5, -360, 0, 12)
-topBar.BackgroundColor3 = Color3.fromRGB(26, 20, 24)
-topBar.BackgroundTransparency = 0.12
+topBar.Size = UDim2.new(0, 790, 0, 58)
+topBar.Position = UDim2.new(0.5, -395, 0, 12)
+topBar.BackgroundColor3 = Color3.fromRGB(18, 16, 26)
+topBar.BackgroundTransparency = 0.1
 topBar.Parent = screenGui
-addCorner(topBar, 12)
-addStroke(topBar, Color3.fromRGB(228, 178, 62), 2)
+addCorner(topBar, 14)
+addStroke(topBar, Color3.fromRGB(232, 185, 65), 2)
 
 local topLayout = Instance.new("UIListLayout")
 topLayout.FillDirection = Enum.FillDirection.Horizontal
@@ -96,40 +110,45 @@ topLayout.Parent = topBar
 local function createStatLabel(name, defaultText, textColor, width)
 	local lbl = Instance.new("TextLabel")
 	lbl.Name = name
-	lbl.Size = UDim2.new(0, width or 132, 0, 40)
-	lbl.BackgroundColor3 = Color3.fromRGB(40, 30, 34)
+	lbl.Size = UDim2.new(0, width or 142, 0, 42)
+	lbl.BackgroundColor3 = Color3.fromRGB(30, 26, 40)
 	lbl.Text = defaultText
 	lbl.TextColor3 = textColor
-	lbl.Font = Enum.Font.FredokaOne
-	lbl.TextSize = 14
+	lbl.TextStrokeColor3 = Color3.fromRGB(8, 6, 12)
+	lbl.TextStrokeTransparency = 0.55
+	lbl.Font = Enum.Font.SourceSansBold
+	lbl.TextSize = 18
 	lbl.TextWrapped = true
 	lbl.Parent = topBar
-	addCorner(lbl, 8)
+	addCorner(lbl, 10)
+	addStroke(lbl, Color3.fromRGB(120, 98, 52), 1)
 	return lbl
 end
 
-local goldLabel = createStatLabel("GoldLabel", "เหรียญ: 0", Color3.fromRGB(255, 220, 75), 130)
-local powerLabel = createStatLabel("PowerLabel", "พลัง: 0", Color3.fromRGB(110, 230, 255), 130)
-local swordLabel = createStatLabel("SwordLabel", "ดาบไม้ซ้อม", Color3.fromRGB(255, 245, 220), 175)
-local dmgLabel = createStatLabel("DmgLabel", "ดาเมจ: 10", Color3.fromRGB(255, 130, 100), 125)
-local rbLabel = createStatLabel("RebirthLabel", "จุติ: 0", Color3.fromRGB(215, 145, 255), 95)
+local goldLabel = createStatLabel("GoldLabel", "เหรียญ: 0", Color3.fromRGB(255, 224, 85), 144)
+local powerLabel = createStatLabel("PowerLabel", "พลัง: 0", Color3.fromRGB(115, 232, 255), 144)
+local swordLabel = createStatLabel("SwordLabel", "ดาบไม้ซ้อม", Color3.fromRGB(255, 248, 230), 192)
+local dmgLabel = createStatLabel("DmgLabel", "ดาเมจ: 10", Color3.fromRGB(255, 140, 115), 138)
+local rbLabel = createStatLabel("RebirthLabel", "จุติ: 0", Color3.fromRGB(222, 158, 255), 108)
 
 -- แถบแจ้งเตือนตรงกลางบน
 local noticeLabel = Instance.new("TextLabel")
 noticeLabel.Name = "NoticeLabel"
-noticeLabel.Size = UDim2.new(0, 560, 0, 40)
-noticeLabel.Position = UDim2.new(0.5, -280, 0, 76)
-noticeLabel.BackgroundColor3 = Color3.fromRGB(35, 24, 20)
-noticeLabel.BackgroundTransparency = 0.12
+noticeLabel.Size = UDim2.new(0, 620, 0, 44)
+noticeLabel.Position = UDim2.new(0.5, -310, 0, 78)
+noticeLabel.BackgroundColor3 = Color3.fromRGB(22, 18, 30)
+noticeLabel.BackgroundTransparency = 0.08
 noticeLabel.Text = ""
-noticeLabel.TextColor3 = Color3.fromRGB(255, 232, 130)
-noticeLabel.Font = Enum.Font.FredokaOne
-noticeLabel.TextSize = 15
+noticeLabel.TextColor3 = Color3.fromRGB(255, 236, 145)
+noticeLabel.TextStrokeColor3 = Color3.fromRGB(10, 8, 14)
+noticeLabel.TextStrokeTransparency = 0.45
+noticeLabel.Font = Enum.Font.SourceSansBold
+noticeLabel.TextSize = 19
 noticeLabel.TextWrapped = true
 noticeLabel.Visible = false
 noticeLabel.Parent = screenGui
-addCorner(noticeLabel, 10)
-addStroke(noticeLabel, Color3.fromRGB(240, 190, 65), 1.5)
+addCorner(noticeLabel, 12)
+addStroke(noticeLabel, Color3.fromRGB(240, 192, 68), 1.8)
 
 local noticeToken = 0
 local function showNotice(msg)
@@ -144,45 +163,61 @@ local function showNotice(msg)
 	end)
 end
 
--- แถบปุ่มควบคุมด้านล่าง
+-- แถบปุ่มควบคุมด้านล่าง (ดีไซน์คมชัด อ่านง่าย มีมิติไล่สี)
 local bottomBar = Instance.new("Frame")
 bottomBar.Name = "BottomBar"
-bottomBar.Size = UDim2.new(0, 860, 0, 62)
-bottomBar.Position = UDim2.new(0.5, -430, 1, -76)
-bottomBar.BackgroundColor3 = Color3.fromRGB(24, 18, 22)
-bottomBar.BackgroundTransparency = 0.15
+bottomBar.Size = UDim2.new(0, 940, 0, 68)
+bottomBar.Position = UDim2.new(0.5, -470, 1, -82)
+bottomBar.BackgroundColor3 = Color3.fromRGB(16, 14, 24)
+bottomBar.BackgroundTransparency = 0.1
 bottomBar.Parent = screenGui
-addCorner(bottomBar, 14)
-addStroke(bottomBar, Color3.fromRGB(228, 178, 62), 2)
+addCorner(bottomBar, 16)
+addStroke(bottomBar, Color3.fromRGB(235, 188, 68), 2)
 
 local bottomLayout = Instance.new("UIListLayout")
 bottomLayout.FillDirection = Enum.FillDirection.Horizontal
 bottomLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
 bottomLayout.VerticalAlignment = Enum.VerticalAlignment.Center
-bottomLayout.Padding = UDim.new(0, 8)
+bottomLayout.Padding = UDim.new(0, 10)
 bottomLayout.Parent = bottomBar
 
 local function createActionButton(text, bgColor)
 	local btn = Instance.new("TextButton")
-	btn.Size = UDim2.new(0, 132, 0, 44)
+	btn.Size = UDim2.new(0, 144, 0, 48)
 	btn.BackgroundColor3 = bgColor
+	btn.AutoButtonColor = true
 	btn.Text = text
 	btn.TextColor3 = Color3.fromRGB(255, 255, 255)
-	btn.Font = Enum.Font.FredokaOne
-	btn.TextSize = 13
+	btn.TextStrokeColor3 = Color3.fromRGB(12, 10, 18)
+	btn.TextStrokeTransparency = 0.4
+	btn.Font = Enum.Font.SourceSansBold
+	btn.TextSize = 17
 	btn.TextWrapped = true
 	btn.Parent = bottomBar
-	addCorner(btn, 9)
-	addStroke(btn, Color3.fromRGB(255, 220, 110), 1.2)
+	addCorner(btn, 11)
+	addStroke(btn, Color3.fromRGB(255, 224, 125), 1.5)
+	addGlossGradient(btn, 255, 195)
+
+	local pad = Instance.new("UIPadding")
+	pad.PaddingLeft = UDim.new(0, 6)
+	pad.PaddingRight = UDim.new(0, 6)
+	pad.Parent = btn
+
+	btn.MouseEnter:Connect(function()
+		TweenService:Create(btn, TweenInfo.new(0.12), { Size = UDim2.new(0, 148, 0, 52) }):Play()
+	end)
+	btn.MouseLeave:Connect(function()
+		TweenService:Create(btn, TweenInfo.new(0.12), { Size = UDim2.new(0, 144, 0, 48) }):Play()
+	end)
 	return btn
 end
 
-local autoFarmBtn = createActionButton("ฟาร์มอัตโนมัติ: ปิด", Color3.fromRGB(110, 40, 40))
-local autoTrainBtn = createActionButton("ซ้อมอัตโนมัติ: ปิด", Color3.fromRGB(38, 86, 110))
-local forgeBtn = createActionButton("โรงตีดาบ / ร้านค้า", Color3.fromRGB(170, 110, 28))
-local robuxBtn = createActionButton("ร้าน x2 (Robux)", Color3.fromRGB(36, 148, 86))
-local warpBtn = createActionButton("วาร์ป 5 โซน", Color3.fromRGB(88, 52, 138))
-local hubBtn = createActionButton("กลับลานกลาง", Color3.fromRGB(46, 128, 72))
+local autoFarmBtn = createActionButton("ฟาร์มอัตโนมัติ: ปิด", Color3.fromRGB(132, 42, 48))
+local autoTrainBtn = createActionButton("ซ้อมอัตโนมัติ: ปิด", Color3.fromRGB(36, 98, 132))
+local forgeBtn = createActionButton("โรงตีดาบ / ร้านค้า", Color3.fromRGB(185, 118, 28))
+local robuxBtn = createActionButton("ร้าน x2 (Robux)", Color3.fromRGB(32, 156, 88))
+local warpBtn = createActionButton("วาร์ป 5 โซน", Color3.fromRGB(98, 56, 158))
+local hubBtn = createActionButton("กลับลานกลาง", Color3.fromRGB(42, 136, 82))
 
 -- ============================================================================
 -- หน้าต่างร้านค้า / โรงตีดาบ 5 แท็บ
@@ -204,7 +239,7 @@ forgeTitle.Position = UDim2.new(0, 16, 0, 6)
 forgeTitle.BackgroundTransparency = 1
 forgeTitle.Text = "โรงตีดาบ & ร้านค้าไทย"
 forgeTitle.TextColor3 = Color3.fromRGB(255, 218, 95)
-forgeTitle.Font = Enum.Font.FredokaOne
+forgeTitle.Font = Enum.Font.SourceSansBold
 forgeTitle.TextSize = 21
 forgeTitle.TextXAlignment = Enum.TextXAlignment.Left
 forgeTitle.Parent = forgeModal
@@ -215,7 +250,7 @@ forgeClose.Position = UDim2.new(1, -44, 0, 10)
 forgeClose.BackgroundColor3 = Color3.fromRGB(165, 45, 45)
 forgeClose.Text = "X"
 forgeClose.TextColor3 = Color3.fromRGB(255, 255, 255)
-forgeClose.Font = Enum.Font.FredokaOne
+forgeClose.Font = Enum.Font.SourceSansBold
 forgeClose.TextSize = 18
 forgeClose.Parent = forgeModal
 addCorner(forgeClose, 8)
@@ -276,7 +311,7 @@ warpTitle.Position = UDim2.new(0, 16, 0, 6)
 warpTitle.BackgroundTransparency = 1
 warpTitle.Text = "แผนที่วาร์ป 5 โซนมอนสเตอร์ไทย"
 warpTitle.TextColor3 = Color3.fromRGB(215, 185, 255)
-warpTitle.Font = Enum.Font.FredokaOne
+warpTitle.Font = Enum.Font.SourceSansBold
 warpTitle.TextSize = 20
 warpTitle.TextXAlignment = Enum.TextXAlignment.Left
 warpTitle.Parent = warpModal
@@ -287,7 +322,7 @@ warpClose.Position = UDim2.new(1, -44, 0, 10)
 warpClose.BackgroundColor3 = Color3.fromRGB(165, 45, 45)
 warpClose.Text = "X"
 warpClose.TextColor3 = Color3.fromRGB(255, 255, 255)
-warpClose.Font = Enum.Font.FredokaOne
+warpClose.Font = Enum.Font.SourceSansBold
 warpClose.TextSize = 18
 warpClose.Parent = warpModal
 addCorner(warpClose, 8)
@@ -304,6 +339,202 @@ warpScroll.Parent = warpModal
 local warpList = Instance.new("UIListLayout")
 warpList.Padding = UDim.new(0, 8)
 warpList.Parent = warpScroll
+
+-- ============================================================================
+-- หน้าต่างเลือกหุ่นซ้อมอัตโนมัติ (เลือกออโต้เป็นตัว ๆ ได้)
+-- ============================================================================
+
+local trainModal = Instance.new("Frame")
+trainModal.Name = "TrainModal"
+trainModal.Size = UDim2.new(0, 500, 0, 415)
+trainModal.Position = UDim2.new(0.5, -250, 0.5, -208)
+trainModal.BackgroundColor3 = Color3.fromRGB(20, 18, 30)
+trainModal.Visible = false
+trainModal.Parent = screenGui
+addCorner(trainModal, 14)
+addStroke(trainModal, Color3.fromRGB(105, 225, 255), 2.2)
+
+local trainTitle = Instance.new("TextLabel")
+trainTitle.Size = UDim2.new(1, -60, 0, 42)
+trainTitle.Position = UDim2.new(0, 16, 0, 6)
+trainTitle.BackgroundTransparency = 1
+trainTitle.Text = "เลือกหุ่นซ้อมฟันดาบอัตโนมัติ (ขั้น 1-5)"
+trainTitle.TextColor3 = Color3.fromRGB(125, 235, 255)
+trainTitle.Font = Enum.Font.SourceSansBold
+trainTitle.TextSize = 21
+trainTitle.TextXAlignment = Enum.TextXAlignment.Left
+trainTitle.Parent = trainModal
+
+local trainClose = Instance.new("TextButton")
+trainClose.Size = UDim2.new(0, 34, 0, 34)
+trainClose.Position = UDim2.new(1, -44, 0, 10)
+trainClose.BackgroundColor3 = Color3.fromRGB(165, 45, 45)
+trainClose.Text = "X"
+trainClose.TextColor3 = Color3.fromRGB(255, 255, 255)
+trainClose.Font = Enum.Font.SourceSansBold
+trainClose.TextSize = 18
+trainClose.Parent = trainModal
+addCorner(trainClose, 8)
+
+local trainScroll = Instance.new("ScrollingFrame")
+trainScroll.Size = UDim2.new(1, -24, 1, -62)
+trainScroll.Position = UDim2.new(0, 12, 0, 52)
+trainScroll.BackgroundTransparency = 1
+trainScroll.ScrollBarThickness = 6
+trainScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+trainScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+trainScroll.Parent = trainModal
+
+local trainList = Instance.new("UIListLayout")
+trainList.Padding = UDim.new(0, 8)
+trainList.Parent = trainScroll
+
+local function updateAutoTrainButtonUI()
+	if AutoTrainEnabled then
+		local suffix = SelectedTrainDummyTier and ("ขั้น " .. tostring(SelectedTrainDummyTier)) or "อัตโนมัติ"
+		autoTrainBtn.Text = "ซ้อมออโต้: " .. suffix
+		autoTrainBtn.BackgroundColor3 = Color3.fromRGB(40, 168, 88)
+	else
+		autoTrainBtn.Text = "ซ้อมอัตโนมัติ: ปิด"
+		autoTrainBtn.BackgroundColor3 = Color3.fromRGB(36, 98, 132)
+	end
+end
+
+local function startAutoTrainOnTier(tier)
+	if tier then
+		local cfg = GameConfig.TrainingDummies[tier]
+		if cfg and (State.Power or 0) < cfg.RequiredPower then
+			showNotice("พลังยังไม่ถึง! " .. cfg.Name .. " ต้องใช้พลังอย่างน้อย " .. GameConfig.FormatNumber(cfg.RequiredPower))
+			return
+		end
+	end
+	SelectedTrainDummyTier = tier
+	AutoTrainEnabled = true
+	AutoFarmEnabled = false
+	autoFarmBtn.Text = "ฟาร์มอัตโนมัติ: ปิด"
+	autoFarmBtn.BackgroundColor3 = Color3.fromRGB(132, 42, 48)
+	updateAutoTrainButtonUI()
+	if tier then
+		local cfg = GameConfig.TrainingDummies[tier]
+		showNotice("เริ่มออโต้ฟัน " .. (cfg and cfg.Name or ("หุ่นขั้น " .. tostring(tier))) .. " แล้ว!")
+	else
+		showNotice("เริ่มออโต้ฟันหุ่นขั้นสูงสุดที่ปลดล็อกแล้ว!")
+	end
+end
+
+local function stopAutoTrain()
+	AutoTrainEnabled = false
+	SelectedTrainDummyTier = nil
+	updateAutoTrainButtonUI()
+	showNotice("ปิดระบบซ้อมอัตโนมัติแล้ว")
+end
+
+local function rebuildTrainUI()
+	for _, child in ipairs(trainScroll:GetChildren()) do
+		if not child:IsA("UIListLayout") then
+			child:Destroy()
+		end
+	end
+
+	local topRow = Instance.new("Frame")
+	topRow.Size = UDim2.new(1, -6, 0, 42)
+	topRow.BackgroundTransparency = 1
+	topRow.Parent = trainScroll
+
+	local autoBestBtn = Instance.new("TextButton")
+	autoBestBtn.Size = UDim2.new(0.62, -4, 1, 0)
+	autoBestBtn.BackgroundColor3 = (AutoTrainEnabled and SelectedTrainDummyTier == nil) and Color3.fromRGB(45, 170, 88) or Color3.fromRGB(46, 118, 168)
+	autoBestBtn.Text = "ออโต้หุ่นขั้นสูงสุดที่ปลดล็อก"
+	autoBestBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	autoBestBtn.Font = Enum.Font.SourceSansBold
+	autoBestBtn.TextSize = 16
+	autoBestBtn.Parent = topRow
+	addCorner(autoBestBtn, 9)
+	autoBestBtn.MouseButton1Click:Connect(function()
+		startAutoTrainOnTier(nil)
+		trainModal.Visible = false
+	end)
+
+	local stopBtn = Instance.new("TextButton")
+	stopBtn.Size = UDim2.new(0.38, -4, 1, 0)
+	stopBtn.Position = UDim2.new(0.62, 4, 0, 0)
+	stopBtn.BackgroundColor3 = Color3.fromRGB(155, 48, 52)
+	stopBtn.Text = "หยุดซ้อม"
+	stopBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	stopBtn.Font = Enum.Font.SourceSansBold
+	stopBtn.TextSize = 16
+	stopBtn.Parent = topRow
+	addCorner(stopBtn, 9)
+	stopBtn.MouseButton1Click:Connect(function()
+		stopAutoTrain()
+		trainModal.Visible = false
+	end)
+
+	for _, cfg in ipairs(GameConfig.TrainingDummies) do
+		local unlocked = (State.Power or 0) >= cfg.RequiredPower
+		local isSelected = AutoTrainEnabled and (SelectedTrainDummyTier == cfg.Tier)
+
+		local row = Instance.new("Frame")
+		row.Size = UDim2.new(1, -6, 0, 56)
+		row.BackgroundColor3 = isSelected and Color3.fromRGB(32, 62, 48) or Color3.fromRGB(34, 30, 44)
+		row.Parent = trainScroll
+		addCorner(row, 10)
+		addStroke(row, isSelected and Color3.fromRGB(95, 235, 135) or Color3.fromRGB(90, 82, 110), 1.2)
+
+		local title = Instance.new("TextLabel")
+		title.Size = UDim2.new(1, -135, 0, 26)
+		title.Position = UDim2.new(0, 12, 0, 4)
+		title.BackgroundTransparency = 1
+		title.Text = cfg.Name
+		title.TextColor3 = unlocked and Color3.fromRGB(255, 232, 125) or Color3.fromRGB(165, 155, 175)
+		title.Font = Enum.Font.SourceSansBold
+		title.TextSize = 17
+		title.TextXAlignment = Enum.TextXAlignment.Left
+		title.Parent = row
+
+		local sub = Instance.new("TextLabel")
+		sub.Size = UDim2.new(1, -135, 0, 22)
+		sub.Position = UDim2.new(0, 12, 0, 30)
+		sub.BackgroundTransparency = 1
+		sub.Text = unlocked and ("+" .. GameConfig.FormatNumber(cfg.PowerGain) .. " พลัง/ครั้ง | พลังขั้นต่ำ " .. GameConfig.FormatNumber(cfg.RequiredPower))
+			or ("ล็อก | ต้องใช้พลัง " .. GameConfig.FormatNumber(cfg.RequiredPower))
+		sub.TextColor3 = unlocked and Color3.fromRGB(150, 235, 255) or Color3.fromRGB(255, 140, 130)
+		sub.Font = Enum.Font.Nunito
+		sub.TextSize = 14
+		sub.TextXAlignment = Enum.TextXAlignment.Left
+		sub.Parent = row
+
+		local pickBtn = Instance.new("TextButton")
+		pickBtn.Size = UDim2.new(0, 114, 0, 38)
+		pickBtn.Position = UDim2.new(1, -124, 0.5, -19)
+		pickBtn.BackgroundColor3 = isSelected and Color3.fromRGB(45, 175, 92) or (unlocked and Color3.fromRGB(48, 122, 185) or Color3.fromRGB(72, 68, 78))
+		pickBtn.Text = isSelected and "กำลังฟันตัวนี้" or (unlocked and "ออโต้ตัวนี้" or "ล็อก")
+		pickBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+		pickBtn.Font = Enum.Font.SourceSansBold
+		pickBtn.TextSize = 15
+		pickBtn.Parent = row
+		addCorner(pickBtn, 8)
+		pickBtn.MouseButton1Click:Connect(function()
+			startAutoTrainOnTier(cfg.Tier)
+			trainModal.Visible = false
+		end)
+	end
+end
+
+trainClose.MouseButton1Click:Connect(function()
+	trainModal.Visible = false
+end)
+
+-- เชื่อมต่อการกด [E] ที่หุ่นซ้อมแต่ละตัวในฉากเพื่อออโต้ฟันหุ่นตัวนั้นทันที!
+ProximityPromptService.PromptTriggered:Connect(function(prompt, triggerPlayer)
+	if triggerPlayer ~= player then
+		return
+	end
+	local tierStr = string.match(prompt.Name, "^AutoTrainDummyPrompt_(%d+)$")
+	if tierStr then
+		startAutoTrainOnTier(tonumber(tierStr))
+	end
+end)
 
 -- ============================================================================
 -- ฟังก์ชันสร้างรายการในร้านค้า
@@ -326,7 +557,7 @@ local function buildTierList(items, currentId, actionName, formatTitle, getTitle
 		title.BackgroundTransparency = 1
 		title.Text = formatTitle(item)
 		title.TextColor3 = getTitleColor(item)
-		title.Font = Enum.Font.FredokaOne
+		title.Font = Enum.Font.SourceSansBold
 		title.TextSize = 15
 		title.TextXAlignment = Enum.TextXAlignment.Left
 		title.Parent = row
@@ -345,7 +576,7 @@ local function buildTierList(items, currentId, actionName, formatTitle, getTitle
 		local btn = Instance.new("TextButton")
 		btn.Size = UDim2.new(0, 146, 0, 38)
 		btn.Position = UDim2.new(1, -156, 0.5, -19)
-		btn.Font = Enum.Font.FredokaOne
+		btn.Font = Enum.Font.SourceSansBold
 		btn.TextSize = 14
 		btn.TextColor3 = Color3.fromRGB(255, 255, 255)
 
@@ -439,7 +670,7 @@ local function rebuildForgeUI()
 			and ("เครื่องรางที่สวมอยู่: " .. curAmulet.Name .. " [" .. curAmulet.Rarity .. "]\n" .. curAmulet.Description)
 			or "ยังไม่มีเครื่องราง! กดเปิดผอบเพื่อสุ่มเครื่องรางลอยข้างกาย"
 		curText.TextColor3 = curAmulet and curAmulet.Color or Color3.fromRGB(235, 225, 200)
-		curText.Font = Enum.Font.FredokaOne
+		curText.Font = Enum.Font.SourceSansBold
 		curText.TextSize = 15
 		curText.TextWrapped = true
 		curText.TextXAlignment = Enum.TextXAlignment.Left
@@ -451,7 +682,7 @@ local function rebuildForgeUI()
 		rollBtn.BackgroundColor3 = State.Gold >= GameConfig.AmuletBoxCost and Color3.fromRGB(215, 138, 28) or Color3.fromRGB(115, 55, 55)
 		rollBtn.Text = "เปิดผอบ (" .. GameConfig.FormatNumber(GameConfig.AmuletBoxCost) .. " เหรียญ)"
 		rollBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-		rollBtn.Font = Enum.Font.FredokaOne
+		rollBtn.Font = Enum.Font.SourceSansBold
 		rollBtn.TextSize = 15
 		rollBtn.Parent = header
 		addCorner(rollBtn, 9)
@@ -473,7 +704,7 @@ local function rebuildForgeUI()
 			lbl.BackgroundTransparency = 1
 			lbl.Text = string.format("[%s - %d%%] %s : %s", am.Rarity, am.Weight, am.Name, am.Description)
 			lbl.TextColor3 = TIER_COLORS[am.Rarity] or Color3.fromRGB(255, 255, 255)
-			lbl.Font = Enum.Font.FredokaOne
+			lbl.Font = Enum.Font.SourceSansBold
 			lbl.TextSize = 14
 			lbl.TextXAlignment = Enum.TextXAlignment.Left
 			lbl.Parent = row
@@ -497,7 +728,7 @@ local function rebuildForgeUI()
 			info.BackgroundTransparency = 1
 			info.Text = cfg.Name .. "  (ระดับ " .. tostring(curLvl) .. "/" .. tostring(cfg.MaxLevel) .. ")"
 			info.TextColor3 = Color3.fromRGB(255, 255, 255)
-			info.Font = Enum.Font.FredokaOne
+			info.Font = Enum.Font.SourceSansBold
 			info.TextSize = 15
 			info.TextXAlignment = Enum.TextXAlignment.Left
 			info.Parent = row
@@ -505,7 +736,7 @@ local function rebuildForgeUI()
 			local btn = Instance.new("TextButton")
 			btn.Size = UDim2.new(0, 144, 0, 38)
 			btn.Position = UDim2.new(1, -154, 0.5, -19)
-			btn.Font = Enum.Font.FredokaOne
+			btn.Font = Enum.Font.SourceSansBold
 			btn.TextSize = 14
 			btn.TextColor3 = Color3.fromRGB(255, 255, 255)
 			if curLvl >= cfg.MaxLevel then
@@ -543,7 +774,7 @@ local function rebuildForgeUI()
 			GameConfig.FormatNumber(reqRb)
 		)
 		rbInfo.TextColor3 = Color3.fromRGB(240, 215, 255)
-		rbInfo.Font = Enum.Font.FredokaOne
+		rbInfo.Font = Enum.Font.SourceSansBold
 		rbInfo.TextSize = 14
 		rbInfo.TextWrapped = true
 		rbInfo.TextXAlignment = Enum.TextXAlignment.Left
@@ -555,7 +786,7 @@ local function rebuildForgeUI()
 		rbBtn.BackgroundColor3 = State.Power >= reqRb and Color3.fromRGB(165, 55, 230) or Color3.fromRGB(78, 56, 92)
 		rbBtn.Text = "จุติเลย!"
 		rbBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-		rbBtn.Font = Enum.Font.FredokaOne
+		rbBtn.Font = Enum.Font.SourceSansBold
 		rbBtn.TextSize = 16
 		rbBtn.Parent = rbCard
 		addCorner(rbBtn, 8)
@@ -570,7 +801,7 @@ local function rebuildForgeUI()
 		sec1.BackgroundTransparency = 1
 		sec1.Text = "GamePass ถาวร (ซื้อครั้งเดียวติดตัวตลอดไป)"
 		sec1.TextColor3 = Color3.fromRGB(255, 215, 75)
-		sec1.Font = Enum.Font.FredokaOne
+		sec1.Font = Enum.Font.SourceSansBold
 		sec1.TextSize = 16
 		sec1.TextXAlignment = Enum.TextXAlignment.Left
 		sec1.Parent = forgeScroll
@@ -593,7 +824,7 @@ local function rebuildForgeUI()
 			title.BackgroundTransparency = 1
 			title.Text = gp.Name
 			title.TextColor3 = gp.Color
-			title.Font = Enum.Font.FredokaOne
+			title.Font = Enum.Font.SourceSansBold
 			title.TextSize = 15
 			title.TextXAlignment = Enum.TextXAlignment.Left
 			title.Parent = row
@@ -612,7 +843,7 @@ local function rebuildForgeUI()
 			local btn = Instance.new("TextButton")
 			btn.Size = UDim2.new(0, 146, 0, 38)
 			btn.Position = UDim2.new(1, -156, 0.5, -19)
-			btn.Font = Enum.Font.FredokaOne
+			btn.Font = Enum.Font.SourceSansBold
 			btn.TextSize = 14
 			btn.TextColor3 = Color3.fromRGB(255, 255, 255)
 			btn.Text = owned and "เปิดใช้งานแล้ว" or (tostring(gp.RobuxPrice) .. " Robux")
@@ -630,7 +861,7 @@ local function rebuildForgeUI()
 		sec2.BackgroundTransparency = 1
 		sec2.Text = "ยาคูณ x2 ชั่วคราว & แพ็กเหรียญ (ซื้อซ้ำได้)"
 		sec2.TextColor3 = Color3.fromRGB(115, 230, 255)
-		sec2.Font = Enum.Font.FredokaOne
+		sec2.Font = Enum.Font.SourceSansBold
 		sec2.TextSize = 16
 		sec2.TextXAlignment = Enum.TextXAlignment.Left
 		sec2.Parent = forgeScroll
@@ -648,7 +879,7 @@ local function rebuildForgeUI()
 			title.BackgroundTransparency = 1
 			title.Text = prod.Name
 			title.TextColor3 = prod.Color
-			title.Font = Enum.Font.FredokaOne
+			title.Font = Enum.Font.SourceSansBold
 			title.TextSize = 15
 			title.TextXAlignment = Enum.TextXAlignment.Left
 			title.Parent = row
@@ -667,7 +898,7 @@ local function rebuildForgeUI()
 			local btn = Instance.new("TextButton")
 			btn.Size = UDim2.new(0, 146, 0, 38)
 			btn.Position = UDim2.new(1, -156, 0.5, -19)
-			btn.Font = Enum.Font.FredokaOne
+			btn.Font = Enum.Font.SourceSansBold
 			btn.TextSize = 14
 			btn.TextColor3 = Color3.fromRGB(255, 255, 255)
 			btn.Text = tostring(prod.RobuxPrice) .. " Robux"
@@ -689,7 +920,7 @@ for _, def in ipairs(TAB_DEFS) do
 	tb.BackgroundColor3 = Color3.fromRGB(48, 38, 44)
 	tb.Text = def.Label
 	tb.TextColor3 = Color3.fromRGB(255, 255, 255)
-	tb.Font = Enum.Font.FredokaOne
+	tb.Font = Enum.Font.SourceSansBold
 	tb.TextSize = 13
 	tb.Parent = tabBar
 	addCorner(tb, 7)
@@ -722,7 +953,7 @@ local function rebuildWarpUI()
 		title.BackgroundTransparency = 1
 		title.Text = zone.Name
 		title.TextColor3 = unlocked and Color3.fromRGB(255, 232, 130) or Color3.fromRGB(160, 160, 165)
-		title.Font = Enum.Font.FredokaOne
+		title.Font = Enum.Font.SourceSansBold
 		title.TextSize = 16
 		title.TextXAlignment = Enum.TextXAlignment.Left
 		title.Parent = row
@@ -744,7 +975,7 @@ local function rebuildWarpUI()
 		goBtn.BackgroundColor3 = unlocked and Color3.fromRGB(70, 132, 220) or Color3.fromRGB(65, 65, 72)
 		goBtn.Text = "วาร์ปไป"
 		goBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-		goBtn.Font = Enum.Font.FredokaOne
+		goBtn.Font = Enum.Font.SourceSansBold
 		goBtn.TextSize = 14
 		goBtn.Parent = row
 		addCorner(goBtn, 7)
@@ -760,7 +991,7 @@ local function rebuildWarpUI()
 		autoBtn.BackgroundColor3 = (SelectedFarmZoneId == zone.Id) and Color3.fromRGB(220, 140, 35) or Color3.fromRGB(52, 148, 86)
 		autoBtn.Text = (SelectedFarmZoneId == zone.Id) and "กำลังฟาร์ม" or "ออโต้โซนนี้"
 		autoBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-		autoBtn.Font = Enum.Font.FredokaOne
+		autoBtn.Font = Enum.Font.SourceSansBold
 		autoBtn.TextSize = 13
 		autoBtn.Parent = row
 		addCorner(autoBtn, 7)
@@ -817,7 +1048,7 @@ local function refreshWarpPortals()
 				end
 				local sign = core:FindFirstChild("PortalSign")
 				if sign then
-					local sub = sign:FindFirstChild("Sub")
+					local sub = sign:FindFirstChild("Sub", true)
 					if sub and sub:IsA("TextLabel") then
 						if unlocked then
 							sub.Text = "ปลดล็อกแล้ว! เดินเข้าหรือกด [E] เพื่อวาร์ป"
@@ -853,6 +1084,9 @@ local function refreshHUD()
 	if warpModal.Visible then
 		rebuildWarpUI()
 	end
+	if trainModal.Visible then
+		rebuildTrainUI()
+	end
 end
 
 local function spawnFloatingText(pos, text, color)
@@ -881,7 +1115,7 @@ local function spawnFloatingText(pos, text, color)
 	lbl.TextColor3 = color or Color3.fromRGB(255, 255, 255)
 	lbl.TextStrokeColor3 = Color3.fromRGB(20, 10, 6)
 	lbl.TextStrokeTransparency = 0.05
-	lbl.Font = Enum.Font.FredokaOne
+	lbl.Font = Enum.Font.SourceSansBold
 	lbl.TextScaled = true
 	lbl.Parent = bg
 
@@ -908,14 +1142,33 @@ local function spawnFloatingText(pos, text, color)
 end
 
 -- ============================================================================
--- ระบบอนิเมชันเคลื่อนไหว (ยืนหายใจ + เดิน/วิ่งพลิ้ว + ฟันดาบคอมโบ 3 จังหวะ + คลื่นดาบ)
--- รองรับทั้ง R15 และ R6 โดยปรับ Motor6D.Transform แบบเรียลไทม์
+-- ระบบอนิเมชันเคลื่อนไหว (ขับผ่าน Motor6D.C0 อ้างอิง BaseC0 เพื่อให้แสดงผลชัวร์ไม่โดน Animate ทับ!)
+-- รองรับทั้ง R15 และ R6: ยืนหายใจ + โน้มตัววิ่ง + ฟันดาบคอมโบ 3 จังหวะเต็มวง + คลื่นดาบ
 -- ============================================================================
 
 local SwingAnimStart = 0
-local SwingAnimDuration = 0.28
+local SwingAnimDuration = 0.34
 local SwingComboIndex = 0
 local AnimClock = 0
+local CachedChar = nil
+local BaseC0Map = {}
+
+local function getJointWithBase(char, names)
+	if CachedChar ~= char then
+		CachedChar = char
+		table.clear(BaseC0Map)
+	end
+	for _, n in ipairs(names) do
+		local j = char:FindFirstChild(n, true)
+		if j and j:IsA("Motor6D") then
+			if not BaseC0Map[j] then
+				BaseC0Map[j] = j.C0
+			end
+			return j, BaseC0Map[j]
+		end
+	end
+	return nil, nil
+end
 
 local function spawnClientSlashArc(comboIdx)
 	local char = player.Character
@@ -937,18 +1190,18 @@ local function spawnClientSlashArc(comboIdx)
 	elseif comboIdx == 2 then
 		tilt = math.rad(28)
 	else
-		tilt = math.rad(88) -- ฟันผ่ากลางแนวตั้ง
+		tilt = math.rad(88)
 	end
 
 	local arcModel = Instance.new("Model")
 	arcModel.Name = "ClientSlashArc"
-	local originCF = hrp.CFrame * CFrame.new(0, 0.3, -1.5) * CFrame.Angles(0, 0, tilt)
-	local radius = math.clamp((swordCfg.BladeLength or 3.5) * 0.95, 3.0, 6.2)
+	local originCF = hrp.CFrame * CFrame.new(0, 0.3, -1.6) * CFrame.Angles(0, 0, tilt)
+	local radius = math.clamp((swordCfg.BladeLength or 3.5) * 0.98, 3.2, 6.4)
 
 	local segs = {}
 	for i = -3, 3 do
 		local p = Instance.new("Part")
-		p.Size = Vector3.new(0.28, 0.16, 1.15)
+		p.Size = Vector3.new(0.32, 0.18, 1.2)
 		p.Color = arcColor
 		p.Material = Enum.Material.Neon
 		p.Anchored = true
@@ -964,7 +1217,7 @@ local function spawnClientSlashArc(comboIdx)
 	task.spawn(function()
 		for step = 1, 6 do
 			local frac = step / 6
-			local rNow = radius + step * 0.25
+			local rNow = radius + step * 0.28
 			for _, s in ipairs(segs) do
 				s.part.CFrame = originCF * CFrame.Angles(0, s.ang, 0) * CFrame.new(0, 0, -rNow) * CFrame.Angles(0, math.rad(90), 0)
 				s.part.Transparency = math.clamp(0.15 + math.abs(s.idx) * 0.1 + frac * 0.85, 0, 1)
@@ -973,16 +1226,6 @@ local function spawnClientSlashArc(comboIdx)
 		end
 		arcModel:Destroy()
 	end)
-end
-
-local function findJoint(char, names)
-	for _, n in ipairs(names) do
-		local j = char:FindFirstChild(n, true)
-		if j and j:IsA("Motor6D") then
-			return j
-		end
-	end
-	return nil
 end
 
 RunService.RenderStepped:Connect(function(dt)
@@ -1001,106 +1244,90 @@ RunService.RenderStepped:Connect(function(dt)
 	local isMoving = speed > 1.2
 	local walkRatio = math.clamp(speed / 16, 0, 2.2)
 
-	local waist = findJoint(char, { "Waist", "RootJoint" })
-	local rShoulder = findJoint(char, { "RightShoulder", "Right Shoulder" })
-	local lShoulder = findJoint(char, { "LeftShoulder", "Left Shoulder" })
-	local rElbow = findJoint(char, { "RightElbow" })
-	local lElbow = findJoint(char, { "LeftElbow" })
-	local rHip = findJoint(char, { "RightHip", "Right Hip" })
-	local lHip = findJoint(char, { "LeftHip", "Left Hip" })
-	local rKnee = findJoint(char, { "RightKnee" })
-	local lKnee = findJoint(char, { "LeftKnee" })
+	local waist, waistBase = getJointWithBase(char, { "Waist", "RootJoint" })
+	local rShoulder, rShBase = getJointWithBase(char, { "RightShoulder", "Right Shoulder" })
+	local lShoulder, lShBase = getJointWithBase(char, { "LeftShoulder", "Left Shoulder" })
+	local rElbow, rElBase = getJointWithBase(char, { "RightElbow" })
+	local lElbow, lElBase = getJointWithBase(char, { "LeftElbow" })
 
 	local swordCfg = GameConfig.Swords[State.SwordId] or GameConfig.Swords[1]
 	local isDual = (swordCfg.WeaponStyle == "Dual")
 
-	-- 1) ท่ายืนหายใจ + ท่าเดิน/วิ่งที่ลื่นไหล
-	local waistCF = CFrame.new()
-	local rArmCF = CFrame.Angles(math.rad(14), 0, math.rad(8))
-	local lArmCF = CFrame.Angles(math.rad(10), 0, math.rad(-8))
-	local rElbowCF = CFrame.Angles(math.rad(18), 0, 0)
-	local lElbowCF = CFrame.Angles(math.rad(14), 0, 0)
+	-- 1) ท่ายืนถือดาบ & ท่าวิ่งโน้มตัว (ซ้อนบน BaseC0 อย่างนุ่มนวล)
+	local waistOff = CFrame.new()
+	local rShOff = CFrame.Angles(math.rad(18), 0, math.rad(10))
+	local lShOff = CFrame.Angles(math.rad(isDual and 18 or 4), 0, math.rad(-8))
+	local rElOff = CFrame.Angles(math.rad(20), 0, 0)
+	local lElOff = CFrame.Angles(math.rad(isDual and 20 or 8), 0, 0)
 
 	if isMoving then
-		local strideFreq = 8.5 + walkRatio * 3.2
-		local cycle = math.sin(AnimClock * strideFreq)
-		local bob = math.abs(math.cos(AnimClock * strideFreq)) * 0.14 * math.min(walkRatio, 1.5)
-		local lean = math.rad(math.clamp(walkRatio * 9, 4, 15))
-		waistCF = CFrame.new(0, bob, 0) * CFrame.Angles(-lean, cycle * math.rad(7), cycle * math.rad(3))
-		rArmCF = CFrame.Angles(cycle * math.rad(32) + math.rad(12), 0, math.rad(10))
-		lArmCF = CFrame.Angles(-cycle * math.rad(36), 0, math.rad(-10))
-		rElbowCF = CFrame.Angles(math.rad(28 + math.max(0, cycle) * 18), 0, 0)
-		lElbowCF = CFrame.Angles(math.rad(24 + math.max(0, -cycle) * 18), 0, 0)
-
-		if rHip then
-			rHip.Transform = rHip.Transform:Lerp(CFrame.Angles(-cycle * math.rad(38 * math.min(walkRatio, 1.4)), 0, 0), 0.35)
-		end
-		if lHip then
-			lHip.Transform = lHip.Transform:Lerp(CFrame.Angles(cycle * math.rad(38 * math.min(walkRatio, 1.4)), 0, 0), 0.35)
-		end
-		if rKnee then
-			rKnee.Transform = rKnee.Transform:Lerp(CFrame.Angles(math.rad(-math.max(0, cycle) * 32), 0, 0), 0.35)
-		end
-		if lKnee then
-			lKnee.Transform = lKnee.Transform:Lerp(CFrame.Angles(math.rad(-math.max(0, -cycle) * 32), 0, 0), 0.35)
-		end
+		local cycle = math.sin(AnimClock * (8.5 + walkRatio * 3.0))
+		local lean = math.rad(math.clamp(walkRatio * 8, 4, 14))
+		waistOff = CFrame.Angles(-lean, cycle * math.rad(6), 0)
+		rShOff = CFrame.Angles(math.rad(12) + cycle * math.rad(14), 0, math.rad(14))
+		lShOff = CFrame.Angles(-cycle * math.rad(16), 0, math.rad(-12))
 	else
-		local breath = math.sin(AnimClock * 2.6)
-		waistCF = CFrame.new(0, breath * 0.04, 0) * CFrame.Angles(math.rad(breath * 1.5), math.rad(-6), 0)
-		rArmCF = CFrame.Angles(math.rad(22 + breath * 3), math.rad(-10), math.rad(12))
-		lArmCF = CFrame.Angles(math.rad(isDual and 22 or 8) - math.rad(breath * 2), math.rad(10), math.rad(-12))
+		local breath = math.sin(AnimClock * 2.8)
+		waistOff = CFrame.Angles(math.rad(breath * 2), math.rad(-8), 0)
+		rShOff = CFrame.Angles(math.rad(24 + breath * 4), math.rad(-8), math.rad(14))
+		lShOff = CFrame.Angles(math.rad(isDual and 24 or 6) - math.rad(breath * 3), math.rad(8), math.rad(-12))
 	end
 
-	-- 2) ท่าฟันดาบคอมโบ 3 จังหวะ (ฟันเฉียงขวา -> ตวัดกลับซ้าย -> ฟันผ่ากลาง!)
+	-- 2) ท่าฟันดาบคอมโบ 3 จังหวะ (C0 ไม่โดน Animate เขียนทับ!)
 	local swingElapsed = os.clock() - SwingAnimStart
+	local lerpAlpha = 0.25
 	if swingElapsed < SwingAnimDuration then
+		lerpAlpha = 0.65
 		local t = math.clamp(swingElapsed / SwingAnimDuration, 0, 1)
+		local p = 1 - (1 - t) * (1 - t) -- ease out
 		local s = math.sin(t * math.pi)
-		local p = 1 - (1 - t) * (1 - t)
 
 		if SwingComboIndex == 1 then
-			waistCF = waistCF * CFrame.Angles(math.rad(-8 * s), math.rad(-38 + p * 82), 0)
-			rArmCF = CFrame.Angles(math.rad(115 - p * 145), math.rad(-35 + p * 75), math.rad(30 - p * 55))
-			rElbowCF = CFrame.Angles(math.rad(35 * (1 - s * 0.5)), 0, 0)
+			-- จังหวะ 1: ง้างแขนขวาแล้วฟันเฉียงขวาไปซ้ายเต็มแรง + บิดลำตัว
+			waistOff = CFrame.Angles(math.rad(-10 * s), math.rad(-42 + p * 92), 0)
+			rShOff = CFrame.Angles(math.rad(135 - p * 175), math.rad(-40 + p * 85), math.rad(35 - p * 65))
+			rElOff = CFrame.Angles(math.rad(35 * (1 - s * 0.6)), 0, 0)
 			if isDual then
-				lArmCF = CFrame.Angles(math.rad(-25 + s * 45), math.rad(20), math.rad(-25))
+				lShOff = CFrame.Angles(math.rad(-25 + s * 40), math.rad(20), math.rad(-25))
 			end
 		elseif SwingComboIndex == 2 then
-			waistCF = waistCF * CFrame.Angles(math.rad(6 * s), math.rad(42 - p * 86), 0)
+			-- จังหวะ 2: ตวัดกลับซ้ายไปขวา (หรือฟันมือซ้ายถ้าถือดาบคู่)
+			waistOff = CFrame.Angles(math.rad(8 * s), math.rad(46 - p * 96), 0)
 			if isDual then
-				lArmCF = CFrame.Angles(math.rad(110 - p * 140), math.rad(35 - p * 75), math.rad(-30 + p * 55))
-				rArmCF = CFrame.Angles(math.rad(-20 + s * 35), math.rad(-20), math.rad(22))
+				lShOff = CFrame.Angles(math.rad(135 - p * 175), math.rad(40 - p * 85), math.rad(-35 + p * 65))
+				rShOff = CFrame.Angles(math.rad(-20 + s * 35), math.rad(-20), math.rad(25))
 			else
-				rArmCF = CFrame.Angles(math.rad(-35 + p * 155), math.rad(45 - p * 95), math.rad(-35 + p * 65))
-				rElbowCF = CFrame.Angles(math.rad(25), 0, 0)
+				rShOff = CFrame.Angles(math.rad(-45 + p * 185), math.rad(55 - p * 115), math.rad(-40 + p * 75))
+				rElOff = CFrame.Angles(math.rad(28), 0, 0)
 			end
 		else
-			waistCF = waistCF * CFrame.Angles(math.rad(18 - p * 44), math.rad(12 * s), 0)
-			rArmCF = CFrame.Angles(math.rad(155 - p * 185), math.rad(-15), math.rad(18 - p * 30))
-			rElbowCF = CFrame.Angles(math.rad(18), 0, 0)
+			-- จังหวะ 3: ยกเหนือหัวฟันผ่ากลางหนักหน่วง (ดาบคู่ฟันไขว้สองมือ!)
+			waistOff = CFrame.Angles(math.rad(22 - p * 52), math.rad(10 * s), 0)
+			rShOff = CFrame.Angles(math.rad(165 - p * 205), math.rad(-15), math.rad(22 - p * 35))
+			rElOff = CFrame.Angles(math.rad(16), 0, 0)
 			if isDual then
-				lArmCF = CFrame.Angles(math.rad(155 - p * 185), math.rad(15), math.rad(-18 + p * 30))
-				lElbowCF = CFrame.Angles(math.rad(18), 0, 0)
+				lShOff = CFrame.Angles(math.rad(165 - p * 205), math.rad(15), math.rad(-22 + p * 35))
+				lElOff = CFrame.Angles(math.rad(16), 0, 0)
 			else
-				lArmCF = CFrame.Angles(math.rad(75 - p * 95), math.rad(25), math.rad(-20))
+				lShOff = CFrame.Angles(math.rad(85 - p * 110), math.rad(28), math.rad(-22))
 			end
 		end
 	end
 
-	if waist then
-		waist.Transform = waist.Transform:Lerp(waistCF, 0.45)
+	if waist and waistBase then
+		waist.C0 = waist.C0:Lerp(waistBase * waistOff, lerpAlpha)
 	end
-	if rShoulder then
-		rShoulder.Transform = rShoulder.Transform:Lerp(rArmCF, 0.55)
+	if rShoulder and rShBase then
+		rShoulder.C0 = rShoulder.C0:Lerp(rShBase * rShOff, lerpAlpha)
 	end
-	if lShoulder then
-		lShoulder.Transform = lShoulder.Transform:Lerp(lArmCF, 0.55)
+	if lShoulder and lShBase then
+		lShoulder.C0 = lShoulder.C0:Lerp(lShBase * lShOff, lerpAlpha)
 	end
-	if rElbow then
-		rElbow.Transform = rElbow.Transform:Lerp(rElbowCF, 0.5)
+	if rElbow and rElBase then
+		rElbow.C0 = rElbow.C0:Lerp(rElBase * rElOff, lerpAlpha)
 	end
-	if lElbow then
-		lElbow.Transform = lElbow.Transform:Lerp(lElbowCF, 0.5)
+	if lElbow and lElBase then
+		lElbow.C0 = lElbow.C0:Lerp(lElBase * lElOff, lerpAlpha)
 	end
 end)
 
@@ -1220,6 +1447,9 @@ warpBtn.MouseButton1Click:Connect(function()
 	if warpModal.Visible then
 		rebuildWarpUI()
 	end
+	if trainModal.Visible then
+		rebuildTrainUI()
+	end
 end)
 
 warpClose.MouseButton1Click:Connect(function()
@@ -1250,18 +1480,11 @@ autoFarmBtn.MouseButton1Click:Connect(function()
 end)
 
 autoTrainBtn.MouseButton1Click:Connect(function()
-	AutoTrainEnabled = not AutoTrainEnabled
-	if AutoTrainEnabled then
-		AutoFarmEnabled = false
-		autoFarmBtn.Text = "ฟาร์มอัตโนมัติ: ปิด"
-		autoFarmBtn.BackgroundColor3 = Color3.fromRGB(110, 40, 40)
-		autoTrainBtn.Text = "ซ้อมอัตโนมัติ: เปิด"
-		autoTrainBtn.BackgroundColor3 = Color3.fromRGB(45, 165, 78)
-		showNotice("เปิดระบบซ้อมฟันดาบอัตโนมัติที่ลานกลาง!")
-	else
-		autoTrainBtn.Text = "ซ้อมอัตโนมัติ: ปิด"
-		autoTrainBtn.BackgroundColor3 = Color3.fromRGB(38, 86, 110)
-		showNotice("ปิดระบบซ้อมอัตโนมัติแล้ว")
+	forgeModal.Visible = false
+	warpModal.Visible = false
+	trainModal.Visible = not trainModal.Visible
+	if trainModal.Visible then
+		rebuildTrainUI()
 	end
 end)
 
@@ -1331,6 +1554,15 @@ local function getBestUnlockedDummy()
 	local dummiesFolder = workspace:FindFirstChild("TrainingDummies")
 	if not dummiesFolder then
 		return nil
+	end
+	if SelectedTrainDummyTier then
+		local chosen = dummiesFolder:FindFirstChild("Dummy_" .. tostring(SelectedTrainDummyTier))
+		if chosen and chosen:IsA("Model") then
+			local req = chosen:GetAttribute("RequiredPower") or 0
+			if State.Power >= req then
+				return chosen
+			end
+		end
 	end
 	local bestModel = nil
 	local bestTier = -1

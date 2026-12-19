@@ -626,13 +626,14 @@ function buildWoodenBridge(cx, cz, rotY = 0) {
 
 // สร้างหุ่นซ้อม 5 ขั้นตามคอนเซปต์อาร์ต (หุ่นฟางปลายฟางบาน / ต้นกล้วยใบแผ่ 6 ใบ / หุ่นไม้สักมัดสายสิญจน์ / ศิลาอักขระแท่งหินสลักอักขระทอง / ศิลาทองคำ)
 function buildTrainingDummies() {
+  // หุ่นซ้อมมัดเชือกทรงคนทั้ง 6 ขั้น (ไม่มีต้นไม้!)
   const dummies = [
-    { tier: 1, style: "straw", name: "หุ่นฟาง (ขั้น 1)", sub: "เริ่มต้น | +10 พลัง/ครั้ง", z: -45, bodyColor: [204, 170, 90], ropeColor: [128, 86, 44], bandColor: [168, 38, 38], mat: MAT.WoodPlanks, ropeMat: MAT.Wood, glow: false },
-    { tier: 2, style: "banana", name: "ต้นกล้วย (ขั้น 2)", sub: "พลัง 500+ | +250 พลัง/ครั้ง", z: -27, bodyColor: [84, 146, 58], ropeColor: [204, 184, 136], bandColor: [58, 128, 48], mat: MAT.Grass, ropeMat: MAT.WoodPlanks, glow: false },
-    { tier: 3, style: "straw", name: "หุ่นไม้สัก (ขั้น 3)", sub: "พลัง 50K+ | +15K พลัง/ครั้ง", z: -9, bodyColor: [112, 62, 34], ropeColor: [236, 232, 218], bandColor: [224, 180, 58], mat: MAT.Wood, ropeMat: MAT.SmoothPlastic, glow: false },
-    { tier: 4, style: "stele", name: "เสาหินอักขระ (ขั้น 4)", sub: "พลัง 100M+ | +2.5M พลัง/ครั้ง", z: 9, bodyColor: [78, 82, 92], ropeColor: [255, 212, 72], bandColor: [255, 220, 88], mat: MAT.Slate, ropeMat: MAT.Neon, glow: true, glowColor: [255, 212, 78] },
-    { tier: 5, style: "stele", name: "ศิลาทองคำ (ขั้น 5)", sub: "พลัง 100B+ | +500M พลัง/ครั้ง", z: 27, bodyColor: [198, 152, 46], ropeColor: [255, 232, 105], bandColor: [255, 115, 45], mat: MAT.Metal, ropeMat: MAT.Neon, glow: true, glowColor: [255, 215, 70] },
-    { tier: 6, style: "stele", name: "แท่นเหล็กไหล (ขั้น 6)", sub: "พลัง 100T+ | +100B พลัง/ครั้ง", z: 45, bodyColor: [38, 34, 54], ropeColor: [185, 95, 255], bandColor: [115, 235, 255], mat: MAT.Metal, ropeMat: MAT.Neon, glow: true, glowColor: [185, 105, 255] },
+    { tier: 1, style: "straw", name: "หุ่นฟางพันเชือก (ขั้น 1)", sub: "เริ่มต้น | +10 พลัง/ครั้ง", z: -45, bodyColor: [204, 170, 90], ropeColor: [128, 86, 44], bandColor: [168, 38, 38], mat: MAT.WoodPlanks, ropeMat: MAT.Wood, glow: false },
+    { tier: 2, style: "straw", name: "หุ่นไม้ไผ่พันเชือก (ขั้น 2)", sub: "พลัง 500+ | +250 พลัง/ครั้ง", z: -27, bodyColor: [84, 146, 58], ropeColor: [204, 184, 136], bandColor: [232, 185, 58], mat: MAT.WoodPlanks, ropeMat: MAT.Wood, glow: false },
+    { tier: 3, style: "straw", name: "หุ่นไม้สักมัดสายสิญจน์ (ขั้น 3)", sub: "พลัง 50K+ | +15K พลัง/ครั้ง", z: -9, bodyColor: [112, 62, 34], ropeColor: [236, 232, 218], bandColor: [224, 180, 58], mat: MAT.Wood, ropeMat: MAT.SmoothPlastic, glow: false },
+    { tier: 4, style: "straw", name: "หุ่นหินอักขระ (ขั้น 4)", sub: "พลัง 100M+ | +2.5M พลัง/ครั้ง", z: 9, bodyColor: [78, 82, 92], ropeColor: [125, 195, 255], bandColor: [255, 220, 88], mat: MAT.Slate, ropeMat: MAT.Neon, glow: true, glowColor: [125, 195, 255] },
+    { tier: 5, style: "straw", name: "หุ่นศิลาทองคำ (ขั้น 5)", sub: "พลัง 100B+ | +500M พลัง/ครั้ง", z: 27, bodyColor: [198, 152, 46], ropeColor: [255, 232, 105], bandColor: [255, 115, 45], mat: MAT.Metal, ropeMat: MAT.Neon, glow: true, glowColor: [255, 215, 70] },
+    { tier: 6, style: "straw", name: "หุ่นเหล็กไหลอาคม (ขั้น 6)", sub: "พลัง 100T+ | +100B พลัง/ครั้ง", z: 45, bodyColor: [38, 34, 54], ropeColor: [185, 95, 255], bandColor: [115, 235, 255], mat: MAT.Metal, ropeMat: MAT.Neon, glow: true, glowColor: [185, 105, 255] },
   ];
 
   const items = dummies.map((d) => {

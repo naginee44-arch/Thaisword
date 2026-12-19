@@ -489,7 +489,7 @@ GameConfig.TrainingDummies = {
 	},
 	{
 		Tier = 2,
-		Name = "ต้นกล้วย (ขั้น 2)",
+		Name = "หุ่นไม้ไผ่พันเชือก (ขั้น 2)",
 		RequiredPower = 500,
 		PowerGain = 250,
 		Position = Vector3.new(74, 3.5, -27),

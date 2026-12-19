@@ -126,53 +126,98 @@ local function addGlossGradient(inst, topBoost, bottomShade)
 	return g
 end
 
--- แถบสถานะด้านบน
+-- แถบสถานะแบบหลอดพลัง RPG ด้านบน (หลอดเลือด HP + หลอดพลังปลดล็อกด่าน + เหรียญ/ดาบ/ดาเมจ/จุติ)
 local topBar = Instance.new("Frame")
 topBar.Name = "TopBar"
-topBar.Size = UDim2.new(0, 790, 0, 58)
-topBar.Position = UDim2.new(0.5, -395, 0, 12)
-topBar.BackgroundColor3 = Color3.fromRGB(18, 16, 26)
+topBar.Size = UDim2.new(0, 760, 0, 92)
+topBar.Position = UDim2.new(0.5, -380, 0, 10)
+topBar.BackgroundColor3 = Color3.fromRGB(16, 15, 25)
 topBar.BackgroundTransparency = 0.1
 topBar.Parent = screenGui
 addCorner(topBar, 14)
 addStroke(topBar, Color3.fromRGB(232, 185, 65), 2)
+
+local function createProgressBar(name, pos, size, fillColor, defaultText)
+	local back = Instance.new("Frame")
+	back.Name = name .. "Back"
+	back.Position = pos
+	back.Size = size
+	back.BackgroundColor3 = Color3.fromRGB(28, 24, 38)
+	back.BorderSizePixel = 0
+	back.ClipsDescendants = true
+	back.Parent = topBar
+	addCorner(back, 9)
+	addStroke(back, Color3.fromRGB(145, 118, 62), 1.3)
+
+	local fill = Instance.new("Frame")
+	fill.Name = "Fill"
+	fill.Size = UDim2.new(1, 0, 1, 0)
+	fill.BackgroundColor3 = fillColor
+	fill.BorderSizePixel = 0
+	fill.Parent = back
+	addCorner(fill, 9)
+	addGlossGradient(fill, 255, 185)
+
+	local txt = Instance.new("TextLabel")
+	txt.Name = "Label"
+	txt.Size = UDim2.new(1, -12, 1, 0)
+	txt.Position = UDim2.new(0, 6, 0, 0)
+	txt.BackgroundTransparency = 1
+	txt.Text = defaultText
+	txt.TextColor3 = Color3.fromRGB(255, 255, 255)
+	txt.TextStrokeColor3 = Color3.fromRGB(10, 8, 16)
+	txt.TextStrokeTransparency = 0.25
+	txt.Font = Enum.Font.SourceSansBold
+	txt.TextSize = 17
+	txt.ZIndex = 2
+	txt.Parent = back
+	return fill, txt
+end
+
+local hpBarFill, hpBarLabel = createProgressBar("HPBar", UDim2.new(0, 12, 0, 10), UDim2.new(0.48, -14, 0, 32), Color3.fromRGB(48, 195, 92), "เลือด HP: 150 / 150")
+local powerBarFill, powerLabel = createProgressBar("PowerBar", UDim2.new(0.5, 4, 0, 10), UDim2.new(0.5, -16, 0, 32), Color3.fromRGB(48, 168, 245), "พลัง: 0 / 100.0K (ด่าน 2)")
+
+local subStatsRow = Instance.new("Frame")
+subStatsRow.Size = UDim2.new(1, -24, 0, 34)
+subStatsRow.Position = UDim2.new(0, 12, 0, 50)
+subStatsRow.BackgroundTransparency = 1
+subStatsRow.Parent = topBar
 
 local topLayout = Instance.new("UIListLayout")
 topLayout.FillDirection = Enum.FillDirection.Horizontal
 topLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
 topLayout.VerticalAlignment = Enum.VerticalAlignment.Center
 topLayout.Padding = UDim.new(0, 10)
-topLayout.Parent = topBar
+topLayout.Parent = subStatsRow
 
 local function createStatLabel(name, defaultText, textColor, width)
 	local lbl = Instance.new("TextLabel")
 	lbl.Name = name
-	lbl.Size = UDim2.new(0, width or 142, 0, 42)
-	lbl.BackgroundColor3 = Color3.fromRGB(30, 26, 40)
+	lbl.Size = UDim2.new(0, width or 150, 0, 32)
+	lbl.BackgroundColor3 = Color3.fromRGB(28, 25, 38)
 	lbl.Text = defaultText
 	lbl.TextColor3 = textColor
 	lbl.TextStrokeColor3 = Color3.fromRGB(8, 6, 12)
-	lbl.TextStrokeTransparency = 0.55
+	lbl.TextStrokeTransparency = 0.5
 	lbl.Font = Enum.Font.SourceSansBold
-	lbl.TextSize = 18
+	lbl.TextSize = 16
 	lbl.TextWrapped = true
-	lbl.Parent = topBar
-	addCorner(lbl, 10)
-	addStroke(lbl, Color3.fromRGB(120, 98, 52), 1)
+	lbl.Parent = subStatsRow
+	addCorner(lbl, 8)
+	addStroke(lbl, Color3.fromRGB(115, 95, 52), 1)
 	return lbl
 end
 
-local goldLabel = createStatLabel("GoldLabel", "เหรียญ: 0", Color3.fromRGB(255, 224, 85), 144)
-local powerLabel = createStatLabel("PowerLabel", "พลัง: 0", Color3.fromRGB(115, 232, 255), 144)
-local swordLabel = createStatLabel("SwordLabel", "ดาบไม้ซ้อม", Color3.fromRGB(255, 248, 230), 192)
-local dmgLabel = createStatLabel("DmgLabel", "ดาเมจ: 10", Color3.fromRGB(255, 140, 115), 138)
-local rbLabel = createStatLabel("RebirthLabel", "จุติ: 0", Color3.fromRGB(222, 158, 255), 108)
+local goldLabel = createStatLabel("GoldLabel", "เหรียญ: 0", Color3.fromRGB(255, 224, 85), 175)
+local swordLabel = createStatLabel("SwordLabel", "ดาบไม้ซ้อม", Color3.fromRGB(255, 248, 230), 225)
+local dmgLabel = createStatLabel("DmgLabel", "ดาเมจ: 10", Color3.fromRGB(255, 140, 115), 170)
+local rbLabel = createStatLabel("RebirthLabel", "จุติ: 0", Color3.fromRGB(222, 158, 255), 125)
 
 -- แถบแจ้งเตือนตรงกลางบน
 local noticeLabel = Instance.new("TextLabel")
 noticeLabel.Name = "NoticeLabel"
 noticeLabel.Size = UDim2.new(0, 620, 0, 44)
-noticeLabel.Position = UDim2.new(0.5, -310, 0, 78)
+noticeLabel.Position = UDim2.new(0.5, -310, 0, 110)
 noticeLabel.BackgroundColor3 = Color3.fromRGB(22, 18, 30)
 noticeLabel.BackgroundTransparency = 0.08
 noticeLabel.Text = ""
@@ -1227,11 +1272,39 @@ end
 local function refreshHUD()
 	local sword = GameConfig.Swords[State.SwordId] or GameConfig.Swords[1]
 	local dmg = GameConfig.GetPlayerDamage(State, false)
+	local curPower = State.Power or 0
+
 	goldLabel.Text = "เหรียญ: " .. GameConfig.FormatNumber(State.Gold)
-	powerLabel.Text = "พลัง: " .. GameConfig.FormatNumber(State.Power)
 	swordLabel.Text = sword.Name
 	dmgLabel.Text = "ดาเมจ: " .. GameConfig.FormatNumber(dmg)
 	rbLabel.Text = "จุติ: " .. tostring(State.Rebirths or 0)
+
+	-- อัปเดตหลอดพลังเทียบกับด่านถัดไปที่ยังไม่ปลดล็อก
+	local nextZone = nil
+	for _, z in ipairs(GameConfig.Zones) do
+		if curPower < z.RequiredPower then
+			nextZone = z
+			break
+		end
+	end
+	if nextZone then
+		local ratio = math.clamp(curPower / math.max(1, nextZone.RequiredPower), 0.03, 1)
+		TweenService:Create(powerBarFill, TweenInfo.new(0.2), { Size = UDim2.new(ratio, 0, 1, 0) }):Play()
+		powerLabel.Text = "พลัง: " .. GameConfig.FormatNumber(curPower) .. " / " .. GameConfig.FormatNumber(nextZone.RequiredPower) .. " (ด่าน " .. tostring(nextZone.Id) .. ")"
+	else
+		TweenService:Create(powerBarFill, TweenInfo.new(0.2), { Size = UDim2.new(1, 0, 1, 0) }):Play()
+		powerLabel.Text = "พลัง: " .. GameConfig.FormatNumber(curPower) .. " (ปลดล็อกครบทุกด่าน!)"
+	end
+
+	-- อัปเดตหลอดเลือด HP จากชุดเกราะปัจจุบัน
+	local char = player.Character
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	local armor = GameConfig.Armors[State.ArmorId] or GameConfig.Armors[1]
+	local maxHp = (hum and hum.MaxHealth) or (armor and armor.MaxHealth) or 150
+	local curHp = (hum and hum.Health) or maxHp
+	local hpRatio = math.clamp(curHp / math.max(1, maxHp), 0, 1)
+	TweenService:Create(hpBarFill, TweenInfo.new(0.18), { Size = UDim2.new(hpRatio, 0, 1, 0) }):Play()
+	hpBarLabel.Text = "เลือด HP: " .. GameConfig.FormatNumber(curHp) .. " / " .. GameConfig.FormatNumber(maxHp)
 
 	refreshWarpPortals()
 
@@ -1299,32 +1372,79 @@ local function spawnFloatingText(pos, text, color)
 end
 
 -- ============================================================================
--- ระบบอนิเมชันเคลื่อนไหว (ขับผ่าน Motor6D.C0 อ้างอิง BaseC0 เพื่อให้แสดงผลชัวร์ไม่โดน Animate ทับ!)
--- รองรับทั้ง R15 และ R6: ยืนหายใจ + โน้มตัววิ่ง + ฟันดาบคอมโบ 3 จังหวะเต็มวง + คลื่นดาบ
+-- ระบบอนิเมชันสำเร็จรูปแท้ของ Roblox (Official R15/R6 Sword & Ninja Pack)
+-- ลื่นไหลสมจริง ไม่ติดสิทธิ์ Audio/Anim Permission และทำงานได้ทุกอวตาร!
 -- ============================================================================
 
 local SwingAnimStart = 0
 local SwingAnimDuration = 0.34
 local SwingComboIndex = 0
-local AnimClock = 0
 local CachedChar = nil
 local BaseC0Map = {}
+local CachedAnimChar = nil
+local CachedSlashTracks = {}
+local CachedRunTrack = nil
+local CachedIdleTrack = nil
 
-local function getJointWithBase(char, names)
-	if CachedChar ~= char then
-		CachedChar = char
-		table.clear(BaseC0Map)
+local function ensureOfficialTracks(char)
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	if not hum then
+		return
 	end
-	for _, n in ipairs(names) do
-		local j = char:FindFirstChild(n, true)
-		if j and j:IsA("Motor6D") then
-			if not BaseC0Map[j] then
-				BaseC0Map[j] = j.C0
-			end
-			return j, BaseC0Map[j]
+	local animator = hum:FindFirstChildOfClass("Animator")
+	if not animator then
+		animator = Instance.new("Animator")
+		animator.Parent = hum
+	end
+	if CachedAnimChar == char then
+		return
+	end
+	CachedAnimChar = char
+	table.clear(CachedSlashTracks)
+	CachedRunTrack = nil
+	CachedIdleTrack = nil
+
+	local isR6 = (hum.RigType == Enum.HumanoidRigType.R6)
+	local slashIds = isR6
+		and { "rbxassetid://129967390", "rbxassetid://129967478", "rbxassetid://129967390" }
+		or { "rbxassetid://522635514", "rbxassetid://522638767", "rbxassetid://656117878" }
+
+	for i, animId in ipairs(slashIds) do
+		local anim = Instance.new("Animation")
+		anim.AnimationId = animId
+		local ok, track = pcall(function()
+			return animator:LoadAnimation(anim)
+		end)
+		if ok and track then
+			track.Priority = Enum.AnimationPriority.Action4
+			track.Looped = false
+			CachedSlashTracks[i] = track
 		end
 	end
-	return nil, nil
+
+	if not isR6 then
+		local runAnim = Instance.new("Animation")
+		runAnim.AnimationId = "rbxassetid://656118852" -- Official Roblox Ninja Run
+		local okR, tR = pcall(function()
+			return animator:LoadAnimation(runAnim)
+		end)
+		if okR and tR then
+			tR.Priority = Enum.AnimationPriority.Movement
+			tR.Looped = true
+			CachedRunTrack = tR
+		end
+
+		local idleAnim = Instance.new("Animation")
+		idleAnim.AnimationId = "rbxassetid://656117400" -- Official Roblox Ninja/Sword Idle
+		local okI, tI = pcall(function()
+			return animator:LoadAnimation(idleAnim)
+		end)
+		if okI and tI then
+			tI.Priority = Enum.AnimationPriority.Idle
+			tI.Looped = true
+			CachedIdleTrack = tI
+		end
+	end
 end
 
 local function spawnClientSlashArc(comboIdx)
@@ -1341,15 +1461,7 @@ local function spawnClientSlashArc(comboIdx)
 		arcColor = Color3.fromRGB(190, 125, 255)
 	end
 
-	local tilt = 0
-	if comboIdx == 1 then
-		tilt = math.rad(-26)
-	elseif comboIdx == 2 then
-		tilt = math.rad(28)
-	else
-		tilt = math.rad(88)
-	end
-
+	local tilt = (comboIdx == 1) and math.rad(-26) or ((comboIdx == 2) and math.rad(28) or math.rad(88))
 	local arcModel = Instance.new("Model")
 	arcModel.Name = "ClientSlashArc"
 	local originCF = hrp.CFrame * CFrame.new(0, 0.3, -1.6) * CFrame.Angles(0, 0, tilt)
@@ -1385,8 +1497,7 @@ local function spawnClientSlashArc(comboIdx)
 	end)
 end
 
-RunService.RenderStepped:Connect(function(dt)
-	AnimClock += dt
+RunService.RenderStepped:Connect(function()
 	local char = player.Character
 	if not char then
 		return
@@ -1397,142 +1508,40 @@ RunService.RenderStepped:Connect(function(dt)
 		return
 	end
 
+	ensureOfficialTracks(char)
 	local speed = Vector3.new(hrp.AssemblyLinearVelocity.X, 0, hrp.AssemblyLinearVelocity.Z).Magnitude
-	local isMoving = speed > 1.2
-	local walkRatio = math.clamp(speed / 16, 0, 2.2)
-
-	local rootJoint, rootBase = getJointWithBase(char, { "Root", "RootJoint" })
-	local waist, waistBase = getJointWithBase(char, { "Waist" })
-	local rShoulder, rShBase = getJointWithBase(char, { "RightShoulder", "Right Shoulder" })
-	local lShoulder, lShBase = getJointWithBase(char, { "LeftShoulder", "Left Shoulder" })
-	local rElbow, rElBase = getJointWithBase(char, { "RightElbow" })
-	local lElbow, lElBase = getJointWithBase(char, { "LeftElbow" })
-
-	local swordCfg = GameConfig.Swords[State.SwordId] or GameConfig.Swords[1]
-	local isDual = (swordCfg.WeaponStyle == "Dual")
-
-	-- 1) ท่ายืนถือดาบ & ท่าวิ่งโน้มตัว
-	local rootOff = CFrame.new()
-	local waistOff = CFrame.new()
-	local rShOff = CFrame.Angles(math.rad(18), 0, math.rad(10))
-	local lShOff = CFrame.Angles(math.rad(isDual and 18 or 4), 0, math.rad(-8))
-	local rElOff = CFrame.Angles(math.rad(20), 0, 0)
-	local lElOff = CFrame.Angles(math.rad(isDual and 20 or 8), 0, 0)
-
-	if isMoving then
-		local cycle = math.sin(AnimClock * (8.5 + walkRatio * 3.0))
-		local lean = math.rad(math.clamp(walkRatio * 8, 4, 14))
-		waistOff = CFrame.Angles(-lean, cycle * math.rad(6), 0)
-		rShOff = CFrame.Angles(math.rad(12) + cycle * math.rad(14), 0, math.rad(14))
-		lShOff = CFrame.Angles(-cycle * math.rad(16), 0, math.rad(-12))
-	else
-		local breath = math.sin(AnimClock * 2.8)
-		waistOff = CFrame.Angles(math.rad(breath * 2), math.rad(-8), 0)
-		rShOff = CFrame.Angles(math.rad(24 + breath * 4), math.rad(-8), math.rad(14))
-		lShOff = CFrame.Angles(math.rad(isDual and 24 or 6) - math.rad(breath * 3), math.rad(8), math.rad(-12))
-	end
-
-	-- 2) ท่าฟันดาบคอมโบ 3 จังหวะ (จังหวะ 1 หมุนตัว 360° / จังหวะ 2 เอนตัวตวัด / จังหวะ 3 กระโดดตีลังกาหน้า 360° ฟันผ่ากลาง!)
-	local swingElapsed = os.clock() - SwingAnimStart
-	local activeDur = (SwingComboIndex == 3) and 0.44 or SwingAnimDuration
-	local lerpAlpha = 0.25
-	if swingElapsed < activeDur then
-		lerpAlpha = 0.72
-		local t = math.clamp(swingElapsed / activeDur, 0, 1)
-		local p = 1 - (1 - t) * (1 - t)
-		local s = math.sin(t * math.pi)
-
-		if SwingComboIndex == 1 then
-			-- จังหวะ 1: หมุนตัว 360° ฟันเฉียงรอบวง
-			rootOff = CFrame.new(0, s * 0.55, 0) * CFrame.Angles(math.rad(-10 * s), -p * math.pi * 2, 0)
-			waistOff = CFrame.Angles(math.rad(-10 * s), math.rad(-30 + p * 60), 0)
-			rShOff = CFrame.Angles(math.rad(120 - p * 155), math.rad(-40 + p * 85), math.rad(35 - p * 65))
-			rElOff = CFrame.Angles(math.rad(28 * (1 - s * 0.5)), 0, 0)
-		elseif SwingComboIndex == 2 then
-			-- จังหวะ 2: เอนตัวตวัดดาบเฉียงขึ้น
-			rootOff = CFrame.new(0, s * 0.75, -s * 0.4) * CFrame.Angles(math.rad(14 * s), math.rad(48 - p * 96), math.rad(-16 * s))
-			waistOff = CFrame.Angles(math.rad(8 * s), math.rad(35 - p * 70), 0)
-			if isDual then
-				lShOff = CFrame.Angles(math.rad(135 - p * 175), math.rad(40 - p * 85), math.rad(-35 + p * 65))
-			else
-				rShOff = CFrame.Angles(math.rad(-45 + p * 185), math.rad(55 - p * 115), math.rad(-40 + p * 75))
-			end
-		else
-			-- จังหวะ 3: กระโดดตีลังกาหน้า 360° ฟันผ่ากลาง! (เห็นชัดทุกอวตารรวมถึง Skinned Mesh!)
-			local flipJumpY = math.sin(t * math.pi) * 2.6
-			local flipAngle = -p * math.pi * 2
-			rootOff = CFrame.new(0, flipJumpY, -s * 0.65) * CFrame.Angles(flipAngle, 0, 0)
-			waistOff = CFrame.Angles(math.rad(20 - p * 45), 0, 0)
-			rShOff = CFrame.Angles(math.rad(175 - p * 215), math.rad(-12), math.rad(18 - p * 30))
-			rElOff = CFrame.Angles(math.rad(14), 0, 0)
-			if isDual then
-				lShOff = CFrame.Angles(math.rad(175 - p * 215), math.rad(12), math.rad(-18 + p * 30))
-			else
-				lShOff = CFrame.Angles(math.rad(95 - p * 120), math.rad(22), math.rad(-20))
-			end
+	if speed > 1.5 then
+		if CachedIdleTrack and CachedIdleTrack.IsPlaying then
+			CachedIdleTrack:Stop(0.12)
 		end
-	end
-
-	if rootJoint and rootBase then
-		rootJoint.C0 = rootJoint.C0:Lerp(rootBase * rootOff, lerpAlpha)
-	end
-	if waist and waistBase then
-		waist.C0 = waist.C0:Lerp(waistBase * waistOff, lerpAlpha)
-	end
-	if rShoulder and rShBase then
-		rShoulder.C0 = rShoulder.C0:Lerp(rShBase * rShOff, lerpAlpha)
-	end
-	if lShoulder and lShBase then
-		lShoulder.C0 = lShoulder.C0:Lerp(lShBase * lShOff, lerpAlpha)
-	end
-	if rElbow and rElBase then
-		rElbow.C0 = rElbow.C0:Lerp(rElBase * rElOff, lerpAlpha)
-	end
-	if lElbow and lElBase then
-		lElbow.C0 = lElbow.C0:Lerp(lElBase * lElOff, lerpAlpha)
+		if CachedRunTrack and not CachedRunTrack.IsPlaying then
+			CachedRunTrack:Play(0.12, 1, math.clamp(speed / 16, 0.85, 2.0))
+		elseif CachedRunTrack then
+			CachedRunTrack:AdjustSpeed(math.clamp(speed / 16, 0.85, 2.0))
+		end
+	else
+		if CachedRunTrack and CachedRunTrack.IsPlaying then
+			CachedRunTrack:Stop(0.15)
+		end
+		if CachedIdleTrack and not CachedIdleTrack.IsPlaying then
+			CachedIdleTrack:Play(0.15)
+		end
 	end
 end)
 
-local CachedAnimChar = nil
-local CachedSlashTracks = {}
-
 local function playCharacterSlashTrack(char, comboIdx)
-	local hum = char and char:FindFirstChildOfClass("Humanoid")
-	if not hum then
-		return
-	end
-	local animator = hum:FindFirstChildOfClass("Animator")
-	if not animator then
-		animator = Instance.new("Animator")
-		animator.Parent = hum
-	end
-	if CachedAnimChar ~= char then
-		CachedAnimChar = char
-		table.clear(CachedSlashTracks)
-		local ids = (hum.RigType == Enum.HumanoidRigType.R6)
-			and { "rbxassetid://129967390", "rbxassetid://129967478", "rbxassetid://129967390" }
-			or { "rbxassetid://522635514", "rbxassetid://522638767", "rbxassetid://522635514" }
-		for i, animId in ipairs(ids) do
-			local anim = Instance.new("Animation")
-			anim.AnimationId = animId
-			local ok, track = pcall(function()
-				return animator:LoadAnimation(anim)
-			end)
-			if ok and track then
-				track.Priority = Enum.AnimationPriority.Action4
-				track.Looped = false
-				CachedSlashTracks[i] = track
-			end
-		end
-	end
+	ensureOfficialTracks(char)
 	local track = CachedSlashTracks[comboIdx] or CachedSlashTracks[1]
 	if track then
 		for _, t in ipairs(CachedSlashTracks) do
 			if t.IsPlaying then
-				t:Stop(0.05)
+				t:Stop(0.06)
 			end
 		end
-		track:Play(0.05, 1, comboIdx == 3 and 1.35 or 1.15)
+		track:Play(0.06, 1, comboIdx == 3 and 1.25 or 1.15)
+		if comboIdx == 3 and CachedSlashTracks[1] then
+			CachedSlashTracks[1]:Play(0.06, 1, 1.35)
+		end
 	end
 end
 

@@ -137,78 +137,139 @@ local function weldParts(p0, p1, c0)
 	return w
 end
 
+local function makeGearPart(parent, size, color, material, shape, transparency)
+	local p = Instance.new("Part")
+	p.Size = size
+	p.Color = color
+	p.Material = material or Enum.Material.SmoothPlastic
+	p.Shape = shape or Enum.PartType.Block
+	p.Transparency = transparency or 0
+	p.CanCollide = false
+	p.Massless = true
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.Parent = parent
+	return p
+end
+
 local function buildWeaponOnHand(character, hand, swordCfg, modelName)
 	local model = Instance.new("Model")
 	model.Name = modelName
 
 	local style = swordCfg.WeaponStyle or "Sword"
-	local handleLen = (style == "Polearm" or style == "Trident") and 3.4 or 1.15
+	local id = swordCfg.Id or 1
+	local handleLen = (style == "Polearm" or style == "Trident") and 3.8 or 1.2
 
-	local handle = Instance.new("Part")
+	local handle = makeGearPart(model, Vector3.new(0.24, handleLen, 0.24), swordCfg.HiltColor, Enum.Material.Wood)
 	handle.Name = "Handle"
-	handle.Size = Vector3.new(0.26, handleLen, 0.26)
-	handle.Color = swordCfg.HiltColor
-	handle.Material = Enum.Material.Wood
-	handle.CanCollide = false
-	handle.Massless = true
-	handle.Parent = model
 
-	local guard = Instance.new("Part")
-	guard.Name = "Guard"
-	guard.Size = style == "Trident" and Vector3.new(1.3, 0.24, 0.32) or Vector3.new(0.72, 0.24, 0.42)
-	guard.Color = swordCfg.GuardColor
-	guard.Material = Enum.Material.Metal
-	guard.CanCollide = false
-	guard.Massless = true
-	guard.Parent = model
-	weldParts(handle, guard, CFrame.new(0, handleLen * 0.5 + 0.1, 0))
+	-- ลูกตุ้มปลายด้าม (Pommel)
+	local pommel = makeGearPart(model, Vector3.new(0.38, 0.32, 0.38), swordCfg.GuardColor, Enum.Material.Metal, Enum.PartType.Ball)
+	weldParts(handle, pommel, CFrame.new(0, -handleLen * 0.5 - 0.12, 0))
 
+	local topY = handleLen * 0.5
 	local bladeLen = swordCfg.BladeLength or 3.6
-	local bladeWidth = style == "Cleaver" and 0.62 or 0.36
-	local blade = Instance.new("Part")
-	blade.Name = "Blade"
-	blade.Size = Vector3.new(0.18, bladeLen, bladeWidth)
-	blade.Color = swordCfg.BladeColor
-	blade.Material = swordCfg.Material
-	blade.CanCollide = false
-	blade.Massless = true
-	blade.Parent = model
-	weldParts(handle, blade, CFrame.new(0, handleLen * 0.5 + 0.15 + bladeLen * 0.5, 0))
+	local mainBlade
 
-	if style == "Trident" then
-		-- ปลายสามง่ามซ้าย-ขวา
-		for _, side in ipairs({ -0.55, 0.55 }) do
-			local prong = Instance.new("Part")
-			prong.Name = "Prong"
-			prong.Size = Vector3.new(0.16, 1.8, 0.16)
-			prong.Color = swordCfg.BladeColor
-			prong.Material = swordCfg.Material
-			prong.CanCollide = false
-			prong.Massless = true
-			prong.Parent = model
-			weldParts(handle, prong, CFrame.new(side, handleLen * 0.5 + 1.1, 0))
+	if style == "Trident" or id == 6 then
+		-- ตรีศูลสามง่ามทองคำ (ตามคอนเซปต์อาร์ต)
+		local collar = makeGearPart(model, Vector3.new(0.55, 0.45, 0.55), swordCfg.GuardColor, Enum.Material.Metal)
+		weldParts(handle, collar, CFrame.new(0, topY + 0.15, 0))
+		local cross = makeGearPart(model, Vector3.new(1.55, 0.28, 0.32), swordCfg.GuardColor, Enum.Material.Metal)
+		weldParts(handle, cross, CFrame.new(0, topY + 0.55, 0))
+		mainBlade = makeGearPart(model, Vector3.new(0.24, 2.35, 0.24), swordCfg.BladeColor, swordCfg.Material)
+		mainBlade.Name = "Blade"
+		weldParts(handle, mainBlade, CFrame.new(0, topY + 1.7, 0))
+		local midTip = Instance.new("WedgePart")
+		midTip.Size = Vector3.new(0.24, 0.75, 0.28)
+		midTip.Color = swordCfg.BladeColor
+		midTip.Material = swordCfg.Material
+		midTip.CanCollide = false
+		midTip.Massless = true
+		midTip.Parent = model
+		weldParts(handle, midTip, CFrame.new(0, topY + 3.2, 0))
+		for _, s in ipairs({ -1, 1 }) do
+			local prongLow = makeGearPart(model, Vector3.new(0.18, 0.95, 0.18), swordCfg.BladeColor, swordCfg.Material)
+			weldParts(handle, prongLow, CFrame.new(s * 0.72, topY + 1.05, 0) * CFrame.Angles(0, 0, math.rad(s * -22)))
+			local prongUp = makeGearPart(model, Vector3.new(0.16, 1.35, 0.16), swordCfg.BladeColor, swordCfg.Material)
+			weldParts(handle, prongUp, CFrame.new(s * 0.85, topY + 2.0, 0) * CFrame.Angles(0, 0, math.rad(s * 12)))
 		end
+
+	elseif style == "Kris" or id == 9 then
+		-- กริชพญานาคใบหยักคลื่นสีเขียวมรกต + ด้ามหัวพญานาคทอง
+		local guard = makeGearPart(model, Vector3.new(0.95, 0.38, 0.55), swordCfg.GuardColor, Enum.Material.Metal)
+		weldParts(handle, guard, CFrame.new(0, topY + 0.18, 0))
+		local nagaCrest = makeGearPart(model, Vector3.new(0.42, 0.65, 0.65), Color3.fromRGB(255, 215, 65), Enum.Material.Neon)
+		weldParts(handle, nagaCrest, CFrame.new(0, topY + 0.45, 0.25) * CFrame.Angles(math.rad(-25), 0, 0))
+		local segs = 5
+		local segLen = bladeLen / segs
+		for i = 1, segs do
+			local dir = (i % 2 == 1) and 1 or -1
+			local seg = makeGearPart(model, Vector3.new(0.16, segLen + 0.16, 0.42 - i * 0.03), swordCfg.BladeColor, swordCfg.Material)
+			seg.Name = i == 3 and "Blade" or ("KrisSeg_" .. tostring(i))
+			weldParts(handle, seg, CFrame.new(0, topY + 0.35 + (i - 0.5) * segLen, dir * 0.14) * CFrame.Angles(math.rad(dir * 16), 0, 0))
+			if i == 3 then
+				mainBlade = seg
+			end
+		end
+
+	elseif id == 7 then
+		-- ดาบฟ้าฟื้น: ใบดาบคริสตัลสายฟ้าสีน้ำเงิน-ม่วง + สายฟ้าแลบข้างใบดาบ
+		local guard = makeGearPart(model, Vector3.new(1.05, 0.32, 0.52), Color3.fromRGB(165, 195, 255), Enum.Material.Metal)
+		weldParts(handle, guard, CFrame.new(0, topY + 0.15, 0))
+		mainBlade = makeGearPart(model, Vector3.new(0.2, bladeLen, 0.52), swordCfg.BladeColor, Enum.Material.Neon)
+		mainBlade.Name = "Blade"
+		weldParts(handle, mainBlade, CFrame.new(0, topY + 0.25 + bladeLen * 0.5, 0))
+		-- สายฟ้าสีฟ้าอ่อนหยักพาดรอบใบดาบ
+		for i = 1, 4 do
+			local s = (i % 2 == 1) and 1 or -1
+			local bolt = makeGearPart(model, Vector3.new(0.1, 0.95, 0.14), Color3.fromRGB(175, 235, 255), Enum.Material.Neon)
+			weldParts(handle, bolt, CFrame.new(s * 0.18, topY + 0.7 + i * 0.9, s * 0.22) * CFrame.Angles(math.rad(s * 28), 0, math.rad(s * 22)))
+		end
+
+	elseif id == 10 then
+		-- ดาบสุริยันจันทรา: การ์ดพระอาทิตย์เปล่งรัศมีทอง + ใบดาบเพลิงอักขระทอง
+		local sunCore = makeGearPart(model, Vector3.new(0.95, 0.95, 0.35), Color3.fromRGB(255, 215, 60), Enum.Material.Neon, Enum.PartType.Ball)
+		weldParts(handle, sunCore, CFrame.new(0, topY + 0.28, 0))
+		for _, s in ipairs({ -1, 1 }) do
+			local ray = makeGearPart(model, Vector3.new(0.22, 0.95, 0.22), Color3.fromRGB(255, 175, 45), Enum.Material.Neon)
+			weldParts(handle, ray, CFrame.new(s * 0.65, topY + 0.4, 0) * CFrame.Angles(0, 0, math.rad(s * -48)))
+		end
+		mainBlade = makeGearPart(model, Vector3.new(0.22, bladeLen, 0.62), swordCfg.BladeColor, Enum.Material.Neon)
+		mainBlade.Name = "Blade"
+		weldParts(handle, mainBlade, CFrame.new(0, topY + 0.45 + bladeLen * 0.5, 0))
+		local runeCore = makeGearPart(model, Vector3.new(0.26, bladeLen * 0.8, 0.2), Color3.fromRGB(255, 248, 200), Enum.Material.Neon)
+		weldParts(handle, runeCore, CFrame.new(0, topY + 0.45 + bladeLen * 0.5, 0))
+
 	else
+		-- ดาบไม้ซ้อม / ดาบเมืองโค้ง / ดาบคู่ / ง้าว / พระแสงขรรค์
+		local guard = makeGearPart(model, Vector3.new(0.78, 0.24, 0.46), swordCfg.GuardColor, Enum.Material.Metal)
+		weldParts(handle, guard, CFrame.new(0, topY + 0.12, 0))
+		local bladeWidth = (style == "Cleaver" or id == 1) and 0.52 or 0.36
+		mainBlade = makeGearPart(model, Vector3.new(0.18, bladeLen, bladeWidth), swordCfg.BladeColor, swordCfg.Material)
+		mainBlade.Name = "Blade"
+		weldParts(handle, mainBlade, CFrame.new(0, topY + 0.18 + bladeLen * 0.5, 0))
+
 		local tip = Instance.new("WedgePart")
 		tip.Name = "Tip"
-		tip.Size = Vector3.new(0.18, 0.72, bladeWidth)
+		tip.Size = Vector3.new(0.18, 0.78, bladeWidth)
 		tip.Color = swordCfg.BladeColor
 		tip.Material = swordCfg.Material
 		tip.CanCollide = false
 		tip.Massless = true
 		tip.Parent = model
-		weldParts(handle, tip, CFrame.new(0, handleLen * 0.5 + 0.15 + bladeLen + 0.36, 0))
+		weldParts(handle, tip, CFrame.new(0, topY + 0.18 + bladeLen + 0.38, (id == 3 or id == 5) and -0.08 or 0) * CFrame.Angles(math.rad((id == 3 or id == 5) and -10 or 0), 0, 0))
 	end
 
-	if swordCfg.Glow then
+	if swordCfg.Glow and mainBlade then
 		local light = Instance.new("PointLight")
 		light.Color = swordCfg.GlowColor or swordCfg.BladeColor
 		light.Brightness = 2.2
 		light.Range = 13
-		light.Parent = blade
+		light.Parent = mainBlade
 	end
 
-	if swordCfg.Particles then
+	if swordCfg.Particles and mainBlade then
 		local pe = Instance.new("ParticleEmitter")
 		pe.Color = ColorSequence.new(swordCfg.GlowColor or swordCfg.BladeColor, Color3.fromRGB(255, 255, 255))
 		pe.LightEmission = 1
@@ -220,7 +281,7 @@ local function buildWeaponOnHand(character, hand, swordCfg, modelName)
 		pe.Rate = 26
 		pe.Speed = NumberRange.new(1.5, 4)
 		pe.SpreadAngle = Vector2.new(40, 40)
-		pe.Parent = blade
+		pe.Parent = mainBlade
 	end
 
 	model.PrimaryPart = handle
@@ -264,17 +325,91 @@ local function applyCharacterGear(character, data)
 		end
 	end
 
-	-- 2) ชุดเกราะ / ออร่า / ชฎา
+	-- 2) ชุดไทย & เกราะ 3D ตามคอนเซปต์อาร์ต (ม่อฮ่อม / เสื้อยันต์ / บางระจัน / ขุนศึก / เทพหนุมาน)
 	local armorCfg = GameConfig.Armors[data.ArmorId] or GameConfig.Armors[1]
 	local hrp = character:FindFirstChild("HumanoidRootPart")
+	local torso = character:FindFirstChild("UpperTorso") or character:FindFirstChild("Torso")
+	local lowerTorso = character:FindFirstChild("LowerTorso") or torso
 	local head = character:FindFirstChild("Head")
+
 	if hrp then
+		local oldAura = hrp:FindFirstChild("ArmorAura")
+		if oldAura then
+			oldAura:Destroy()
+		end
+
 		local armorFolder = Instance.new("Folder")
 		armorFolder.Name = "ThaiArmorVisual"
 		armorFolder.Parent = character
 
+		local aId = armorCfg.Id or 1
+		if torso then
+			if aId == 1 then
+				-- ชุดม่อฮ่อม + ผ้าขาวม้าคาดเอว
+				local sash = makeGearPart(armorFolder, Vector3.new(2.1, 0.42, 1.25), Color3.fromRGB(185, 52, 58), Enum.Material.Fabric)
+				weldParts(lowerTorso, sash, CFrame.new(0, 0.15, 0))
+				local sashStripe = makeGearPart(armorFolder, Vector3.new(2.14, 0.16, 1.28), Color3.fromRGB(240, 235, 225), Enum.Material.Fabric)
+				weldParts(lowerTorso, sashStripe, CFrame.new(0, 0.15, 0))
+			elseif aId == 2 then
+				-- เสื้อยันต์แดง + ตรายันต์ทอง + ผ้าประเจียดโพกหัว
+				local vest = makeGearPart(armorFolder, Vector3.new(2.05, 1.55, 1.18), Color3.fromRGB(168, 32, 32), Enum.Material.Fabric)
+				weldParts(torso, vest, CFrame.new(0, 0, 0))
+				local yant = makeGearPart(armorFolder, Vector3.new(0.85, 0.85, 0.08), Color3.fromRGB(245, 205, 72), Enum.Material.Neon)
+				weldParts(torso, yant, CFrame.new(0, 0.05, -0.62))
+				if head then
+					local band = makeGearPart(armorFolder, Vector3.new(1.32, 0.24, 1.32), Color3.fromRGB(185, 32, 32), Enum.Material.Fabric)
+					weldParts(head, band, CFrame.new(0, 0.35, 0))
+				end
+			elseif aId == 3 then
+				-- นักรบบางระจัน: สายสิญจน์/ตะกรุดไขว้อก + ผ้าประเจียดแดง
+				for _, ang in ipairs({ -42, 42 }) do
+					local cord = makeGearPart(armorFolder, Vector3.new(0.18, 2.0, 1.18), Color3.fromRGB(238, 228, 202), Enum.Material.Fabric)
+					weldParts(torso, cord, CFrame.Angles(0, 0, math.rad(ang)))
+				end
+				if head then
+					local band = makeGearPart(armorFolder, Vector3.new(1.32, 0.26, 1.32), Color3.fromRGB(195, 35, 35), Enum.Material.Fabric)
+					weldParts(head, band, CFrame.new(0, 0.36, 0))
+				end
+			elseif aId == 4 or aId == 5 or aId == 6 then
+				-- เกราะขุนศึก / จอมขมังเวท / เกราะพระยา (เกราะอก + ไหล่ทอง + หมวกขุนศึก)
+				local chest = makeGearPart(armorFolder, Vector3.new(2.12, 1.62, 1.24), armorCfg.Color, Enum.Material.Metal)
+				weldParts(torso, chest, CFrame.new(0, 0, 0))
+				local trim = makeGearPart(armorFolder, Vector3.new(1.25, 0.5, 1.3), armorCfg.AccentColor, Enum.Material.Metal)
+				weldParts(torso, trim, CFrame.new(0, 0.3, 0))
+				for _, s in ipairs({ -1, 1 }) do
+					local pauldron = makeGearPart(armorFolder, Vector3.new(0.75, 0.45, 1.15), armorCfg.AccentColor, Enum.Material.Metal)
+					weldParts(torso, pauldron, CFrame.new(s * 1.25, 0.65, 0) * CFrame.Angles(0, 0, math.rad(s * -18)))
+				end
+				if aId == 4 and head then
+					local helm = makeGearPart(armorFolder, Vector3.new(1.42, 0.65, 1.42), Color3.fromRGB(142, 92, 42), Enum.Material.Metal)
+					weldParts(head, helm, CFrame.new(0, 0.55, 0))
+					local spire = makeGearPart(armorFolder, Vector3.new(0.32, 0.65, 0.32), Color3.fromRGB(242, 198, 62), Enum.Material.Metal)
+					weldParts(head, spire, CFrame.new(0, 1.1, 0))
+				end
+			elseif aId >= 7 then
+				-- เกราะเทพหนุมาน / ทศกัณฐ์: เกราะทองลายกนก + อินทรธนูไหล่ + ชฎา 3 ชั้นเรืองแสง
+				local chest = makeGearPart(armorFolder, Vector3.new(2.18, 1.68, 1.28), Color3.fromRGB(245, 242, 232), Enum.Material.Metal)
+				weldParts(torso, chest, CFrame.new(0, 0, 0))
+				local goldCollar = makeGearPart(armorFolder, Vector3.new(2.26, 0.55, 1.34), Color3.fromRGB(255, 208, 52), Enum.Material.Neon)
+				weldParts(torso, goldCollar, CFrame.new(0, 0.55, 0))
+				for _, s in ipairs({ -1, 1 }) do
+					local pauldron = makeGearPart(armorFolder, Vector3.new(0.88, 0.55, 1.2), Color3.fromRGB(255, 208, 52), Enum.Material.Metal)
+					weldParts(torso, pauldron, CFrame.new(s * 1.32, 0.78, 0) * CFrame.Angles(0, 0, math.rad(s * 24)))
+				end
+				if head then
+					local c1 = makeGearPart(armorFolder, Vector3.new(1.45, 0.38, 1.45), Color3.fromRGB(255, 210, 55), Enum.Material.Metal)
+					weldParts(head, c1, CFrame.new(0, 0.65, 0))
+					local c2 = makeGearPart(armorFolder, Vector3.new(0.95, 0.65, 0.95), Color3.fromRGB(255, 215, 65), Enum.Material.Neon)
+					weldParts(head, c2, CFrame.new(0, 1.15, 0))
+					local c3 = makeGearPart(armorFolder, Vector3.new(0.35, 0.85, 0.35), Color3.fromRGB(255, 235, 115), Enum.Material.Neon)
+					weldParts(head, c3, CFrame.new(0, 1.85, 0))
+				end
+			end
+		end
+
 		if armorCfg.HasAura then
 			local pe = Instance.new("ParticleEmitter")
+			pe.Name = "ArmorAura"
 			pe.Color = ColorSequence.new(armorCfg.Color, armorCfg.AccentColor)
 			pe.LightEmission = 0.85
 			pe.Size = NumberSequence.new({
@@ -286,24 +421,44 @@ local function applyCharacterGear(character, data)
 			pe.Speed = NumberRange.new(1, 3)
 			pe.SpreadAngle = Vector2.new(180, 180)
 			pe.Parent = hrp
-			-- เก็บ reference ไว้ลบตอนเปลี่ยนชุด
-			pe.Name = "ArmorAura"
 		end
 
-		if armorCfg.HasCrown and head then
-			local crown = Instance.new("Part")
-			crown.Name = "ThaiCrown"
-			crown.Size = Vector3.new(1.1, 1.5, 1.1)
-			crown.Color = Color3.fromRGB(255, 210, 55)
-			crown.Material = Enum.Material.Neon
-			crown.CanCollide = false
-			crown.Massless = true
-			crown.Parent = armorFolder
-			weldParts(head, crown, CFrame.new(0, 1.15, 0))
+		-- 3) รองเท้า 3D บนเท้าซ้าย-ขวา (รองเท้าสาน / ช้างดาวขาว-น้ำเงิน / เกือกทองติดปีก)
+		local bootsCfg = GameConfig.Boots[data.BootsId] or GameConfig.Boots[1]
+		local bId = bootsCfg.Id or 1
+		local feet = {
+			character:FindFirstChild("LeftFoot") or character:FindFirstChild("Left Leg"),
+			character:FindFirstChild("RightFoot") or character:FindFirstChild("Right Leg"),
+		}
+		for idx, foot in ipairs(feet) do
+			if foot then
+				local yOff = (foot.Name == "Left Leg" or foot.Name == "Right Leg") and -0.88 or -0.1
+				if bId == 1 then
+					local sole = makeGearPart(armorFolder, Vector3.new(1.05, 0.2, 1.25), Color3.fromRGB(196, 152, 82), Enum.Material.WoodPlanks)
+					weldParts(foot, sole, CFrame.new(0, yOff, -0.05))
+				elseif bId == 2 then
+					-- รองเท้าแตะช้างดาว: พื้นขาว + สายคีบสีน้ำเงิน!
+					local sole = makeGearPart(armorFolder, Vector3.new(1.08, 0.22, 1.3), Color3.fromRGB(245, 248, 255), Enum.Material.SmoothPlastic)
+					weldParts(foot, sole, CFrame.new(0, yOff, -0.05))
+					local strap = makeGearPart(armorFolder, Vector3.new(1.12, 0.16, 0.45), Color3.fromRGB(36, 112, 225), Enum.Material.SmoothPlastic)
+					weldParts(foot, strap, CFrame.new(0, yOff + 0.16, -0.22))
+				elseif bId >= 5 then
+					-- เกือกทอง / วายุภักษ์ / พญาครุฑ: เกราะรองเท้าทอง + ปีกข้างข้อเท้า!
+					local bootCol = (bId == 7) and Color3.fromRGB(255, 175, 45) or Color3.fromRGB(245, 202, 62)
+					local greave = makeGearPart(armorFolder, Vector3.new(1.15, 0.72, 1.32), bootCol, Enum.Material.Metal)
+					weldParts(foot, greave, CFrame.new(0, yOff + 0.24, -0.05))
+					local side = (idx == 1) and -1 or 1
+					local wing = makeGearPart(armorFolder, Vector3.new(0.14, 0.55, 0.85), Color3.fromRGB(255, 250, 235), Enum.Material.Neon)
+					weldParts(foot, wing, CFrame.new(side * 0.65, yOff + 0.42, 0.28) * CFrame.Angles(math.rad(20), math.rad(side * -18), 0))
+				else
+					local boot = makeGearPart(armorFolder, Vector3.new(1.1, 0.55, 1.28), Color3.fromRGB(132, 82, 42), Enum.Material.Leather or Enum.Material.Wood)
+					weldParts(foot, boot, CFrame.new(0, yOff + 0.16, -0.05))
+				end
+			end
 		end
 	end
 
-	-- 3) รองเท้า -> WalkSpeed + VIP +6 + ฝุ่นประกายวิ่ง
+	-- WalkSpeed + VIP +6 + ฝุ่นประกายวิ่ง
 	local bootsCfg = GameConfig.Boots[data.BootsId] or GameConfig.Boots[1]
 	local vipSpeed = (data.Passes and data.Passes.VIP) and 6 or 0
 	local hum = character:FindFirstChildOfClass("Humanoid")
@@ -351,9 +506,10 @@ local function applyCharacterGear(character, data)
 		light.Parent = orb
 
 		local bg = Instance.new("BillboardGui")
-		bg.Size = UDim2.new(0, 110, 0, 26)
+		bg.Size = UDim2.new(4.2, 0, 1.1, 0)
 		bg.StudsOffset = Vector3.new(0, 1.1, 0)
-		bg.AlwaysOnTop = true
+		bg.AlwaysOnTop = false
+		bg.MaxDistance = 35
 		bg.Parent = orb
 
 		local lbl = Instance.new("TextLabel")
@@ -361,8 +517,8 @@ local function applyCharacterGear(character, data)
 		lbl.BackgroundTransparency = 1
 		lbl.Text = amulet.Name
 		lbl.TextColor3 = amulet.Color
-		lbl.TextStrokeTransparency = 0.2
-		lbl.Font = Enum.Font.GothamBold
+		lbl.TextStrokeTransparency = 0.25
+		lbl.Font = Enum.Font.SourceSansBold
 		lbl.TextScaled = true
 		lbl.Parent = bg
 
@@ -567,25 +723,24 @@ local function buildCustomMonsterAppearance(model, root, mCfg, scale, tall)
 		addEyesOnHead(model, head.CFrame, scale, Color3.fromRGB(255, 225, 45), 0.82, 0.15, 0.38)
 
 	elseif name == "[บอส] เสือสมิง" then
-		animStyle = "quadruped"
-		root.Size = Vector3.new(2.3 * scale, 2.1 * scale, 3.8 * scale)
-		-- ลายพาดกลอนสีดำ
-		for _, sz in ipairs({ -1.1, 0, 1.1 }) do
-			makeMonsterPart(model, rootCF, { name = "Stripe", size = Vector3.new(2.42 * scale, 1.65 * scale, 0.32 * scale), color = accCol, cf = CFrame.new(0, 0.1 * scale, sz * scale) })
+		-- เสือสมิงยืน 2 ขาตามคอนเซปต์อาร์ต (ร่างนักรบเสือกล้ามโต + ผ้านุ่ง + ลายพาดกลอน + หาง)
+		animStyle = "giant"
+		root.Size = Vector3.new(2.4 * scale, 2.8 * scale, 1.45 * scale)
+		makeMonsterPart(model, rootCF, { name = "WhiteBelly", size = Vector3.new(1.45 * scale, 2.2 * scale, 1.52 * scale), color = Color3.fromRGB(245, 232, 208), cf = CFrame.new(0, -0.1 * scale, -0.05 * scale) })
+		makeMonsterPart(model, rootCF, { name = "Loincloth", size = Vector3.new(2.55 * scale, 1.05 * scale, 1.58 * scale), color = Color3.fromRGB(108, 62, 32), cf = CFrame.new(0, -1.15 * scale, 0) })
+		for _, sy in ipairs({ -0.35, 0.35, 0.95 }) do
+			makeMonsterPart(model, rootCF, { name = "Stripe", size = Vector3.new(2.48 * scale, 0.26 * scale, 1.5 * scale), color = accCol, cf = CFrame.new(0, sy * scale, 0) })
 		end
-		head = makeMonsterPart(model, rootCF, { name = "Head", size = Vector3.new(1.85 * scale, 1.7 * scale, 1.85 * scale), color = headCol, cf = CFrame.new(0, 0.9 * scale, -2.3 * scale), lightColor = Color3.fromRGB(255, 115, 35), lightBrightness = 1.8, lightRange = 22 })
-		makeMonsterPart(model, head.CFrame, { name = "Muzzle", size = Vector3.new(1.0 * scale, 0.72 * scale, 0.75 * scale), color = Color3.fromRGB(245, 225, 195), cf = CFrame.new(0, -0.3 * scale, -1.0 * scale) })
+		head = makeMonsterPart(model, rootCF, { name = "Head", size = Vector3.new(1.75 * scale, 1.65 * scale, 1.75 * scale), color = headCol, cf = CFrame.new(0, 2.25 * scale, -0.1 * scale), lightColor = Color3.fromRGB(255, 115, 35), lightBrightness = 1.8, lightRange = 22 })
+		makeMonsterPart(model, head.CFrame, { name = "Muzzle", size = Vector3.new(0.95 * scale, 0.68 * scale, 0.72 * scale), color = Color3.fromRGB(245, 228, 200), cf = CFrame.new(0, -0.25 * scale, -0.95 * scale) })
 		for _, s in ipairs({ -1, 1 }) do
-			makeMonsterPart(model, head.CFrame, { name = "Ear", size = Vector3.new(0.42 * scale, 0.55 * scale, 0.32 * scale), color = headCol, cf = CFrame.new(s * 0.7 * scale, 0.95 * scale, 0.1 * scale) })
-			makeMonsterPart(model, head.CFrame, { name = "Fang", size = Vector3.new(0.16 * scale, 0.48 * scale, 0.16 * scale), color = Color3.fromRGB(255, 255, 245), cf = CFrame.new(s * 0.32 * scale, -0.68 * scale, -1.18 * scale) })
+			makeMonsterPart(model, head.CFrame, { name = "Ear", size = Vector3.new(0.42 * scale, 0.52 * scale, 0.3 * scale), color = headCol, cf = CFrame.new(s * 0.68 * scale, 0.92 * scale, 0.1 * scale) })
+			makeMonsterPart(model, head.CFrame, { name = "Fang", size = Vector3.new(0.16 * scale, 0.45 * scale, 0.16 * scale), color = Color3.fromRGB(255, 255, 245), cf = CFrame.new(s * 0.3 * scale, -0.62 * scale, -1.12 * scale) })
+			makeMonsterPart(model, rootCF, { name = "Arm", size = Vector3.new(0.88 * scale, 2.4 * scale, 0.88 * scale), color = bodyCol, cf = CFrame.new(s * 1.68 * scale, 0.2 * scale, -0.15 * scale) * CFrame.Angles(math.rad(-18), 0, math.rad(s * 12)) })
+			makeMonsterPart(model, rootCF, { name = "Leg", size = Vector3.new(0.92 * scale, 2.1 * scale, 0.92 * scale), color = bodyCol, cf = CFrame.new(s * 0.65 * scale, -2.3 * scale, 0) })
 		end
-		addEyesOnHead(model, head.CFrame, scale, Color3.fromRGB(255, 40, 25), 0.94, 0.2, 0.45)
-		makeMonsterPart(model, rootCF, { name = "Tail", size = Vector3.new(0.38 * scale, 0.38 * scale, 2.4 * scale), color = bodyCol, cf = CFrame.new(0, 0.65 * scale, 2.75 * scale) * CFrame.Angles(math.rad(22), 0, 0) })
-		for _, lx in ipairs({ -0.88, 0.88 }) do
-			for _, lz in ipairs({ -1.35, 1.35 }) do
-				makeMonsterPart(model, rootCF, { name = "Leg", size = Vector3.new(0.68 * scale, 1.85 * scale, 0.68 * scale), color = bodyCol, cf = CFrame.new(lx * scale, -1.55 * scale, lz * scale) })
-			end
-		end
+		addEyesOnHead(model, head.CFrame, scale, Color3.fromRGB(255, 65, 25), 0.9, 0.2, 0.42)
+		makeMonsterPart(model, rootCF, { name = "Tail", size = Vector3.new(0.36 * scale, 0.36 * scale, 2.4 * scale), color = bodyCol, cf = CFrame.new(0, -0.95 * scale, 1.8 * scale) * CFrame.Angles(math.rad(28), 0, 0) })
 
 	elseif name == "ผีกองกอย" then
 		animStyle = "hop"
@@ -640,9 +795,29 @@ local function buildCustomMonsterAppearance(model, root, mCfg, scale, tall)
 			makeMonsterPart(model, rootCF, { name = "LongLeg", size = Vector3.new(0.55 * scale, 2.2 * scale * tall, 0.55 * scale), color = bodyCol, cf = CFrame.new(s * 0.42 * scale, -2.5 * scale * tall, 0) })
 		end
 
-	elseif name == "จระเข้ยักษ์" or name == "[บอส] พญาชาละวัน" then
+	elseif name == "[บอส] พญาชาละวัน" then
+		-- พญาชาละวันยืน 2 ขาสวมเกราะไหล่ทองและเข็มขัดไทยตามคอนเซปต์อาร์ต
+		animStyle = "giant"
+		root.Size = Vector3.new(2.5 * scale, 2.9 * scale, 1.55 * scale)
+		root.Color = Color3.fromRGB(48, 92, 54)
+		root.Material = Enum.Material.Slate
+		makeMonsterPart(model, rootCF, { name = "CrocBelly", size = Vector3.new(1.55 * scale, 2.4 * scale, 1.62 * scale), color = Color3.fromRGB(205, 192, 132), cf = CFrame.new(0, -0.1 * scale, -0.05 * scale) })
+		makeMonsterPart(model, rootCF, { name = "GoldBelt", size = Vector3.new(2.65 * scale, 0.85 * scale, 1.68 * scale), color = accCol, material = Enum.Material.Metal, cf = CFrame.new(0, -1.0 * scale, 0) })
+		head = makeMonsterPart(model, rootCF, { name = "Head", size = Vector3.new(1.9 * scale, 1.25 * scale, 2.8 * scale), color = Color3.fromRGB(54, 108, 60), cf = CFrame.new(0, 2.15 * scale, -0.75 * scale), lightColor = accCol, lightBrightness = 2.0, lightRange = 28 })
+		for _, s in ipairs({ -1, 1 }) do
+			for _, tz in ipairs({ -1.0, -0.5, 0.0 }) do
+				makeMonsterPart(model, head.CFrame, { name = "Tooth", size = Vector3.new(0.18 * scale, 0.35 * scale, 0.18 * scale), color = Color3.fromRGB(255, 255, 245), cf = CFrame.new(s * 0.82 * scale, -0.58 * scale, tz * scale) })
+			end
+			makeMonsterPart(model, rootCF, { name = "GoldPauldron", size = Vector3.new(1.15 * scale, 0.72 * scale, 1.3 * scale), color = accCol, material = Enum.Material.Metal, cf = CFrame.new(s * 1.75 * scale, 1.25 * scale, 0) })
+			makeMonsterPart(model, rootCF, { name = "Arm", size = Vector3.new(0.9 * scale, 2.35 * scale, 0.9 * scale), color = Color3.fromRGB(48, 92, 54), cf = CFrame.new(s * 1.75 * scale, 0.05 * scale, -0.15 * scale) })
+			makeMonsterPart(model, rootCF, { name = "Leg", size = Vector3.new(0.95 * scale, 2.1 * scale, 0.95 * scale), color = Color3.fromRGB(48, 92, 54), cf = CFrame.new(s * 0.68 * scale, -2.35 * scale, 0) })
+		end
+		addEyesOnHead(model, head.CFrame, scale, Color3.fromRGB(255, 215, 55), 0.25, 0.62, 0.62)
+		makeMonsterPart(model, rootCF, { name = "CrocTail", size = Vector3.new(1.05 * scale, 0.85 * scale, 3.4 * scale), color = Color3.fromRGB(42, 82, 48), cf = CFrame.new(0, -1.2 * scale, 2.2 * scale) * CFrame.Angles(math.rad(15), 0, 0) })
+
+	elseif name == "จระเข้ยักษ์" then
 		animStyle = "quadruped"
-		local isKing = (name == "[บอส] พญาชาละวัน")
+		local isKing = false
 		root.Size = Vector3.new(2.5 * scale, 1.35 * scale, 4.8 * scale)
 		root.Material = Enum.Material.Slate
 		-- เกล็ดสันหลังเรียงยาว + หางจระเข้
@@ -731,19 +906,22 @@ local function buildCustomMonsterAppearance(model, root, mCfg, scale, tall)
 	elseif name == "[บอส] ยักษ์วัดแจ้ง" then
 		animStyle = "giant"
 		root.Size = Vector3.new(2.7 * scale, 3.2 * scale, 1.65 * scale)
-		-- เกราะทอง + อินทรธนูไหล่ + เขี้ยวยักษ์ + ชฎายอดแหลม + กระบองยักษ์
-		makeMonsterPart(model, rootCF, { name = "GoldArmor", size = Vector3.new(2.85 * scale, 1.75 * scale, 1.78 * scale), color = accCol, material = Enum.Material.Metal, cf = CFrame.new(0, 0.45 * scale, 0) })
+		-- เกราะอกแดง-ทอง + อินทรธนูไหล่ + เขี้ยวยักษ์ + ชฎายอดแหลม + กระบองหนามเหล็กดำ
+		makeMonsterPart(model, rootCF, { name = "CrimsonArmor", size = Vector3.new(2.8 * scale, 2.0 * scale, 1.74 * scale), color = Color3.fromRGB(162, 32, 32), cf = CFrame.new(0, 0.2 * scale, 0) })
+		makeMonsterPart(model, rootCF, { name = "GoldArmor", size = Vector3.new(2.9 * scale, 0.85 * scale, 1.82 * scale), color = accCol, material = Enum.Material.Metal, cf = CFrame.new(0, 0.85 * scale, 0) })
+		makeMonsterPart(model, rootCF, { name = "GoldWaist", size = Vector3.new(2.85 * scale, 0.65 * scale, 1.8 * scale), color = accCol, material = Enum.Material.Metal, cf = CFrame.new(0, -1.1 * scale, 0) })
 		head = makeMonsterPart(model, rootCF, { name = "Head", size = Vector3.new(1.85 * scale, 1.85 * scale, 1.85 * scale), color = headCol, cf = CFrame.new(0, 2.55 * scale, 0), lightColor = accCol, lightBrightness = 2.0, lightRange = 28 })
 		addThaiChada(model, head.CFrame, scale * 1.1, accCol, 0.92)
-		addEyesOnHead(model, head.CFrame, scale, Color3.fromRGB(255, 55, 40), 0.94, 0.2, 0.45)
+		addEyesOnHead(model, head.CFrame, scale, Color3.fromRGB(255, 225, 65), 0.94, 0.2, 0.45)
 		for _, s in ipairs({ -1, 1 }) do
 			makeMonsterPart(model, head.CFrame, { name = "YakFang", size = Vector3.new(0.22 * scale, 0.62 * scale, 0.22 * scale), color = Color3.fromRGB(255, 255, 245), cf = CFrame.new(s * 0.48 * scale, -0.45 * scale, -0.95 * scale) * CFrame.Angles(math.rad(-20), 0, math.rad(s * -15)) })
 			makeMonsterPart(model, rootCF, { name = "Pauldron", size = Vector3.new(1.25 * scale, 0.65 * scale, 1.35 * scale), color = accCol, material = Enum.Material.Metal, cf = CFrame.new(s * 1.85 * scale, 1.45 * scale, 0) })
 			makeMonsterPart(model, rootCF, { name = "Arm", size = Vector3.new(0.95 * scale, 2.55 * scale, 0.95 * scale), color = bodyCol, cf = CFrame.new(s * 1.85 * scale, 0.1 * scale, 0) })
 			makeMonsterPart(model, rootCF, { name = "Leg", size = Vector3.new(1.05 * scale, 2.2 * scale, 1.05 * scale), color = bodyCol, cf = CFrame.new(s * 0.68 * scale, -2.55 * scale, 0) })
 		end
-		-- กระบองยักษ์ในมือขวา
-		makeMonsterPart(model, rootCF, { name = "GiantClub", size = Vector3.new(0.75 * scale, 5.2 * scale, 0.75 * scale), color = accCol, material = Enum.Material.Metal, cf = CFrame.new(2.25 * scale, 0.8 * scale, -1.1 * scale) * CFrame.Angles(math.rad(-28), 0, 0) })
+		-- กระบองหนามเหล็กดำในมือ
+		makeMonsterPart(model, rootCF, { name = "GiantClub", size = Vector3.new(0.75 * scale, 5.4 * scale, 0.75 * scale), color = Color3.fromRGB(68, 72, 82), material = Enum.Material.Metal, cf = CFrame.new(2.25 * scale, 0.5 * scale, -1.2 * scale) * CFrame.Angles(math.rad(-35), 0, math.rad(15)) })
+		makeMonsterPart(model, rootCF, { name = "ClubHead", size = Vector3.new(1.35 * scale, 1.65 * scale, 1.35 * scale), color = Color3.fromRGB(54, 58, 66), material = Enum.Material.Metal, shape = Enum.PartType.Ball, cf = CFrame.new(2.55 * scale, 2.4 * scale, -2.25 * scale) })
 
 	elseif name == "กินรีนักรบ" then
 		animStyle = "wings"
@@ -815,16 +993,18 @@ local function buildCustomMonsterAppearance(model, root, mCfg, scale, tall)
 	elseif name == "[บอสใหญ่] พญาครุฑ" then
 		animStyle = "wings"
 		root.Size = Vector3.new(2.5 * scale, 3.0 * scale, 1.5 * scale)
-		-- เกราะอกทอง + หัวครุฑจงอยปากทอง + ชฎาทอง + ปีกครุฑแดง-ทองสยายใหญ่
+		root.Color = Color3.fromRGB(238, 178, 52)
+		-- เกราะทองอร่าม + ผ้านุ่งแดง + หัวครุฑจงอยปากทอง + ชฎาทอง + ปีกครุฑสีทองสยายใหญ่ตามคอนเซปต์อาร์ต
 		makeMonsterPart(model, rootCF, { name = "GarudaArmor", size = Vector3.new(2.65 * scale, 1.8 * scale, 1.65 * scale), color = headCol, material = Enum.Material.Metal, cf = CFrame.new(0, 0.35 * scale, 0) })
-		head = makeMonsterPart(model, rootCF, { name = "Head", size = Vector3.new(1.8 * scale, 1.75 * scale, 1.8 * scale), color = bodyCol, cf = CFrame.new(0, 2.4 * scale, 0), lightColor = accCol, lightBrightness = 2.6, lightRange = 36 })
-		makeMonsterPart(model, head.CFrame, { name = "Beak", size = Vector3.new(0.68 * scale, 0.65 * scale, 1.35 * scale), color = headCol, material = Enum.Material.Neon, cf = CFrame.new(0, -0.18 * scale, -1.25 * scale) * CFrame.Angles(math.rad(-22), 0, 0) })
+		makeMonsterPart(model, rootCF, { name = "GarudaSkirt", size = Vector3.new(2.6 * scale, 1.0 * scale, 1.6 * scale), color = Color3.fromRGB(185, 36, 32), cf = CFrame.new(0, -1.1 * scale, 0) })
+		head = makeMonsterPart(model, rootCF, { name = "Head", size = Vector3.new(1.8 * scale, 1.75 * scale, 1.8 * scale), color = Color3.fromRGB(242, 186, 62), cf = CFrame.new(0, 2.4 * scale, 0), lightColor = headCol, lightBrightness = 2.6, lightRange = 36 })
+		makeMonsterPart(model, head.CFrame, { name = "Beak", size = Vector3.new(0.68 * scale, 0.65 * scale, 1.35 * scale), color = Color3.fromRGB(255, 220, 75), material = Enum.Material.Neon, cf = CFrame.new(0, -0.18 * scale, -1.25 * scale) * CFrame.Angles(math.rad(-22), 0, 0) })
 		addThaiChada(model, head.CFrame, scale * 1.05, headCol, 0.9)
-		addEyesOnHead(model, head.CFrame, scale, Color3.fromRGB(255, 235, 70), 0.92, 0.22, 0.46)
+		addEyesOnHead(model, head.CFrame, scale, Color3.fromRGB(255, 75, 35), 0.92, 0.22, 0.46)
 		for _, s in ipairs({ -1, 1 }) do
-			makeMonsterPart(model, rootCF, { name = "WingUpper", size = Vector3.new(4.4 * scale, 1.8 * scale, 0.45 * scale), color = bodyCol, cf = CFrame.new(s * 3.3 * scale, 1.2 * scale, 0.75 * scale) * CFrame.Angles(0, math.rad(s * -18), math.rad(s * 22)) })
-			makeMonsterPart(model, rootCF, { name = "WingGoldTip", size = Vector3.new(4.8 * scale, 0.75 * scale, 0.48 * scale), color = headCol, material = Enum.Material.Neon, cf = CFrame.new(s * 3.55 * scale, 0.25 * scale, 0.78 * scale) * CFrame.Angles(0, math.rad(s * -18), math.rad(s * 14)) })
-			makeMonsterPart(model, rootCF, { name = "Arm", size = Vector3.new(0.88 * scale, 2.35 * scale, 0.88 * scale), color = bodyCol, cf = CFrame.new(s * 1.72 * scale, 0.1 * scale, 0) })
+			makeMonsterPart(model, rootCF, { name = "WingUpper", size = Vector3.new(4.8 * scale, 1.9 * scale, 0.42 * scale), color = Color3.fromRGB(245, 192, 58), material = Enum.Material.Metal, cf = CFrame.new(s * 3.4 * scale, 1.45 * scale, 0.72 * scale) * CFrame.Angles(0, math.rad(s * -16), math.rad(s * 28)) })
+			makeMonsterPart(model, rootCF, { name = "WingGoldTip", size = Vector3.new(5.2 * scale, 0.85 * scale, 0.45 * scale), color = Color3.fromRGB(255, 224, 95), material = Enum.Material.Neon, cf = CFrame.new(s * 3.7 * scale, 0.4 * scale, 0.76 * scale) * CFrame.Angles(0, math.rad(s * -16), math.rad(s * 18)) })
+			makeMonsterPart(model, rootCF, { name = "Arm", size = Vector3.new(0.88 * scale, 2.35 * scale, 0.88 * scale), color = Color3.fromRGB(238, 178, 52), cf = CFrame.new(s * 1.72 * scale, 0.1 * scale, 0) })
 			makeMonsterPart(model, rootCF, { name = "TalonLeg", size = Vector3.new(0.85 * scale, 2.0 * scale, 0.85 * scale), color = headCol, material = Enum.Material.Metal, cf = CFrame.new(s * 0.68 * scale, -2.4 * scale, 0) })
 		end
 

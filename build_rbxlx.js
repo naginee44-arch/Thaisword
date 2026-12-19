@@ -595,89 +595,75 @@ function buildTree(cx, cz, trunkColor, leafColor, height = 14, radius = 6) {
   );
 }
 
-// สร้างหุ่นซ้อมมัดเชือกสวย ๆ 5 ขั้นในฐานกลาง (ลำตัวทรงกระบอก + เชือกพันรอบตัว + เชือกไขว้อก + ผ้าประเจียด + กด E ออโต้ฟัน)
+// สร้างหุ่นซ้อม 5 ขั้นตามคอนเซปต์อาร์ต (หุ่นฟางปลายฟางบาน / ต้นกล้วยใบแผ่ 6 ใบ / หุ่นไม้สักมัดสายสิญจน์ / ศิลาอักขระแท่งหินสลักอักขระทอง / ศิลาทองคำ)
 function buildTrainingDummies() {
   const dummies = [
-    { tier: 1, name: "หุ่นฟางพันเชือก (ขั้น 1)", sub: "พลัง 0+ | +5 พลัง/ครั้ง", z: -26, bodyColor: [212, 178, 92], ropeColor: [138, 92, 46], bandColor: [185, 42, 42], mat: MAT.WoodPlanks, ropeMat: MAT.Wood, glow: false },
-    { tier: 2, name: "ต้นกล้วยซ้อมมวยไทย (ขั้น 2)", sub: "พลัง 120+ | +22 พลัง/ครั้ง", z: -13, bodyColor: [76, 158, 66], ropeColor: [214, 194, 145], bandColor: [232, 185, 58], mat: MAT.Grass, ropeMat: MAT.WoodPlanks, glow: false },
-    { tier: 3, name: "หุ่นไม้สักมัดสายสิญจน์ (ขั้น 3)", sub: "พลัง 800+ | +95 พลัง/ครั้ง", z: 0, bodyColor: [122, 68, 36], ropeColor: [242, 238, 224], bandColor: [235, 190, 62], mat: MAT.Wood, ropeMat: MAT.SmoothPlastic, glow: false },
-    { tier: 4, name: "เสาหินลงอักขระ (ขั้น 4)", sub: "พลัง 4.5K+ | +420 พลัง/ครั้ง", z: 13, bodyColor: [94, 98, 114], ropeColor: [125, 185, 255], bandColor: [140, 200, 255], mat: MAT.Slate, ropeMat: MAT.Neon, glow: true, glowColor: [130, 175, 255] },
-    { tier: 5, name: "หุ่นศิลาทองคำ / เหล็กไหล (ขั้น 5)", sub: "พลัง 25K+ | +2.2K พลัง/ครั้ง", z: 26, bodyColor: [228, 178, 48], ropeColor: [255, 228, 95], bandColor: [255, 105, 45], mat: MAT.Metal, ropeMat: MAT.Neon, glow: true, glowColor: [255, 215, 70] },
+    { tier: 1, style: "straw", name: "หุ่นฟางพันเชือก (ขั้น 1)", sub: "พลัง 0+ | +5 พลัง/ครั้ง", z: -26, bodyColor: [212, 178, 92], ropeColor: [138, 92, 46], bandColor: [185, 42, 42], mat: MAT.WoodPlanks, ropeMat: MAT.Wood, glow: false },
+    { tier: 2, style: "banana", name: "ต้นกล้วยซ้อม (ขั้น 2)", sub: "พลัง 120+ | +22 พลัง/ครั้ง", z: -13, bodyColor: [92, 168, 64], ropeColor: [214, 194, 145], bandColor: [64, 142, 52], mat: MAT.Grass, ropeMat: MAT.WoodPlanks, glow: false },
+    { tier: 3, style: "straw", name: "หุ่นไม้สักมัดสายสิญจน์ (ขั้น 3)", sub: "พลัง 800+ | +95 พลัง/ครั้ง", z: 0, bodyColor: [122, 68, 36], ropeColor: [242, 238, 224], bandColor: [235, 190, 62], mat: MAT.Wood, ropeMat: MAT.SmoothPlastic, glow: false },
+    { tier: 4, style: "stele", name: "ศิลาอักขระ (ขั้น 4)", sub: "พลัง 4.5K+ | +420 พลัง/ครั้ง", z: 13, bodyColor: [82, 86, 98], ropeColor: [255, 212, 72], bandColor: [255, 220, 88], mat: MAT.Slate, ropeMat: MAT.Neon, glow: true, glowColor: [255, 212, 78] },
+    { tier: 5, style: "stele", name: "ศิลาทองคำ / เหล็กไหล (ขั้น 5)", sub: "พลัง 25K+ | +2.2K พลัง/ครั้ง", z: 26, bodyColor: [212, 162, 46], ropeColor: [255, 232, 105], bandColor: [255, 115, 45], mat: MAT.Metal, ropeMat: MAT.Neon, glow: true, glowColor: [255, 215, 70] },
   ];
 
   const items = dummies.map((d) => {
     const x = 38;
-    const parts = [
-      // ฐานไม้สัก 2 ชั้น + เสาแกนกลาง
-      partXml({ name: "Pedestal", pos: [x, 0.55, d.z], size: [6.4, 1.1, 6.4], color: [86, 54, 32], material: MAT.Wood }),
-      partXml({ name: "PedestalTrim", pos: [x, 1.25, d.z], size: [4.8, 0.45, 4.8], color: [112, 72, 42], material: MAT.WoodPlanks }),
-      partXml({ name: "Post", pos: [x, 2.7, d.z], size: [2.6, 0.95, 0.95], color: [78, 48, 28], material: MAT.Wood, shape: 2, rotZ: 90 }),
-      // ลำตัวทรงกระบอกตั้งตรง
-      partXml({
-        name: "Torso",
-        pos: [x, 5.2, d.z],
-        size: [3.9, 2.35, 2.35],
-        color: d.bodyColor,
-        material: d.mat,
-        shape: 2,
-        rotZ: 90,
-        children:
-          billboardXml(d.name, d.sub, 3.8, d.glow ? d.glowColor : [255, 235, 140], "SignBillboard", 6.2, 1.85, 32) +
-          promptXml(`AutoTrainDummyPrompt_${d.tier}`, "ออโต้ฟันหุ่นนี้ (กดซ้ำเพื่อหยุด)", d.name, 14) +
-          (d.glow ? pointLightXml(d.glowColor, 1.8, 16) : ""),
-      }),
-      // แขนไม้ขวางทรงกระบอก
-      partXml({ name: "Arms", pos: [x, 5.8, d.z], size: [5.4, 0.72, 0.72], color: [108, 66, 38], material: MAT.Wood, shape: 2, rotY: 90 }),
-      // คอ + เชือกรัดคอ + หัวหุ่นฟาง + ผ้าประเจียด/มงคล + จุกมัดเชือกบนหัว
-      partXml({ name: "NeckRope", pos: [x, 7.25, d.z], size: [0.38, 1.55, 1.55], color: d.ropeColor, material: d.ropeMat, shape: 2, rotZ: 90 }),
-      partXml({ name: "Head", pos: [x, 8.2, d.z], size: [1.8, 1.8, 1.8], color: d.bodyColor, material: d.mat, shape: 0 }),
-      partXml({ name: "Headband", pos: [x, 8.55, d.z], size: [0.35, 1.92, 1.92], color: d.bandColor, material: d.glow ? MAT.Neon : MAT.SmoothPlastic, shape: 2, rotZ: 90 }),
-      partXml({ name: "HeadTopknot", pos: [x, 9.25, d.z], size: [0.75, 0.75, 0.75], color: d.ropeColor, material: d.ropeMat, shape: 0 }),
-    ];
+    const parts = [];
+    const torsoChildren =
+      billboardXml(d.name, d.sub, d.style === "banana" ? 6.2 : 4.2, d.glow ? d.glowColor : [255, 235, 140], "SignBillboard", 6.2, 1.85, 32) +
+      promptXml(`AutoTrainDummyPrompt_${d.tier}`, "ออโต้ฟันหุ่นนี้ (กดซ้ำเพื่อหยุด)", d.name, 14) +
+      (d.glow ? pointLightXml(d.glowColor, 2.0, 18) : "");
 
-    // เชือกพันรอบลำตัว 5 วงสวย ๆ
-    for (let i = 0; i < 5; i++) {
-      const ry = 3.7 + i * 0.75;
-      parts.push(
-        partXml({
-          name: `RopeCoil_${i + 1}`,
-          pos: [x, ry, d.z],
-          size: [0.24, 2.52, 2.52],
-          color: d.ropeColor,
-          material: d.ropeMat,
-          shape: 2,
-          rotZ: 90,
-        })
-      );
-    }
-
-    // เชือกมัดไขว้หน้า-หลัง (X-Cross Binding)
-    for (const ang of [-42, 42]) {
-      parts.push(
-        partXml({
-          name: "ChestCrossRope",
-          pos: [x, 5.3, d.z],
-          size: [2.58, 0.22, 3.6],
-          color: d.ropeColor,
-          material: d.ropeMat,
-          rotX: ang,
-        })
-      );
-    }
-
-    // เชือกพันแขนซ้าย-ขวา
-    for (const oz of [-2.0, -1.5, 1.5, 2.0]) {
-      parts.push(
-        partXml({
-          name: "ArmRope",
-          pos: [x, 5.8, d.z + oz],
-          size: [0.24, 0.9, 0.9],
-          color: d.ropeColor,
-          material: d.ropeMat,
-          shape: 2,
-          rotY: 90,
-        })
-      );
+    if (d.style === "banana") {
+      // ต้นกล้วยซ้อมตามคอนเซปต์อาร์ต: ดินโคนต้น + ลำต้นกล้วยเขียว + เชือกพัน + ใบกล้วยแผ่โค้ง 6 ใบ!
+      parts.push(partXml({ name: "Pedestal", pos: [x, 0.55, d.z], size: [6.0, 1.1, 6.0], color: [92, 68, 44], material: MAT.Grass }));
+      parts.push(partXml({ name: "Torso", pos: [x, 4.4, d.z], size: [6.8, 1.75, 1.75], color: d.bodyColor, material: MAT.Grass, shape: 2, rotZ: 90, children: torsoChildren }));
+      for (let i = 0; i < 4; i++) {
+        parts.push(partXml({ name: `RopeCoil_${i + 1}`, pos: [x, 2.6 + i * 0.9, d.z], size: [0.2, 1.9, 1.9], color: d.ropeColor, material: d.ropeMat, shape: 2, rotZ: 90 }));
+      }
+      // ใบกล้วยโค้งแผ่ 6 ทิศทาง
+      for (let i = 0; i < 6; i++) {
+        const yaw = i * 60;
+        const rad = (yaw * Math.PI) / 180;
+        const lx = x + Math.sin(rad) * 2.4;
+        const lz = d.z + Math.cos(rad) * 2.4;
+        parts.push(partXml({ name: `BananaLeaf_${i + 1}`, pos: [lx, 8.2, lz], size: [1.6, 0.16, 4.6], color: i % 2 === 0 ? [68, 152, 54] : [86, 174, 62], material: MAT.Grass, rotY: yaw, rotX: -24 }));
+      }
+    } else if (d.style === "stele") {
+      // ศิลาอักขระตามคอนเซปต์อาร์ต: ฐานหิน + แท่งหินตั้งสูงปลายสอบ + อักขระทองเรืองแสงสลักด้านหน้า!
+      parts.push(partXml({ name: "Pedestal", pos: [x, 0.65, d.z], size: [6.4, 1.3, 6.4], color: [66, 68, 76], material: MAT.Cobblestone }));
+      parts.push(partXml({ name: "Torso", pos: [x, 4.8, d.z], size: [2.3, 7.2, 3.2], color: d.bodyColor, material: d.mat, children: torsoChildren }));
+      parts.push(partXml({ name: "SteleTop", pos: [x, 8.85, d.z], size: [1.85, 1.2, 2.5], color: d.bodyColor, material: d.mat }));
+      // อักขระทองเรืองแสงเรียงลงมาด้านหน้า (หันเข้าหาลานซ้อมฝั่ง -X)
+      for (let i = 0; i < 4; i++) {
+        const ry = 2.8 + i * 1.45;
+        parts.push(partXml({ name: `RuneGlyph_${i + 1}`, pos: [x - 1.18, ry, d.z], size: [0.12, 0.65, 1.25 - i * 0.12], color: d.ropeColor, material: MAT.Neon }));
+        parts.push(partXml({ name: `RuneGlyphBack_${i + 1}`, pos: [x + 1.18, ry, d.z], size: [0.12, 0.65, 1.25 - i * 0.12], color: d.ropeColor, material: MAT.Neon }));
+      }
+      parts.push(partXml({ name: "SteleCrown", pos: [x, 9.7, d.z], size: [0.9, 0.9, 0.9], color: d.bandColor, material: MAT.Neon, shape: 0 }));
+    } else {
+      // หุ่นฟางพันเชือก / หุ่นไม้สักมัดสายสิญจน์ (ตามคอนเซปต์อาร์ต: ปลายฟางบาน + เชือกรอบตัว + เชือกไขว้อก)
+      parts.push(partXml({ name: "Pedestal", pos: [x, 0.55, d.z], size: [6.4, 1.1, 6.4], color: [86, 54, 32], material: MAT.Wood }));
+      parts.push(partXml({ name: "PedestalTrim", pos: [x, 1.25, d.z], size: [4.8, 0.45, 4.8], color: [112, 72, 42], material: MAT.WoodPlanks }));
+      parts.push(partXml({ name: "Post", pos: [x, 2.7, d.z], size: [2.6, 0.95, 0.95], color: [78, 48, 28], material: MAT.Wood, shape: 2, rotZ: 90 }));
+      parts.push(partXml({ name: "Torso", pos: [x, 5.2, d.z], size: [3.9, 2.35, 2.35], color: d.bodyColor, material: d.mat, shape: 2, rotZ: 90, children: torsoChildren }));
+      parts.push(partXml({ name: "Arms", pos: [x, 5.8, d.z], size: [5.4, 0.78, 0.78], color: d.bodyColor, material: d.mat, shape: 2, rotY: 90 }));
+      parts.push(partXml({ name: "NeckRope", pos: [x, 7.25, d.z], size: [0.38, 1.55, 1.55], color: d.ropeColor, material: d.ropeMat, shape: 2, rotZ: 90 }));
+      parts.push(partXml({ name: "Head", pos: [x, 8.2, d.z], size: [1.85, 1.85, 1.85], color: d.bodyColor, material: d.mat, shape: 0 }));
+      parts.push(partXml({ name: "Headband", pos: [x, 8.55, d.z], size: [0.35, 1.95, 1.95], color: d.bandColor, material: MAT.SmoothPlastic, shape: 2, rotZ: 90 }));
+      // จุกฟางบานบนหัว + ปลายแขนฟางบาน 2 ข้าง
+      parts.push(partXml({ name: "StrawTopTuft", pos: [x, 9.45, d.z], size: [1.35, 0.95, 1.35], color: d.bodyColor, material: d.mat }));
+      for (const s of [-1, 1]) {
+        parts.push(partXml({ name: "StrawArmTuft", pos: [x, 5.8, d.z + s * 2.95], size: [1.1, 1.1, 0.8], color: d.bodyColor, material: d.mat }));
+      }
+      for (let i = 0; i < 5; i++) {
+        parts.push(partXml({ name: `RopeCoil_${i + 1}`, pos: [x, 3.7 + i * 0.75, d.z], size: [0.24, 2.52, 2.52], color: d.ropeColor, material: d.ropeMat, shape: 2, rotZ: 90 }));
+      }
+      for (const ang of [-42, 42]) {
+        parts.push(partXml({ name: "ChestCrossRope", pos: [x, 5.3, d.z], size: [2.58, 0.22, 3.6], color: d.ropeColor, material: d.ropeMat, rotX: ang }));
+      }
+      for (const oz of [-2.0, -1.5, 1.5, 2.0]) {
+        parts.push(partXml({ name: "ArmRope", pos: [x, 5.8, d.z + oz], size: [0.24, 0.96, 0.96], color: d.ropeColor, material: d.ropeMat, shape: 2, rotY: 90 }));
+      }
     }
 
     return modelXml(`Dummy_${d.tier}`, parts.join("\n"));

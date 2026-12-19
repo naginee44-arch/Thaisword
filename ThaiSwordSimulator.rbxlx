@@ -13907,11 +13907,11 @@
   </Item>
   </Item>
   </Item>
-    <Item class="Folder" referent="RBX905">
+    <Item class="Folder" referent="RBX885">
     <Properties><string name="Name">TrainingDummies</string></Properties>
-    <Item class="Model" referent="RBX794">
+    <Item class="Model" referent="RBX796">
     <Properties><string name="Name">Dummy_1</string></Properties>
-    <Item class="Part" referent="RBX768">
+    <Item class="Part" referent="RBX774">
     <Properties>
       <string name="Name">Pedestal</string>
       <bool name="Anchored">true</bool>
@@ -13932,7 +13932,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX769">
+<Item class="Part" referent="RBX775">
     <Properties>
       <string name="Name">PedestalTrim</string>
       <bool name="Anchored">true</bool>
@@ -13953,7 +13953,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX770">
+<Item class="Part" referent="RBX776">
     <Properties>
       <string name="Name">Post</string>
       <bool name="Anchored">true</bool>
@@ -13993,25 +13993,25 @@
       <token name="BottomSurface">0</token>
       <token name="shape">2</token>
     </Properties>
-    <Item class="BillboardGui" referent="RBX772">
+    <Item class="BillboardGui" referent="RBX769">
     <Properties>
       <string name="Name">SignBillboard</string>
       <bool name="AlwaysOnTop">false</bool>
       <float name="MaxDistance">32</float>
       <UDim2 name="Size"><XS>6.2</XS><XO>0</XO><YS>1.85</YS><YO>0</YO></UDim2>
-      <Vector3 name="StudsOffset"><X>0</X><Y>3.8</Y><Z>0</Z></Vector3>
+      <Vector3 name="StudsOffset"><X>0</X><Y>4.2</Y><Z>0</Z></Vector3>
     </Properties>
-    <Item class="Frame" referent="RBX773">
+    <Item class="Frame" referent="RBX770">
       <Properties>
         <string name="Name">Card</string>
         <Color3 name="BackgroundColor3"><R>0.08</R><G>0.07</G><B>0.12</B></Color3>
         <float name="BackgroundTransparency">0.28</float>
         <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       </Properties>
-      <Item class="UICorner" referent="RBX774">
+      <Item class="UICorner" referent="RBX771">
         <Properties><UDim name="CornerRadius"><S>0</S><O>8</O></UDim></Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX775">
+      <Item class="TextLabel" referent="RBX772">
         <Properties>
           <string name="Name">Title</string>
           <float name="BackgroundTransparency">1</float>
@@ -14024,7 +14024,7 @@
           <token name="Font">4</token>
         </Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX771">
+      <Item class="TextLabel" referent="RBX768">
         <Properties>
           <string name="Name">Sub</string>
           <float name="BackgroundTransparency">1</float>
@@ -14038,7 +14038,7 @@
         </Properties>
       </Item>
     </Item>
-  </Item><Item class="ProximityPrompt" referent="RBX776">
+  </Item><Item class="ProximityPrompt" referent="RBX773">
     <Properties>
       <string name="Name">AutoTrainDummyPrompt_1</string>
       <string name="ActionText">ออโต้ฟันหุ่นนี้ (กดซ้ำเพื่อหยุด)</string>
@@ -14060,9 +14060,9 @@
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>5.4</X><Y>0.72</Y><Z>0.72</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4285284902</Color3uint8>
-      <token name="Material">512</token>
+      <Vector3 name="size"><X>5.4</X><Y>0.78</Y><Z>0.78</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4292129372</Color3uint8>
+      <token name="Material">528</token>
       <float name="Transparency">0</float>
       <token name="TopSurface">0</token>
       <token name="BottomSurface">0</token>
@@ -14102,7 +14102,7 @@
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>1.8</X><Y>1.8</Y><Z>1.8</Z></Vector3>
+      <Vector3 name="size"><X>1.85</X><Y>1.85</Y><Z>1.85</Z></Vector3>
       <Color3uint8 name="Color3uint8">4292129372</Color3uint8>
       <token name="Material">528</token>
       <float name="Transparency">0</float>
@@ -14123,7 +14123,7 @@
     <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>0.35</X><Y>1.92</Y><Z>1.92</Z></Vector3>
+      <Vector3 name="size"><X>0.35</X><Y>1.95</Y><Z>1.95</Z></Vector3>
       <Color3uint8 name="Color3uint8">4290325034</Color3uint8>
       <token name="Material">272</token>
       <float name="Transparency">0</float>
@@ -14135,26 +14135,68 @@
   </Item>
 <Item class="Part" referent="RBX782">
     <Properties>
-      <string name="Name">HeadTopknot</string>
+      <string name="Name">StrawTopTuft</string>
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>9.2500</Y><Z>-26.0000</Z>
+    <X>38.0000</X><Y>9.4500</Y><Z>-26.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>0.75</X><Y>0.75</Y><Z>0.75</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4287257646</Color3uint8>
-      <token name="Material">512</token>
+      <Vector3 name="size"><X>1.35</X><Y>0.95</Y><Z>1.35</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4292129372</Color3uint8>
+      <token name="Material">528</token>
       <float name="Transparency">0</float>
       <token name="TopSurface">0</token>
       <token name="BottomSurface">0</token>
-      <token name="shape">0</token>
+      <token name="shape">1</token>
     </Properties>
     
   </Item>
 <Item class="Part" referent="RBX783">
+    <Properties>
+      <string name="Name">StrawArmTuft</string>
+      <bool name="Anchored">true</bool>
+      <bool name="CanCollide">true</bool>
+      <CoordinateFrame name="CFrame">
+    <X>38.0000</X><Y>5.8000</Y><Z>-28.9500</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+  </CoordinateFrame>
+      <Vector3 name="size"><X>1.1</X><Y>1.1</Y><Z>0.8</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4292129372</Color3uint8>
+      <token name="Material">528</token>
+      <float name="Transparency">0</float>
+      <token name="TopSurface">0</token>
+      <token name="BottomSurface">0</token>
+      <token name="shape">1</token>
+    </Properties>
+    
+  </Item>
+<Item class="Part" referent="RBX784">
+    <Properties>
+      <string name="Name">StrawArmTuft</string>
+      <bool name="Anchored">true</bool>
+      <bool name="CanCollide">true</bool>
+      <CoordinateFrame name="CFrame">
+    <X>38.0000</X><Y>5.8000</Y><Z>-23.0500</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+  </CoordinateFrame>
+      <Vector3 name="size"><X>1.1</X><Y>1.1</Y><Z>0.8</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4292129372</Color3uint8>
+      <token name="Material">528</token>
+      <float name="Transparency">0</float>
+      <token name="TopSurface">0</token>
+      <token name="BottomSurface">0</token>
+      <token name="shape">1</token>
+    </Properties>
+    
+  </Item>
+<Item class="Part" referent="RBX785">
     <Properties>
       <string name="Name">RopeCoil_1</string>
       <bool name="Anchored">true</bool>
@@ -14175,7 +14217,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX784">
+<Item class="Part" referent="RBX786">
     <Properties>
       <string name="Name">RopeCoil_2</string>
       <bool name="Anchored">true</bool>
@@ -14196,7 +14238,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX785">
+<Item class="Part" referent="RBX787">
     <Properties>
       <string name="Name">RopeCoil_3</string>
       <bool name="Anchored">true</bool>
@@ -14217,7 +14259,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX786">
+<Item class="Part" referent="RBX788">
     <Properties>
       <string name="Name">RopeCoil_4</string>
       <bool name="Anchored">true</bool>
@@ -14238,7 +14280,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX787">
+<Item class="Part" referent="RBX789">
     <Properties>
       <string name="Name">RopeCoil_5</string>
       <bool name="Anchored">true</bool>
@@ -14259,7 +14301,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX788">
+<Item class="Part" referent="RBX790">
     <Properties>
       <string name="Name">ChestCrossRope</string>
       <bool name="Anchored">true</bool>
@@ -14280,7 +14322,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX789">
+<Item class="Part" referent="RBX791">
     <Properties>
       <string name="Name">ChestCrossRope</string>
       <bool name="Anchored">true</bool>
@@ -14301,7 +14343,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX790">
+<Item class="Part" referent="RBX792">
     <Properties>
       <string name="Name">ArmRope</string>
       <bool name="Anchored">true</bool>
@@ -14312,49 +14354,7 @@
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>0.9</Y><Z>0.9</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4287257646</Color3uint8>
-      <token name="Material">512</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX791">
-    <Properties>
-      <string name="Name">ArmRope</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>-27.5000</Z>
-    <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
-    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
-    <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>0.9</Y><Z>0.9</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4287257646</Color3uint8>
-      <token name="Material">512</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX792">
-    <Properties>
-      <string name="Name">ArmRope</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>-24.5000</Z>
-    <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
-    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
-    <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>0.9</Y><Z>0.9</Z></Vector3>
+      <Vector3 name="size"><X>0.24</X><Y>0.96</Y><Z>0.96</Z></Vector3>
       <Color3uint8 name="Color3uint8">4287257646</Color3uint8>
       <token name="Material">512</token>
       <float name="Transparency">0</float>
@@ -14370,12 +14370,54 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
+    <X>38.0000</X><Y>5.8000</Y><Z>-27.5000</Z>
+    <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+    <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
+  </CoordinateFrame>
+      <Vector3 name="size"><X>0.24</X><Y>0.96</Y><Z>0.96</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4287257646</Color3uint8>
+      <token name="Material">512</token>
+      <float name="Transparency">0</float>
+      <token name="TopSurface">0</token>
+      <token name="BottomSurface">0</token>
+      <token name="shape">2</token>
+    </Properties>
+    
+  </Item>
+<Item class="Part" referent="RBX794">
+    <Properties>
+      <string name="Name">ArmRope</string>
+      <bool name="Anchored">true</bool>
+      <bool name="CanCollide">true</bool>
+      <CoordinateFrame name="CFrame">
+    <X>38.0000</X><Y>5.8000</Y><Z>-24.5000</Z>
+    <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+    <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
+  </CoordinateFrame>
+      <Vector3 name="size"><X>0.24</X><Y>0.96</Y><Z>0.96</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4287257646</Color3uint8>
+      <token name="Material">512</token>
+      <float name="Transparency">0</float>
+      <token name="TopSurface">0</token>
+      <token name="BottomSurface">0</token>
+      <token name="shape">2</token>
+    </Properties>
+    
+  </Item>
+<Item class="Part" referent="RBX795">
+    <Properties>
+      <string name="Name">ArmRope</string>
+      <bool name="Anchored">true</bool>
+      <bool name="CanCollide">true</bool>
+      <CoordinateFrame name="CFrame">
     <X>38.0000</X><Y>5.8000</Y><Z>-24.0000</Z>
     <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>0.9</Y><Z>0.9</Z></Vector3>
+      <Vector3 name="size"><X>0.24</X><Y>0.96</Y><Z>0.96</Z></Vector3>
       <Color3uint8 name="Color3uint8">4287257646</Color3uint8>
       <token name="Material">512</token>
       <float name="Transparency">0</float>
@@ -14386,9 +14428,9 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX821">
+<Item class="Model" referent="RBX815">
     <Properties><string name="Name">Dummy_2</string></Properties>
-    <Item class="Part" referent="RBX795">
+    <Item class="Part" referent="RBX803">
     <Properties>
       <string name="Name">Pedestal</string>
       <bool name="Anchored">true</bool>
@@ -14399,55 +14441,13 @@
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>6.4</X><Y>1.1</Y><Z>6.4</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4283840032</Color3uint8>
-      <token name="Material">512</token>
+      <Vector3 name="size"><X>6.0</X><Y>1.1</Y><Z>6.0</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4284236844</Color3uint8>
+      <token name="Material">1280</token>
       <float name="Transparency">0</float>
       <token name="TopSurface">0</token>
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX796">
-    <Properties>
-      <string name="Name">PedestalTrim</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>1.2500</Y><Z>-13.0000</Z>
-    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
-    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
-    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>4.8</X><Y>0.45</Y><Z>4.8</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4285548586</Color3uint8>
-      <token name="Material">528</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">1</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX797">
-    <Properties>
-      <string name="Name">Post</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>2.7000</Y><Z>-13.0000</Z>
-    <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
-    <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
-    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>2.6</X><Y>0.95</Y><Z>0.95</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4283314204</Color3uint8>
-      <token name="Material">512</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
     </Properties>
     
   </Item>
@@ -14457,51 +14457,51 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.2000</Y><Z>-13.0000</Z>
+    <X>38.0000</X><Y>4.4000</Y><Z>-13.0000</Z>
     <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
     <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>3.9</X><Y>2.35</Y><Z>2.35</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4283211330</Color3uint8>
+      <Vector3 name="size"><X>6.8</X><Y>1.75</Y><Z>1.75</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4284262464</Color3uint8>
       <token name="Material">1280</token>
       <float name="Transparency">0</float>
       <token name="TopSurface">0</token>
       <token name="BottomSurface">0</token>
       <token name="shape">2</token>
     </Properties>
-    <Item class="BillboardGui" referent="RBX799">
+    <Item class="BillboardGui" referent="RBX798">
     <Properties>
       <string name="Name">SignBillboard</string>
       <bool name="AlwaysOnTop">false</bool>
       <float name="MaxDistance">32</float>
       <UDim2 name="Size"><XS>6.2</XS><XO>0</XO><YS>1.85</YS><YO>0</YO></UDim2>
-      <Vector3 name="StudsOffset"><X>0</X><Y>3.8</Y><Z>0</Z></Vector3>
+      <Vector3 name="StudsOffset"><X>0</X><Y>6.2</Y><Z>0</Z></Vector3>
     </Properties>
-    <Item class="Frame" referent="RBX800">
+    <Item class="Frame" referent="RBX799">
       <Properties>
         <string name="Name">Card</string>
         <Color3 name="BackgroundColor3"><R>0.08</R><G>0.07</G><B>0.12</B></Color3>
         <float name="BackgroundTransparency">0.28</float>
         <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       </Properties>
-      <Item class="UICorner" referent="RBX801">
+      <Item class="UICorner" referent="RBX800">
         <Properties><UDim name="CornerRadius"><S>0</S><O>8</O></UDim></Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX802">
+      <Item class="TextLabel" referent="RBX801">
         <Properties>
           <string name="Name">Title</string>
           <float name="BackgroundTransparency">1</float>
           <UDim2 name="Position"><XS>0.04</XS><XO>0</XO><YS>0.06</YS><YO>0</YO></UDim2>
           <UDim2 name="Size"><XS>0.92</XS><XO>0</XO><YS>0.50</YS><YO>0</YO></UDim2>
-          <string name="Text">ต้นกล้วยซ้อมมวยไทย (ขั้น 2)</string>
+          <string name="Text">ต้นกล้วยซ้อม (ขั้น 2)</string>
           <Color3 name="TextColor3"><R>1.000</R><G>0.922</G><B>0.549</B></Color3>
           <float name="TextStrokeTransparency">0.35</float>
           <bool name="TextScaled">true</bool>
           <token name="Font">4</token>
         </Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX798">
+      <Item class="TextLabel" referent="RBX797">
         <Properties>
           <string name="Name">Sub</string>
           <float name="BackgroundTransparency">1</float>
@@ -14515,11 +14515,11 @@
         </Properties>
       </Item>
     </Item>
-  </Item><Item class="ProximityPrompt" referent="RBX803">
+  </Item><Item class="ProximityPrompt" referent="RBX802">
     <Properties>
       <string name="Name">AutoTrainDummyPrompt_2</string>
       <string name="ActionText">ออโต้ฟันหุ่นนี้ (กดซ้ำเพื่อหยุด)</string>
-      <string name="ObjectText">ต้นกล้วยซ้อมมวยไทย (ขั้น 2)</string>
+      <string name="ObjectText">ต้นกล้วยซ้อม (ขั้น 2)</string>
       <float name="MaxActivationDistance">14</float>
       <float name="HoldDuration">0</float>
       <bool name="RequiresLineOfSight">false</bool>
@@ -14528,18 +14528,18 @@
   </Item>
 <Item class="Part" referent="RBX805">
     <Properties>
-      <string name="Name">Arms</string>
+      <string name="Name">RopeCoil_1</string>
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>-13.0000</Z>
-    <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
-    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
-    <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
+    <X>38.0000</X><Y>2.6000</Y><Z>-13.0000</Z>
+    <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
+    <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>5.4</X><Y>0.72</Y><Z>0.72</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4285284902</Color3uint8>
-      <token name="Material">512</token>
+      <Vector3 name="size"><X>0.2</X><Y>1.9</Y><Z>1.9</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4292264593</Color3uint8>
+      <token name="Material">528</token>
       <float name="Transparency">0</float>
       <token name="TopSurface">0</token>
       <token name="BottomSurface">0</token>
@@ -14549,16 +14549,16 @@
   </Item>
 <Item class="Part" referent="RBX806">
     <Properties>
-      <string name="Name">NeckRope</string>
+      <string name="Name">RopeCoil_2</string>
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>7.2500</Y><Z>-13.0000</Z>
+    <X>38.0000</X><Y>3.5000</Y><Z>-13.0000</Z>
     <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
     <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>0.38</X><Y>1.55</Y><Z>1.55</Z></Vector3>
+      <Vector3 name="size"><X>0.2</X><Y>1.9</Y><Z>1.9</Z></Vector3>
       <Color3uint8 name="Color3uint8">4292264593</Color3uint8>
       <token name="Material">528</token>
       <float name="Transparency">0</float>
@@ -14570,39 +14570,39 @@
   </Item>
 <Item class="Part" referent="RBX807">
     <Properties>
-      <string name="Name">Head</string>
+      <string name="Name">RopeCoil_3</string>
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>8.2000</Y><Z>-13.0000</Z>
-    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
-    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+    <X>38.0000</X><Y>4.4000</Y><Z>-13.0000</Z>
+    <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
+    <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>1.8</X><Y>1.8</Y><Z>1.8</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4283211330</Color3uint8>
-      <token name="Material">1280</token>
+      <Vector3 name="size"><X>0.2</X><Y>1.9</Y><Z>1.9</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4292264593</Color3uint8>
+      <token name="Material">528</token>
       <float name="Transparency">0</float>
       <token name="TopSurface">0</token>
       <token name="BottomSurface">0</token>
-      <token name="shape">0</token>
+      <token name="shape">2</token>
     </Properties>
     
   </Item>
 <Item class="Part" referent="RBX808">
     <Properties>
-      <string name="Name">Headband</string>
+      <string name="Name">RopeCoil_4</string>
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>8.5500</Y><Z>-13.0000</Z>
+    <X>38.0000</X><Y>5.3000</Y><Z>-13.0000</Z>
     <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
     <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>0.35</X><Y>1.92</Y><Z>1.92</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4293441850</Color3uint8>
-      <token name="Material">272</token>
+      <Vector3 name="size"><X>0.2</X><Y>1.9</Y><Z>1.9</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4292264593</Color3uint8>
+      <token name="Material">528</token>
       <float name="Transparency">0</float>
       <token name="TopSurface">0</token>
       <token name="BottomSurface">0</token>
@@ -14612,144 +14612,123 @@
   </Item>
 <Item class="Part" referent="RBX809">
     <Properties>
-      <string name="Name">HeadTopknot</string>
+      <string name="Name">BananaLeaf_1</string>
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>9.2500</Y><Z>-13.0000</Z>
-    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
-    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
-    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+    <X>38.0000</X><Y>8.2000</Y><Z>-10.6000</Z>
+    <R00>1.000000</R00><R01>-0.000000</R01><R02>0.000000</R02>
+    <R10>0.000000</R10><R11>0.913545</R11><R12>0.406737</R12>
+    <R20>-0.000000</R20><R21>-0.406737</R21><R22>0.913545</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>0.75</X><Y>0.75</Y><Z>0.75</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4292264593</Color3uint8>
-      <token name="Material">528</token>
+      <Vector3 name="size"><X>1.6</X><Y>0.16</Y><Z>4.6</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4282685494</Color3uint8>
+      <token name="Material">1280</token>
       <float name="Transparency">0</float>
       <token name="TopSurface">0</token>
       <token name="BottomSurface">0</token>
-      <token name="shape">0</token>
+      <token name="shape">1</token>
     </Properties>
     
   </Item>
 <Item class="Part" referent="RBX810">
     <Properties>
-      <string name="Name">RopeCoil_1</string>
+      <string name="Name">BananaLeaf_2</string>
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>3.7000</Y><Z>-13.0000</Z>
-    <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
-    <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
-    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+    <X>40.0785</X><Y>8.2000</Y><Z>-11.8000</Z>
+    <R00>0.500000</R00><R01>-0.352244</R01><R02>0.791154</R02>
+    <R10>0.000000</R10><R11>0.913545</R11><R12>0.406737</R12>
+    <R20>-0.866025</R20><R21>-0.203368</R21><R22>0.456773</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>2.52</Y><Z>2.52</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4292264593</Color3uint8>
-      <token name="Material">528</token>
+      <Vector3 name="size"><X>1.6</X><Y>0.16</Y><Z>4.6</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4283870782</Color3uint8>
+      <token name="Material">1280</token>
       <float name="Transparency">0</float>
       <token name="TopSurface">0</token>
       <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
+      <token name="shape">1</token>
     </Properties>
     
   </Item>
 <Item class="Part" referent="RBX811">
     <Properties>
-      <string name="Name">RopeCoil_2</string>
+      <string name="Name">BananaLeaf_3</string>
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>4.4500</Y><Z>-13.0000</Z>
-    <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
-    <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
-    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+    <X>40.0785</X><Y>8.2000</Y><Z>-14.2000</Z>
+    <R00>-0.500000</R00><R01>-0.352244</R01><R02>0.791154</R02>
+    <R10>0.000000</R10><R11>0.913545</R11><R12>0.406737</R12>
+    <R20>-0.866025</R20><R21>0.203368</R21><R22>-0.456773</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>2.52</Y><Z>2.52</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4292264593</Color3uint8>
-      <token name="Material">528</token>
+      <Vector3 name="size"><X>1.6</X><Y>0.16</Y><Z>4.6</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4282685494</Color3uint8>
+      <token name="Material">1280</token>
       <float name="Transparency">0</float>
       <token name="TopSurface">0</token>
       <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
+      <token name="shape">1</token>
     </Properties>
     
   </Item>
 <Item class="Part" referent="RBX812">
     <Properties>
-      <string name="Name">RopeCoil_3</string>
+      <string name="Name">BananaLeaf_4</string>
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.2000</Y><Z>-13.0000</Z>
-    <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
-    <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
-    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+    <X>38.0000</X><Y>8.2000</Y><Z>-15.4000</Z>
+    <R00>-1.000000</R00><R01>-0.000000</R01><R02>0.000000</R02>
+    <R10>0.000000</R10><R11>0.913545</R11><R12>0.406737</R12>
+    <R20>-0.000000</R20><R21>0.406737</R21><R22>-0.913545</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>2.52</Y><Z>2.52</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4292264593</Color3uint8>
-      <token name="Material">528</token>
+      <Vector3 name="size"><X>1.6</X><Y>0.16</Y><Z>4.6</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4283870782</Color3uint8>
+      <token name="Material">1280</token>
       <float name="Transparency">0</float>
       <token name="TopSurface">0</token>
       <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
+      <token name="shape">1</token>
     </Properties>
     
   </Item>
 <Item class="Part" referent="RBX813">
     <Properties>
-      <string name="Name">RopeCoil_4</string>
+      <string name="Name">BananaLeaf_5</string>
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.9500</Y><Z>-13.0000</Z>
-    <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
-    <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
-    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+    <X>35.9215</X><Y>8.2000</Y><Z>-14.2000</Z>
+    <R00>-0.500000</R00><R01>0.352244</R01><R02>-0.791154</R02>
+    <R10>0.000000</R10><R11>0.913545</R11><R12>0.406737</R12>
+    <R20>0.866025</R20><R21>0.203368</R21><R22>-0.456773</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>2.52</Y><Z>2.52</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4292264593</Color3uint8>
-      <token name="Material">528</token>
+      <Vector3 name="size"><X>1.6</X><Y>0.16</Y><Z>4.6</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4282685494</Color3uint8>
+      <token name="Material">1280</token>
       <float name="Transparency">0</float>
       <token name="TopSurface">0</token>
       <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
+      <token name="shape">1</token>
     </Properties>
     
   </Item>
 <Item class="Part" referent="RBX814">
     <Properties>
-      <string name="Name">RopeCoil_5</string>
+      <string name="Name">BananaLeaf_6</string>
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>6.7000</Y><Z>-13.0000</Z>
-    <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
-    <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
-    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+    <X>35.9215</X><Y>8.2000</Y><Z>-11.8000</Z>
+    <R00>0.500000</R00><R01>0.352244</R01><R02>-0.791154</R02>
+    <R10>0.000000</R10><R11>0.913545</R11><R12>0.406737</R12>
+    <R20>0.866025</R20><R21>-0.203368</R21><R22>0.456773</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>2.52</Y><Z>2.52</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4292264593</Color3uint8>
-      <token name="Material">528</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX815">
-    <Properties>
-      <string name="Name">ChestCrossRope</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.3000</Y><Z>-13.0000</Z>
-    <R00>1.000000</R00><R01>-0.000000</R01><R02>0.000000</R02>
-    <R10>0.000000</R10><R11>0.743145</R11><R12>0.669131</R12>
-    <R20>-0.000000</R20><R21>-0.669131</R21><R22>0.743145</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>2.58</X><Y>0.22</Y><Z>3.6</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4292264593</Color3uint8>
-      <token name="Material">528</token>
+      <Vector3 name="size"><X>1.6</X><Y>0.16</Y><Z>4.6</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4283870782</Color3uint8>
+      <token name="Material">1280</token>
       <float name="Transparency">0</float>
       <token name="TopSurface">0</token>
       <token name="BottomSurface">0</token>
@@ -14757,113 +14736,8 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX816">
-    <Properties>
-      <string name="Name">ChestCrossRope</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.3000</Y><Z>-13.0000</Z>
-    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
-    <R10>0.000000</R10><R11>0.743145</R11><R12>-0.669131</R12>
-    <R20>0.000000</R20><R21>0.669131</R21><R22>0.743145</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>2.58</X><Y>0.22</Y><Z>3.6</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4292264593</Color3uint8>
-      <token name="Material">528</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">1</token>
-    </Properties>
-    
   </Item>
-<Item class="Part" referent="RBX817">
-    <Properties>
-      <string name="Name">ArmRope</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>-15.0000</Z>
-    <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
-    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
-    <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>0.9</Y><Z>0.9</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4292264593</Color3uint8>
-      <token name="Material">528</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX818">
-    <Properties>
-      <string name="Name">ArmRope</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>-14.5000</Z>
-    <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
-    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
-    <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>0.9</Y><Z>0.9</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4292264593</Color3uint8>
-      <token name="Material">528</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX819">
-    <Properties>
-      <string name="Name">ArmRope</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>-11.5000</Z>
-    <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
-    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
-    <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>0.9</Y><Z>0.9</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4292264593</Color3uint8>
-      <token name="Material">528</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX820">
-    <Properties>
-      <string name="Name">ArmRope</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>-11.0000</Z>
-    <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
-    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
-    <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>0.9</Y><Z>0.9</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4292264593</Color3uint8>
-      <token name="Material">528</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
-    </Properties>
-    
-  </Item>
-  </Item>
-<Item class="Model" referent="RBX848">
+<Item class="Model" referent="RBX844">
     <Properties><string name="Name">Dummy_3</string></Properties>
     <Item class="Part" referent="RBX822">
     <Properties>
@@ -14928,7 +14802,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX831">
+<Item class="Part" referent="RBX825">
     <Properties>
       <string name="Name">Torso</string>
       <bool name="Anchored">true</bool>
@@ -14947,25 +14821,25 @@
       <token name="BottomSurface">0</token>
       <token name="shape">2</token>
     </Properties>
-    <Item class="BillboardGui" referent="RBX826">
+    <Item class="BillboardGui" referent="RBX817">
     <Properties>
       <string name="Name">SignBillboard</string>
       <bool name="AlwaysOnTop">false</bool>
       <float name="MaxDistance">32</float>
       <UDim2 name="Size"><XS>6.2</XS><XO>0</XO><YS>1.85</YS><YO>0</YO></UDim2>
-      <Vector3 name="StudsOffset"><X>0</X><Y>3.8</Y><Z>0</Z></Vector3>
+      <Vector3 name="StudsOffset"><X>0</X><Y>4.2</Y><Z>0</Z></Vector3>
     </Properties>
-    <Item class="Frame" referent="RBX827">
+    <Item class="Frame" referent="RBX818">
       <Properties>
         <string name="Name">Card</string>
         <Color3 name="BackgroundColor3"><R>0.08</R><G>0.07</G><B>0.12</B></Color3>
         <float name="BackgroundTransparency">0.28</float>
         <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       </Properties>
-      <Item class="UICorner" referent="RBX828">
+      <Item class="UICorner" referent="RBX819">
         <Properties><UDim name="CornerRadius"><S>0</S><O>8</O></UDim></Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX829">
+      <Item class="TextLabel" referent="RBX820">
         <Properties>
           <string name="Name">Title</string>
           <float name="BackgroundTransparency">1</float>
@@ -14978,7 +14852,7 @@
           <token name="Font">4</token>
         </Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX825">
+      <Item class="TextLabel" referent="RBX816">
         <Properties>
           <string name="Name">Sub</string>
           <float name="BackgroundTransparency">1</float>
@@ -14992,7 +14866,7 @@
         </Properties>
       </Item>
     </Item>
-  </Item><Item class="ProximityPrompt" referent="RBX830">
+  </Item><Item class="ProximityPrompt" referent="RBX821">
     <Properties>
       <string name="Name">AutoTrainDummyPrompt_3</string>
       <string name="ActionText">ออโต้ฟันหุ่นนี้ (กดซ้ำเพื่อหยุด)</string>
@@ -15003,7 +14877,7 @@
     </Properties>
   </Item>
   </Item>
-<Item class="Part" referent="RBX832">
+<Item class="Part" referent="RBX826">
     <Properties>
       <string name="Name">Arms</string>
       <bool name="Anchored">true</bool>
@@ -15014,8 +14888,8 @@
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>5.4</X><Y>0.72</Y><Z>0.72</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4285284902</Color3uint8>
+      <Vector3 name="size"><X>5.4</X><Y>0.78</Y><Z>0.78</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4286202916</Color3uint8>
       <token name="Material">512</token>
       <float name="Transparency">0</float>
       <token name="TopSurface">0</token>
@@ -15024,7 +14898,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX833">
+<Item class="Part" referent="RBX827">
     <Properties>
       <string name="Name">NeckRope</string>
       <bool name="Anchored">true</bool>
@@ -15045,7 +14919,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX834">
+<Item class="Part" referent="RBX828">
     <Properties>
       <string name="Name">Head</string>
       <bool name="Anchored">true</bool>
@@ -15056,7 +14930,7 @@
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>1.8</X><Y>1.8</Y><Z>1.8</Z></Vector3>
+      <Vector3 name="size"><X>1.85</X><Y>1.85</Y><Z>1.85</Z></Vector3>
       <Color3uint8 name="Color3uint8">4286202916</Color3uint8>
       <token name="Material">512</token>
       <float name="Transparency">0</float>
@@ -15066,7 +14940,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX835">
+<Item class="Part" referent="RBX829">
     <Properties>
       <string name="Name">Headband</string>
       <bool name="Anchored">true</bool>
@@ -15077,7 +14951,7 @@
     <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>0.35</X><Y>1.92</Y><Z>1.92</Z></Vector3>
+      <Vector3 name="size"><X>0.35</X><Y>1.95</Y><Z>1.95</Z></Vector3>
       <Color3uint8 name="Color3uint8">4293639742</Color3uint8>
       <token name="Material">272</token>
       <float name="Transparency">0</float>
@@ -15087,28 +14961,70 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX836">
+<Item class="Part" referent="RBX830">
     <Properties>
-      <string name="Name">HeadTopknot</string>
+      <string name="Name">StrawTopTuft</string>
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>9.2500</Y><Z>0.0000</Z>
+    <X>38.0000</X><Y>9.4500</Y><Z>0.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>0.75</X><Y>0.75</Y><Z>0.75</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4294110944</Color3uint8>
-      <token name="Material">272</token>
+      <Vector3 name="size"><X>1.35</X><Y>0.95</Y><Z>1.35</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4286202916</Color3uint8>
+      <token name="Material">512</token>
       <float name="Transparency">0</float>
       <token name="TopSurface">0</token>
       <token name="BottomSurface">0</token>
-      <token name="shape">0</token>
+      <token name="shape">1</token>
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX837">
+<Item class="Part" referent="RBX831">
+    <Properties>
+      <string name="Name">StrawArmTuft</string>
+      <bool name="Anchored">true</bool>
+      <bool name="CanCollide">true</bool>
+      <CoordinateFrame name="CFrame">
+    <X>38.0000</X><Y>5.8000</Y><Z>-2.9500</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+  </CoordinateFrame>
+      <Vector3 name="size"><X>1.1</X><Y>1.1</Y><Z>0.8</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4286202916</Color3uint8>
+      <token name="Material">512</token>
+      <float name="Transparency">0</float>
+      <token name="TopSurface">0</token>
+      <token name="BottomSurface">0</token>
+      <token name="shape">1</token>
+    </Properties>
+    
+  </Item>
+<Item class="Part" referent="RBX832">
+    <Properties>
+      <string name="Name">StrawArmTuft</string>
+      <bool name="Anchored">true</bool>
+      <bool name="CanCollide">true</bool>
+      <CoordinateFrame name="CFrame">
+    <X>38.0000</X><Y>5.8000</Y><Z>2.9500</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+  </CoordinateFrame>
+      <Vector3 name="size"><X>1.1</X><Y>1.1</Y><Z>0.8</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4286202916</Color3uint8>
+      <token name="Material">512</token>
+      <float name="Transparency">0</float>
+      <token name="TopSurface">0</token>
+      <token name="BottomSurface">0</token>
+      <token name="shape">1</token>
+    </Properties>
+    
+  </Item>
+<Item class="Part" referent="RBX833">
     <Properties>
       <string name="Name">RopeCoil_1</string>
       <bool name="Anchored">true</bool>
@@ -15129,7 +15045,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX838">
+<Item class="Part" referent="RBX834">
     <Properties>
       <string name="Name">RopeCoil_2</string>
       <bool name="Anchored">true</bool>
@@ -15150,7 +15066,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX839">
+<Item class="Part" referent="RBX835">
     <Properties>
       <string name="Name">RopeCoil_3</string>
       <bool name="Anchored">true</bool>
@@ -15171,7 +15087,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX840">
+<Item class="Part" referent="RBX836">
     <Properties>
       <string name="Name">RopeCoil_4</string>
       <bool name="Anchored">true</bool>
@@ -15192,7 +15108,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX841">
+<Item class="Part" referent="RBX837">
     <Properties>
       <string name="Name">RopeCoil_5</string>
       <bool name="Anchored">true</bool>
@@ -15213,7 +15129,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX842">
+<Item class="Part" referent="RBX838">
     <Properties>
       <string name="Name">ChestCrossRope</string>
       <bool name="Anchored">true</bool>
@@ -15234,7 +15150,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX843">
+<Item class="Part" referent="RBX839">
     <Properties>
       <string name="Name">ChestCrossRope</string>
       <bool name="Anchored">true</bool>
@@ -15255,7 +15171,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX844">
+<Item class="Part" referent="RBX840">
     <Properties>
       <string name="Name">ArmRope</string>
       <bool name="Anchored">true</bool>
@@ -15266,7 +15182,7 @@
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>0.9</Y><Z>0.9</Z></Vector3>
+      <Vector3 name="size"><X>0.24</X><Y>0.96</Y><Z>0.96</Z></Vector3>
       <Color3uint8 name="Color3uint8">4294110944</Color3uint8>
       <token name="Material">272</token>
       <float name="Transparency">0</float>
@@ -15276,7 +15192,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX845">
+<Item class="Part" referent="RBX841">
     <Properties>
       <string name="Name">ArmRope</string>
       <bool name="Anchored">true</bool>
@@ -15287,7 +15203,7 @@
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>0.9</Y><Z>0.9</Z></Vector3>
+      <Vector3 name="size"><X>0.24</X><Y>0.96</Y><Z>0.96</Z></Vector3>
       <Color3uint8 name="Color3uint8">4294110944</Color3uint8>
       <token name="Material">272</token>
       <float name="Transparency">0</float>
@@ -15297,7 +15213,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX846">
+<Item class="Part" referent="RBX842">
     <Properties>
       <string name="Name">ArmRope</string>
       <bool name="Anchored">true</bool>
@@ -15308,7 +15224,7 @@
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>0.9</Y><Z>0.9</Z></Vector3>
+      <Vector3 name="size"><X>0.24</X><Y>0.96</Y><Z>0.96</Z></Vector3>
       <Color3uint8 name="Color3uint8">4294110944</Color3uint8>
       <token name="Material">272</token>
       <float name="Transparency">0</float>
@@ -15318,7 +15234,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX847">
+<Item class="Part" referent="RBX843">
     <Properties>
       <string name="Name">ArmRope</string>
       <bool name="Anchored">true</bool>
@@ -15329,7 +15245,7 @@
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>0.9</Y><Z>0.9</Z></Vector3>
+      <Vector3 name="size"><X>0.24</X><Y>0.96</Y><Z>0.96</Z></Vector3>
       <Color3uint8 name="Color3uint8">4294110944</Color3uint8>
       <token name="Material">272</token>
       <float name="Transparency">0</float>
@@ -15340,22 +15256,22 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX876">
+<Item class="Model" referent="RBX864">
     <Properties><string name="Name">Dummy_4</string></Properties>
-    <Item class="Part" referent="RBX849">
+    <Item class="Part" referent="RBX852">
     <Properties>
       <string name="Name">Pedestal</string>
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>0.5500</Y><Z>13.0000</Z>
+    <X>38.0000</X><Y>0.6500</Y><Z>13.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>6.4</X><Y>1.1</Y><Z>6.4</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4283840032</Color3uint8>
-      <token name="Material">512</token>
+      <Vector3 name="size"><X>6.4</X><Y>1.3</Y><Z>6.4</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4282532940</Color3uint8>
+      <token name="Material">1536</token>
       <float name="Transparency">0</float>
       <token name="TopSurface">0</token>
       <token name="BottomSurface">0</token>
@@ -15363,99 +15279,57 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX850">
-    <Properties>
-      <string name="Name">PedestalTrim</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>1.2500</Y><Z>13.0000</Z>
-    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
-    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
-    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>4.8</X><Y>0.45</Y><Z>4.8</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4285548586</Color3uint8>
-      <token name="Material">528</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">1</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX851">
-    <Properties>
-      <string name="Name">Post</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>2.7000</Y><Z>13.0000</Z>
-    <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
-    <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
-    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>2.6</X><Y>0.95</Y><Z>0.95</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4283314204</Color3uint8>
-      <token name="Material">512</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX859">
+<Item class="Part" referent="RBX853">
     <Properties>
       <string name="Name">Torso</string>
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.2000</Y><Z>13.0000</Z>
-    <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
-    <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
+    <X>38.0000</X><Y>4.8000</Y><Z>13.0000</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>3.9</X><Y>2.35</Y><Z>2.35</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4284375666</Color3uint8>
+      <Vector3 name="size"><X>2.3</X><Y>7.2</Y><Z>3.2</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4283586146</Color3uint8>
       <token name="Material">816</token>
       <float name="Transparency">0</float>
       <token name="TopSurface">0</token>
       <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
+      <token name="shape">1</token>
     </Properties>
-    <Item class="BillboardGui" referent="RBX853">
+    <Item class="BillboardGui" referent="RBX846">
     <Properties>
       <string name="Name">SignBillboard</string>
       <bool name="AlwaysOnTop">false</bool>
       <float name="MaxDistance">32</float>
       <UDim2 name="Size"><XS>6.2</XS><XO>0</XO><YS>1.85</YS><YO>0</YO></UDim2>
-      <Vector3 name="StudsOffset"><X>0</X><Y>3.8</Y><Z>0</Z></Vector3>
+      <Vector3 name="StudsOffset"><X>0</X><Y>4.2</Y><Z>0</Z></Vector3>
     </Properties>
-    <Item class="Frame" referent="RBX854">
+    <Item class="Frame" referent="RBX847">
       <Properties>
         <string name="Name">Card</string>
         <Color3 name="BackgroundColor3"><R>0.08</R><G>0.07</G><B>0.12</B></Color3>
         <float name="BackgroundTransparency">0.28</float>
         <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       </Properties>
-      <Item class="UICorner" referent="RBX855">
+      <Item class="UICorner" referent="RBX848">
         <Properties><UDim name="CornerRadius"><S>0</S><O>8</O></UDim></Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX856">
+      <Item class="TextLabel" referent="RBX849">
         <Properties>
           <string name="Name">Title</string>
           <float name="BackgroundTransparency">1</float>
           <UDim2 name="Position"><XS>0.04</XS><XO>0</XO><YS>0.06</YS><YO>0</YO></UDim2>
           <UDim2 name="Size"><XS>0.92</XS><XO>0</XO><YS>0.50</YS><YO>0</YO></UDim2>
-          <string name="Text">เสาหินลงอักขระ (ขั้น 4)</string>
-          <Color3 name="TextColor3"><R>0.510</R><G>0.686</G><B>1.000</B></Color3>
+          <string name="Text">ศิลาอักขระ (ขั้น 4)</string>
+          <Color3 name="TextColor3"><R>1.000</R><G>0.831</G><B>0.306</B></Color3>
           <float name="TextStrokeTransparency">0.35</float>
           <bool name="TextScaled">true</bool>
           <token name="Font">4</token>
         </Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX852">
+      <Item class="TextLabel" referent="RBX845">
         <Properties>
           <string name="Name">Sub</string>
           <float name="BackgroundTransparency">1</float>
@@ -15469,121 +15343,226 @@
         </Properties>
       </Item>
     </Item>
-  </Item><Item class="ProximityPrompt" referent="RBX857">
+  </Item><Item class="ProximityPrompt" referent="RBX850">
     <Properties>
       <string name="Name">AutoTrainDummyPrompt_4</string>
       <string name="ActionText">ออโต้ฟันหุ่นนี้ (กดซ้ำเพื่อหยุด)</string>
-      <string name="ObjectText">เสาหินลงอักขระ (ขั้น 4)</string>
+      <string name="ObjectText">ศิลาอักขระ (ขั้น 4)</string>
       <float name="MaxActivationDistance">14</float>
       <float name="HoldDuration">0</float>
       <bool name="RequiresLineOfSight">false</bool>
     </Properties>
-  </Item><Item class="PointLight" referent="RBX858">
+  </Item><Item class="PointLight" referent="RBX851">
     <Properties>
       <string name="Name">PointLight</string>
-      <Color3 name="Color"><R>0.510</R><G>0.686</G><B>1.000</B></Color3>
-      <float name="Brightness">1.8</float>
-      <float name="Range">16</float>
+      <Color3 name="Color"><R>1.000</R><G>0.831</G><B>0.306</B></Color3>
+      <float name="Brightness">2.0</float>
+      <float name="Range">18</float>
     </Properties>
   </Item>
   </Item>
-<Item class="Part" referent="RBX860">
+<Item class="Part" referent="RBX854">
     <Properties>
-      <string name="Name">Arms</string>
+      <string name="Name">SteleTop</string>
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>13.0000</Z>
-    <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
+    <X>38.0000</X><Y>8.8500</Y><Z>13.0000</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
-    <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>5.4</X><Y>0.72</Y><Z>0.72</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4285284902</Color3uint8>
-      <token name="Material">512</token>
+      <Vector3 name="size"><X>1.85</X><Y>1.2</Y><Z>2.5</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4283586146</Color3uint8>
+      <token name="Material">816</token>
       <float name="Transparency">0</float>
       <token name="TopSurface">0</token>
       <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
+      <token name="shape">1</token>
+    </Properties>
+    
+  </Item>
+<Item class="Part" referent="RBX855">
+    <Properties>
+      <string name="Name">RuneGlyph_1</string>
+      <bool name="Anchored">true</bool>
+      <bool name="CanCollide">true</bool>
+      <CoordinateFrame name="CFrame">
+    <X>36.8200</X><Y>2.8000</Y><Z>13.0000</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+  </CoordinateFrame>
+      <Vector3 name="size"><X>0.12</X><Y>0.65</Y><Z>1.25</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4294956104</Color3uint8>
+      <token name="Material">288</token>
+      <float name="Transparency">0</float>
+      <token name="TopSurface">0</token>
+      <token name="BottomSurface">0</token>
+      <token name="shape">1</token>
+    </Properties>
+    
+  </Item>
+<Item class="Part" referent="RBX856">
+    <Properties>
+      <string name="Name">RuneGlyphBack_1</string>
+      <bool name="Anchored">true</bool>
+      <bool name="CanCollide">true</bool>
+      <CoordinateFrame name="CFrame">
+    <X>39.1800</X><Y>2.8000</Y><Z>13.0000</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+  </CoordinateFrame>
+      <Vector3 name="size"><X>0.12</X><Y>0.65</Y><Z>1.25</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4294956104</Color3uint8>
+      <token name="Material">288</token>
+      <float name="Transparency">0</float>
+      <token name="TopSurface">0</token>
+      <token name="BottomSurface">0</token>
+      <token name="shape">1</token>
+    </Properties>
+    
+  </Item>
+<Item class="Part" referent="RBX857">
+    <Properties>
+      <string name="Name">RuneGlyph_2</string>
+      <bool name="Anchored">true</bool>
+      <bool name="CanCollide">true</bool>
+      <CoordinateFrame name="CFrame">
+    <X>36.8200</X><Y>4.2500</Y><Z>13.0000</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+  </CoordinateFrame>
+      <Vector3 name="size"><X>0.12</X><Y>0.65</Y><Z>1.13</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4294956104</Color3uint8>
+      <token name="Material">288</token>
+      <float name="Transparency">0</float>
+      <token name="TopSurface">0</token>
+      <token name="BottomSurface">0</token>
+      <token name="shape">1</token>
+    </Properties>
+    
+  </Item>
+<Item class="Part" referent="RBX858">
+    <Properties>
+      <string name="Name">RuneGlyphBack_2</string>
+      <bool name="Anchored">true</bool>
+      <bool name="CanCollide">true</bool>
+      <CoordinateFrame name="CFrame">
+    <X>39.1800</X><Y>4.2500</Y><Z>13.0000</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+  </CoordinateFrame>
+      <Vector3 name="size"><X>0.12</X><Y>0.65</Y><Z>1.13</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4294956104</Color3uint8>
+      <token name="Material">288</token>
+      <float name="Transparency">0</float>
+      <token name="TopSurface">0</token>
+      <token name="BottomSurface">0</token>
+      <token name="shape">1</token>
+    </Properties>
+    
+  </Item>
+<Item class="Part" referent="RBX859">
+    <Properties>
+      <string name="Name">RuneGlyph_3</string>
+      <bool name="Anchored">true</bool>
+      <bool name="CanCollide">true</bool>
+      <CoordinateFrame name="CFrame">
+    <X>36.8200</X><Y>5.7000</Y><Z>13.0000</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+  </CoordinateFrame>
+      <Vector3 name="size"><X>0.12</X><Y>0.65</Y><Z>1.01</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4294956104</Color3uint8>
+      <token name="Material">288</token>
+      <float name="Transparency">0</float>
+      <token name="TopSurface">0</token>
+      <token name="BottomSurface">0</token>
+      <token name="shape">1</token>
+    </Properties>
+    
+  </Item>
+<Item class="Part" referent="RBX860">
+    <Properties>
+      <string name="Name">RuneGlyphBack_3</string>
+      <bool name="Anchored">true</bool>
+      <bool name="CanCollide">true</bool>
+      <CoordinateFrame name="CFrame">
+    <X>39.1800</X><Y>5.7000</Y><Z>13.0000</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+  </CoordinateFrame>
+      <Vector3 name="size"><X>0.12</X><Y>0.65</Y><Z>1.01</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4294956104</Color3uint8>
+      <token name="Material">288</token>
+      <float name="Transparency">0</float>
+      <token name="TopSurface">0</token>
+      <token name="BottomSurface">0</token>
+      <token name="shape">1</token>
     </Properties>
     
   </Item>
 <Item class="Part" referent="RBX861">
     <Properties>
-      <string name="Name">NeckRope</string>
+      <string name="Name">RuneGlyph_4</string>
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>7.2500</Y><Z>13.0000</Z>
-    <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
-    <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
+    <X>36.8200</X><Y>7.1500</Y><Z>13.0000</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>0.38</X><Y>1.55</Y><Z>1.55</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4286429695</Color3uint8>
+      <Vector3 name="size"><X>0.12</X><Y>0.65</Y><Z>0.89</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4294956104</Color3uint8>
       <token name="Material">288</token>
       <float name="Transparency">0</float>
       <token name="TopSurface">0</token>
       <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
+      <token name="shape">1</token>
     </Properties>
     
   </Item>
 <Item class="Part" referent="RBX862">
     <Properties>
-      <string name="Name">Head</string>
+      <string name="Name">RuneGlyphBack_4</string>
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>8.2000</Y><Z>13.0000</Z>
+    <X>39.1800</X><Y>7.1500</Y><Z>13.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>1.8</X><Y>1.8</Y><Z>1.8</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4284375666</Color3uint8>
-      <token name="Material">816</token>
+      <Vector3 name="size"><X>0.12</X><Y>0.65</Y><Z>0.89</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4294956104</Color3uint8>
+      <token name="Material">288</token>
       <float name="Transparency">0</float>
       <token name="TopSurface">0</token>
       <token name="BottomSurface">0</token>
-      <token name="shape">0</token>
+      <token name="shape">1</token>
     </Properties>
     
   </Item>
 <Item class="Part" referent="RBX863">
     <Properties>
-      <string name="Name">Headband</string>
+      <string name="Name">SteleCrown</string>
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>8.5500</Y><Z>13.0000</Z>
-    <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
-    <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
-    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>0.35</X><Y>1.92</Y><Z>1.92</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4287416575</Color3uint8>
-      <token name="Material">288</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX864">
-    <Properties>
-      <string name="Name">HeadTopknot</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>9.2500</Y><Z>13.0000</Z>
+    <X>38.0000</X><Y>9.7000</Y><Z>13.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>0.75</X><Y>0.75</Y><Z>0.75</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4286429695</Color3uint8>
+      <Vector3 name="size"><X>0.9</X><Y>0.9</Y><Z>0.9</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4294958168</Color3uint8>
       <token name="Material">288</token>
       <float name="Transparency">0</float>
       <token name="TopSurface">0</token>
@@ -15592,254 +15571,23 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX865">
-    <Properties>
-      <string name="Name">RopeCoil_1</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>3.7000</Y><Z>13.0000</Z>
-    <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
-    <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
-    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>2.52</Y><Z>2.52</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4286429695</Color3uint8>
-      <token name="Material">288</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
-    </Properties>
-    
   </Item>
-<Item class="Part" referent="RBX866">
-    <Properties>
-      <string name="Name">RopeCoil_2</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>4.4500</Y><Z>13.0000</Z>
-    <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
-    <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
-    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>2.52</Y><Z>2.52</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4286429695</Color3uint8>
-      <token name="Material">288</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX867">
-    <Properties>
-      <string name="Name">RopeCoil_3</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.2000</Y><Z>13.0000</Z>
-    <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
-    <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
-    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>2.52</Y><Z>2.52</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4286429695</Color3uint8>
-      <token name="Material">288</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX868">
-    <Properties>
-      <string name="Name">RopeCoil_4</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.9500</Y><Z>13.0000</Z>
-    <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
-    <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
-    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>2.52</Y><Z>2.52</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4286429695</Color3uint8>
-      <token name="Material">288</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX869">
-    <Properties>
-      <string name="Name">RopeCoil_5</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>6.7000</Y><Z>13.0000</Z>
-    <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
-    <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
-    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>2.52</Y><Z>2.52</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4286429695</Color3uint8>
-      <token name="Material">288</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX870">
-    <Properties>
-      <string name="Name">ChestCrossRope</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.3000</Y><Z>13.0000</Z>
-    <R00>1.000000</R00><R01>-0.000000</R01><R02>0.000000</R02>
-    <R10>0.000000</R10><R11>0.743145</R11><R12>0.669131</R12>
-    <R20>-0.000000</R20><R21>-0.669131</R21><R22>0.743145</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>2.58</X><Y>0.22</Y><Z>3.6</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4286429695</Color3uint8>
-      <token name="Material">288</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">1</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX871">
-    <Properties>
-      <string name="Name">ChestCrossRope</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.3000</Y><Z>13.0000</Z>
-    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
-    <R10>0.000000</R10><R11>0.743145</R11><R12>-0.669131</R12>
-    <R20>0.000000</R20><R21>0.669131</R21><R22>0.743145</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>2.58</X><Y>0.22</Y><Z>3.6</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4286429695</Color3uint8>
-      <token name="Material">288</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">1</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX872">
-    <Properties>
-      <string name="Name">ArmRope</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>11.0000</Z>
-    <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
-    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
-    <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>0.9</Y><Z>0.9</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4286429695</Color3uint8>
-      <token name="Material">288</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX873">
-    <Properties>
-      <string name="Name">ArmRope</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>11.5000</Z>
-    <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
-    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
-    <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>0.9</Y><Z>0.9</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4286429695</Color3uint8>
-      <token name="Material">288</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX874">
-    <Properties>
-      <string name="Name">ArmRope</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>14.5000</Z>
-    <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
-    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
-    <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>0.9</Y><Z>0.9</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4286429695</Color3uint8>
-      <token name="Material">288</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX875">
-    <Properties>
-      <string name="Name">ArmRope</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>15.0000</Z>
-    <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
-    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
-    <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>0.9</Y><Z>0.9</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4286429695</Color3uint8>
-      <token name="Material">288</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
-    </Properties>
-    
-  </Item>
-  </Item>
-<Item class="Model" referent="RBX904">
+<Item class="Model" referent="RBX884">
     <Properties><string name="Name">Dummy_5</string></Properties>
-    <Item class="Part" referent="RBX877">
+    <Item class="Part" referent="RBX872">
     <Properties>
       <string name="Name">Pedestal</string>
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>0.5500</Y><Z>26.0000</Z>
+    <X>38.0000</X><Y>0.6500</Y><Z>26.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>6.4</X><Y>1.1</Y><Z>6.4</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4283840032</Color3uint8>
-      <token name="Material">512</token>
+      <Vector3 name="size"><X>6.4</X><Y>1.3</Y><Z>6.4</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4282532940</Color3uint8>
+      <token name="Material">1536</token>
       <float name="Transparency">0</float>
       <token name="TopSurface">0</token>
       <token name="BottomSurface">0</token>
@@ -15847,99 +15595,57 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX878">
-    <Properties>
-      <string name="Name">PedestalTrim</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>1.2500</Y><Z>26.0000</Z>
-    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
-    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
-    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>4.8</X><Y>0.45</Y><Z>4.8</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4285548586</Color3uint8>
-      <token name="Material">528</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">1</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX879">
-    <Properties>
-      <string name="Name">Post</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>2.7000</Y><Z>26.0000</Z>
-    <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
-    <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
-    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>2.6</X><Y>0.95</Y><Z>0.95</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4283314204</Color3uint8>
-      <token name="Material">512</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX887">
+<Item class="Part" referent="RBX873">
     <Properties>
       <string name="Name">Torso</string>
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.2000</Y><Z>26.0000</Z>
-    <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
-    <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
+    <X>38.0000</X><Y>4.8000</Y><Z>26.0000</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>3.9</X><Y>2.35</Y><Z>2.35</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4293177904</Color3uint8>
+      <Vector3 name="size"><X>2.3</X><Y>7.2</Y><Z>3.2</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4292125230</Color3uint8>
       <token name="Material">1088</token>
       <float name="Transparency">0</float>
       <token name="TopSurface">0</token>
       <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
+      <token name="shape">1</token>
     </Properties>
-    <Item class="BillboardGui" referent="RBX881">
+    <Item class="BillboardGui" referent="RBX866">
     <Properties>
       <string name="Name">SignBillboard</string>
       <bool name="AlwaysOnTop">false</bool>
       <float name="MaxDistance">32</float>
       <UDim2 name="Size"><XS>6.2</XS><XO>0</XO><YS>1.85</YS><YO>0</YO></UDim2>
-      <Vector3 name="StudsOffset"><X>0</X><Y>3.8</Y><Z>0</Z></Vector3>
+      <Vector3 name="StudsOffset"><X>0</X><Y>4.2</Y><Z>0</Z></Vector3>
     </Properties>
-    <Item class="Frame" referent="RBX882">
+    <Item class="Frame" referent="RBX867">
       <Properties>
         <string name="Name">Card</string>
         <Color3 name="BackgroundColor3"><R>0.08</R><G>0.07</G><B>0.12</B></Color3>
         <float name="BackgroundTransparency">0.28</float>
         <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       </Properties>
-      <Item class="UICorner" referent="RBX883">
+      <Item class="UICorner" referent="RBX868">
         <Properties><UDim name="CornerRadius"><S>0</S><O>8</O></UDim></Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX884">
+      <Item class="TextLabel" referent="RBX869">
         <Properties>
           <string name="Name">Title</string>
           <float name="BackgroundTransparency">1</float>
           <UDim2 name="Position"><XS>0.04</XS><XO>0</XO><YS>0.06</YS><YO>0</YO></UDim2>
           <UDim2 name="Size"><XS>0.92</XS><XO>0</XO><YS>0.50</YS><YO>0</YO></UDim2>
-          <string name="Text">หุ่นศิลาทองคำ / เหล็กไหล (ขั้น 5)</string>
+          <string name="Text">ศิลาทองคำ / เหล็กไหล (ขั้น 5)</string>
           <Color3 name="TextColor3"><R>1.000</R><G>0.843</G><B>0.275</B></Color3>
           <float name="TextStrokeTransparency">0.35</float>
           <bool name="TextScaled">true</bool>
           <token name="Font">4</token>
         </Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX880">
+      <Item class="TextLabel" referent="RBX865">
         <Properties>
           <string name="Name">Sub</string>
           <float name="BackgroundTransparency">1</float>
@@ -15953,247 +15659,58 @@
         </Properties>
       </Item>
     </Item>
-  </Item><Item class="ProximityPrompt" referent="RBX885">
+  </Item><Item class="ProximityPrompt" referent="RBX870">
     <Properties>
       <string name="Name">AutoTrainDummyPrompt_5</string>
       <string name="ActionText">ออโต้ฟันหุ่นนี้ (กดซ้ำเพื่อหยุด)</string>
-      <string name="ObjectText">หุ่นศิลาทองคำ / เหล็กไหล (ขั้น 5)</string>
+      <string name="ObjectText">ศิลาทองคำ / เหล็กไหล (ขั้น 5)</string>
       <float name="MaxActivationDistance">14</float>
       <float name="HoldDuration">0</float>
       <bool name="RequiresLineOfSight">false</bool>
     </Properties>
-  </Item><Item class="PointLight" referent="RBX886">
+  </Item><Item class="PointLight" referent="RBX871">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>1.000</R><G>0.843</G><B>0.275</B></Color3>
-      <float name="Brightness">1.8</float>
-      <float name="Range">16</float>
+      <float name="Brightness">2.0</float>
+      <float name="Range">18</float>
     </Properties>
   </Item>
   </Item>
-<Item class="Part" referent="RBX888">
+<Item class="Part" referent="RBX874">
     <Properties>
-      <string name="Name">Arms</string>
+      <string name="Name">SteleTop</string>
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>26.0000</Z>
-    <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
-    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
-    <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>5.4</X><Y>0.72</Y><Z>0.72</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4285284902</Color3uint8>
-      <token name="Material">512</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX889">
-    <Properties>
-      <string name="Name">NeckRope</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>7.2500</Y><Z>26.0000</Z>
-    <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
-    <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
-    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>0.38</X><Y>1.55</Y><Z>1.55</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4294960223</Color3uint8>
-      <token name="Material">288</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX890">
-    <Properties>
-      <string name="Name">Head</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>8.2000</Y><Z>26.0000</Z>
+    <X>38.0000</X><Y>8.8500</Y><Z>26.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>1.8</X><Y>1.8</Y><Z>1.8</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4293177904</Color3uint8>
+      <Vector3 name="size"><X>1.85</X><Y>1.2</Y><Z>2.5</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4292125230</Color3uint8>
       <token name="Material">1088</token>
       <float name="Transparency">0</float>
       <token name="TopSurface">0</token>
       <token name="BottomSurface">0</token>
-      <token name="shape">0</token>
+      <token name="shape">1</token>
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX891">
+<Item class="Part" referent="RBX875">
     <Properties>
-      <string name="Name">Headband</string>
+      <string name="Name">RuneGlyph_1</string>
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>8.5500</Y><Z>26.0000</Z>
-    <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
-    <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
-    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>0.35</X><Y>1.92</Y><Z>1.92</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4294928685</Color3uint8>
-      <token name="Material">288</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX892">
-    <Properties>
-      <string name="Name">HeadTopknot</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>9.2500</Y><Z>26.0000</Z>
+    <X>36.8200</X><Y>2.8000</Y><Z>26.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>0.75</X><Y>0.75</Y><Z>0.75</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4294960223</Color3uint8>
-      <token name="Material">288</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">0</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX893">
-    <Properties>
-      <string name="Name">RopeCoil_1</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>3.7000</Y><Z>26.0000</Z>
-    <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
-    <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
-    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>2.52</Y><Z>2.52</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4294960223</Color3uint8>
-      <token name="Material">288</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX894">
-    <Properties>
-      <string name="Name">RopeCoil_2</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>4.4500</Y><Z>26.0000</Z>
-    <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
-    <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
-    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>2.52</Y><Z>2.52</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4294960223</Color3uint8>
-      <token name="Material">288</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX895">
-    <Properties>
-      <string name="Name">RopeCoil_3</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.2000</Y><Z>26.0000</Z>
-    <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
-    <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
-    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>2.52</Y><Z>2.52</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4294960223</Color3uint8>
-      <token name="Material">288</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX896">
-    <Properties>
-      <string name="Name">RopeCoil_4</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.9500</Y><Z>26.0000</Z>
-    <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
-    <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
-    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>2.52</Y><Z>2.52</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4294960223</Color3uint8>
-      <token name="Material">288</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX897">
-    <Properties>
-      <string name="Name">RopeCoil_5</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>6.7000</Y><Z>26.0000</Z>
-    <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
-    <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
-    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>2.52</Y><Z>2.52</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4294960223</Color3uint8>
-      <token name="Material">288</token>
-      <float name="Transparency">0</float>
-      <token name="TopSurface">0</token>
-      <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
-    </Properties>
-    
-  </Item>
-<Item class="Part" referent="RBX898">
-    <Properties>
-      <string name="Name">ChestCrossRope</string>
-      <bool name="Anchored">true</bool>
-      <bool name="CanCollide">true</bool>
-      <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.3000</Y><Z>26.0000</Z>
-    <R00>1.000000</R00><R01>-0.000000</R01><R02>0.000000</R02>
-    <R10>0.000000</R10><R11>0.743145</R11><R12>0.669131</R12>
-    <R20>-0.000000</R20><R21>-0.669131</R21><R22>0.743145</R22>
-  </CoordinateFrame>
-      <Vector3 name="size"><X>2.58</X><Y>0.22</Y><Z>3.6</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4294960223</Color3uint8>
+      <Vector3 name="size"><X>0.12</X><Y>0.65</Y><Z>1.25</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4294961257</Color3uint8>
       <token name="Material">288</token>
       <float name="Transparency">0</float>
       <token name="TopSurface">0</token>
@@ -16202,19 +15719,19 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX899">
+<Item class="Part" referent="RBX876">
     <Properties>
-      <string name="Name">ChestCrossRope</string>
+      <string name="Name">RuneGlyphBack_1</string>
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.3000</Y><Z>26.0000</Z>
+    <X>39.1800</X><Y>2.8000</Y><Z>26.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
-    <R10>0.000000</R10><R11>0.743145</R11><R12>-0.669131</R12>
-    <R20>0.000000</R20><R21>0.669131</R21><R22>0.743145</R22>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>2.58</X><Y>0.22</Y><Z>3.6</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4294960223</Color3uint8>
+      <Vector3 name="size"><X>0.12</X><Y>0.65</Y><Z>1.25</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4294961257</Color3uint8>
       <token name="Material">288</token>
       <float name="Transparency">0</float>
       <token name="TopSurface">0</token>
@@ -16223,95 +15740,158 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX900">
+<Item class="Part" referent="RBX877">
     <Properties>
-      <string name="Name">ArmRope</string>
+      <string name="Name">RuneGlyph_2</string>
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>24.0000</Z>
-    <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
+    <X>36.8200</X><Y>4.2500</Y><Z>26.0000</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
-    <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>0.9</Y><Z>0.9</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4294960223</Color3uint8>
+      <Vector3 name="size"><X>0.12</X><Y>0.65</Y><Z>1.13</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4294961257</Color3uint8>
       <token name="Material">288</token>
       <float name="Transparency">0</float>
       <token name="TopSurface">0</token>
       <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
+      <token name="shape">1</token>
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX901">
+<Item class="Part" referent="RBX878">
     <Properties>
-      <string name="Name">ArmRope</string>
+      <string name="Name">RuneGlyphBack_2</string>
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>24.5000</Z>
-    <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
+    <X>39.1800</X><Y>4.2500</Y><Z>26.0000</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
-    <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>0.9</Y><Z>0.9</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4294960223</Color3uint8>
+      <Vector3 name="size"><X>0.12</X><Y>0.65</Y><Z>1.13</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4294961257</Color3uint8>
       <token name="Material">288</token>
       <float name="Transparency">0</float>
       <token name="TopSurface">0</token>
       <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
+      <token name="shape">1</token>
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX902">
+<Item class="Part" referent="RBX879">
     <Properties>
-      <string name="Name">ArmRope</string>
+      <string name="Name">RuneGlyph_3</string>
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>27.5000</Z>
-    <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
+    <X>36.8200</X><Y>5.7000</Y><Z>26.0000</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
-    <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>0.9</Y><Z>0.9</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4294960223</Color3uint8>
+      <Vector3 name="size"><X>0.12</X><Y>0.65</Y><Z>1.01</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4294961257</Color3uint8>
       <token name="Material">288</token>
       <float name="Transparency">0</float>
       <token name="TopSurface">0</token>
       <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
+      <token name="shape">1</token>
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX903">
+<Item class="Part" referent="RBX880">
     <Properties>
-      <string name="Name">ArmRope</string>
+      <string name="Name">RuneGlyphBack_3</string>
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>28.0000</Z>
-    <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
+    <X>39.1800</X><Y>5.7000</Y><Z>26.0000</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
-    <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
   </CoordinateFrame>
-      <Vector3 name="size"><X>0.24</X><Y>0.9</Y><Z>0.9</Z></Vector3>
-      <Color3uint8 name="Color3uint8">4294960223</Color3uint8>
+      <Vector3 name="size"><X>0.12</X><Y>0.65</Y><Z>1.01</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4294961257</Color3uint8>
       <token name="Material">288</token>
       <float name="Transparency">0</float>
       <token name="TopSurface">0</token>
       <token name="BottomSurface">0</token>
-      <token name="shape">2</token>
+      <token name="shape">1</token>
+    </Properties>
+    
+  </Item>
+<Item class="Part" referent="RBX881">
+    <Properties>
+      <string name="Name">RuneGlyph_4</string>
+      <bool name="Anchored">true</bool>
+      <bool name="CanCollide">true</bool>
+      <CoordinateFrame name="CFrame">
+    <X>36.8200</X><Y>7.1500</Y><Z>26.0000</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+  </CoordinateFrame>
+      <Vector3 name="size"><X>0.12</X><Y>0.65</Y><Z>0.89</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4294961257</Color3uint8>
+      <token name="Material">288</token>
+      <float name="Transparency">0</float>
+      <token name="TopSurface">0</token>
+      <token name="BottomSurface">0</token>
+      <token name="shape">1</token>
+    </Properties>
+    
+  </Item>
+<Item class="Part" referent="RBX882">
+    <Properties>
+      <string name="Name">RuneGlyphBack_4</string>
+      <bool name="Anchored">true</bool>
+      <bool name="CanCollide">true</bool>
+      <CoordinateFrame name="CFrame">
+    <X>39.1800</X><Y>7.1500</Y><Z>26.0000</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+  </CoordinateFrame>
+      <Vector3 name="size"><X>0.12</X><Y>0.65</Y><Z>0.89</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4294961257</Color3uint8>
+      <token name="Material">288</token>
+      <float name="Transparency">0</float>
+      <token name="TopSurface">0</token>
+      <token name="BottomSurface">0</token>
+      <token name="shape">1</token>
+    </Properties>
+    
+  </Item>
+<Item class="Part" referent="RBX883">
+    <Properties>
+      <string name="Name">SteleCrown</string>
+      <bool name="Anchored">true</bool>
+      <bool name="CanCollide">true</bool>
+      <CoordinateFrame name="CFrame">
+    <X>38.0000</X><Y>9.7000</Y><Z>26.0000</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+  </CoordinateFrame>
+      <Vector3 name="size"><X>0.9</X><Y>0.9</Y><Z>0.9</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4294931245</Color3uint8>
+      <token name="Material">288</token>
+      <float name="Transparency">0</float>
+      <token name="TopSurface">0</token>
+      <token name="BottomSurface">0</token>
+      <token name="shape">0</token>
     </Properties>
     
   </Item>
   </Item>
   </Item>
-    <Item class="Folder" referent="RBX1028">
+    <Item class="Folder" referent="RBX1008">
     <Properties><string name="Name">MonsterZones</string></Properties>
-    <Item class="Part" referent="RBX906">
+    <Item class="Part" referent="RBX886">
     <Properties>
       <string name="Name">Zone1_Ground</string>
       <bool name="Anchored">true</bool>
@@ -16332,9 +15912,9 @@
     </Properties>
     
   </Item>
-<Item class="Model" referent="RBX916">
+<Item class="Model" referent="RBX896">
     <Properties><string name="Name">ReturnHub_Zone1</string></Properties>
-    <Item class="Part" referent="RBX907">
+    <Item class="Part" referent="RBX887">
     <Properties>
       <string name="Name">Base</string>
       <bool name="Anchored">true</bool>
@@ -16355,7 +15935,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX915">
+<Item class="Part" referent="RBX895">
     <Properties>
       <string name="Name">ReturnCore</string>
       <bool name="Anchored">true</bool>
@@ -16374,14 +15954,14 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="PointLight" referent="RBX908">
+    <Item class="PointLight" referent="RBX888">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>1.000</R><G>0.831</G><B>0.373</B></Color3>
       <float name="Brightness">2.0</float>
       <float name="Range">24</float>
     </Properties>
-  </Item><Item class="ProximityPrompt" referent="RBX909">
+  </Item><Item class="ProximityPrompt" referent="RBX889">
     <Properties>
       <string name="Name">ReturnHubPrompt</string>
       <string name="ActionText">วาร์ปกลับลานกลางหมู่บ้าน</string>
@@ -16390,7 +15970,7 @@
       <float name="HoldDuration">0</float>
       <bool name="RequiresLineOfSight">false</bool>
     </Properties>
-  </Item><Item class="BillboardGui" referent="RBX911">
+  </Item><Item class="BillboardGui" referent="RBX891">
     <Properties>
       <string name="Name">SignBillboard</string>
       <bool name="AlwaysOnTop">false</bool>
@@ -16398,17 +15978,17 @@
       <UDim2 name="Size"><XS>9.0</XS><XO>0</XO><YS>2.5</YS><YO>0</YO></UDim2>
       <Vector3 name="StudsOffset"><X>0</X><Y>4.6</Y><Z>0</Z></Vector3>
     </Properties>
-    <Item class="Frame" referent="RBX912">
+    <Item class="Frame" referent="RBX892">
       <Properties>
         <string name="Name">Card</string>
         <Color3 name="BackgroundColor3"><R>0.08</R><G>0.07</G><B>0.12</B></Color3>
         <float name="BackgroundTransparency">0.28</float>
         <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       </Properties>
-      <Item class="UICorner" referent="RBX913">
+      <Item class="UICorner" referent="RBX893">
         <Properties><UDim name="CornerRadius"><S>0</S><O>8</O></UDim></Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX914">
+      <Item class="TextLabel" referent="RBX894">
         <Properties>
           <string name="Name">Title</string>
           <float name="BackgroundTransparency">1</float>
@@ -16421,7 +16001,7 @@
           <token name="Font">4</token>
         </Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX910">
+      <Item class="TextLabel" referent="RBX890">
         <Properties>
           <string name="Name">Sub</string>
           <float name="BackgroundTransparency">1</float>
@@ -16438,9 +16018,9 @@
   </Item>
   </Item>
   </Item>
-<Item class="Model" referent="RBX919">
+<Item class="Model" referent="RBX899">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX917">
+    <Item class="Part" referent="RBX897">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -16460,7 +16040,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX918">
+  </Item><Item class="Part" referent="RBX898">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -16482,9 +16062,9 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX922">
+<Item class="Model" referent="RBX902">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX920">
+    <Item class="Part" referent="RBX900">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -16504,7 +16084,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX921">
+  </Item><Item class="Part" referent="RBX901">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -16526,9 +16106,9 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX925">
+<Item class="Model" referent="RBX905">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX923">
+    <Item class="Part" referent="RBX903">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -16548,7 +16128,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX924">
+  </Item><Item class="Part" referent="RBX904">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -16570,9 +16150,9 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX928">
+<Item class="Model" referent="RBX908">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX926">
+    <Item class="Part" referent="RBX906">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -16592,7 +16172,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX927">
+  </Item><Item class="Part" referent="RBX907">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -16614,9 +16194,9 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX931">
+<Item class="Model" referent="RBX911">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX929">
+    <Item class="Part" referent="RBX909">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -16636,7 +16216,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX930">
+  </Item><Item class="Part" referent="RBX910">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -16658,9 +16238,9 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX934">
+<Item class="Model" referent="RBX914">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX932">
+    <Item class="Part" referent="RBX912">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -16680,7 +16260,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX933">
+  </Item><Item class="Part" referent="RBX913">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -16702,7 +16282,7 @@
     
   </Item>
   </Item>
-<Item class="Part" referent="RBX935">
+<Item class="Part" referent="RBX915">
     <Properties>
       <string name="Name">Zone2_Ground</string>
       <bool name="Anchored">true</bool>
@@ -16723,9 +16303,9 @@
     </Properties>
     
   </Item>
-<Item class="Model" referent="RBX945">
+<Item class="Model" referent="RBX925">
     <Properties><string name="Name">ReturnHub_Zone2</string></Properties>
-    <Item class="Part" referent="RBX936">
+    <Item class="Part" referent="RBX916">
     <Properties>
       <string name="Name">Base</string>
       <bool name="Anchored">true</bool>
@@ -16746,7 +16326,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX944">
+<Item class="Part" referent="RBX924">
     <Properties>
       <string name="Name">ReturnCore</string>
       <bool name="Anchored">true</bool>
@@ -16765,14 +16345,14 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="PointLight" referent="RBX937">
+    <Item class="PointLight" referent="RBX917">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>1.000</R><G>0.831</G><B>0.373</B></Color3>
       <float name="Brightness">2.0</float>
       <float name="Range">24</float>
     </Properties>
-  </Item><Item class="ProximityPrompt" referent="RBX938">
+  </Item><Item class="ProximityPrompt" referent="RBX918">
     <Properties>
       <string name="Name">ReturnHubPrompt</string>
       <string name="ActionText">วาร์ปกลับลานกลางหมู่บ้าน</string>
@@ -16781,7 +16361,7 @@
       <float name="HoldDuration">0</float>
       <bool name="RequiresLineOfSight">false</bool>
     </Properties>
-  </Item><Item class="BillboardGui" referent="RBX940">
+  </Item><Item class="BillboardGui" referent="RBX920">
     <Properties>
       <string name="Name">SignBillboard</string>
       <bool name="AlwaysOnTop">false</bool>
@@ -16789,17 +16369,17 @@
       <UDim2 name="Size"><XS>9.0</XS><XO>0</XO><YS>2.5</YS><YO>0</YO></UDim2>
       <Vector3 name="StudsOffset"><X>0</X><Y>4.6</Y><Z>0</Z></Vector3>
     </Properties>
-    <Item class="Frame" referent="RBX941">
+    <Item class="Frame" referent="RBX921">
       <Properties>
         <string name="Name">Card</string>
         <Color3 name="BackgroundColor3"><R>0.08</R><G>0.07</G><B>0.12</B></Color3>
         <float name="BackgroundTransparency">0.28</float>
         <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       </Properties>
-      <Item class="UICorner" referent="RBX942">
+      <Item class="UICorner" referent="RBX922">
         <Properties><UDim name="CornerRadius"><S>0</S><O>8</O></UDim></Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX943">
+      <Item class="TextLabel" referent="RBX923">
         <Properties>
           <string name="Name">Title</string>
           <float name="BackgroundTransparency">1</float>
@@ -16812,7 +16392,7 @@
           <token name="Font">4</token>
         </Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX939">
+      <Item class="TextLabel" referent="RBX919">
         <Properties>
           <string name="Name">Sub</string>
           <float name="BackgroundTransparency">1</float>
@@ -16829,7 +16409,7 @@
   </Item>
   </Item>
   </Item>
-<Item class="Part" referent="RBX946">
+<Item class="Part" referent="RBX926">
     <Properties>
       <string name="Name">OldChediBase</string>
       <bool name="Anchored">true</bool>
@@ -16850,7 +16430,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX947">
+<Item class="Part" referent="RBX927">
     <Properties>
       <string name="Name">OldChediTop</string>
       <bool name="Anchored">true</bool>
@@ -16871,9 +16451,9 @@
     </Properties>
     
   </Item>
-<Item class="Model" referent="RBX950">
+<Item class="Model" referent="RBX930">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX948">
+    <Item class="Part" referent="RBX928">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -16893,7 +16473,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX949">
+  </Item><Item class="Part" referent="RBX929">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -16915,9 +16495,9 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX953">
+<Item class="Model" referent="RBX933">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX951">
+    <Item class="Part" referent="RBX931">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -16937,7 +16517,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX952">
+  </Item><Item class="Part" referent="RBX932">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -16959,9 +16539,9 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX956">
+<Item class="Model" referent="RBX936">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX954">
+    <Item class="Part" referent="RBX934">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -16981,7 +16561,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX955">
+  </Item><Item class="Part" referent="RBX935">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -17003,7 +16583,7 @@
     
   </Item>
   </Item>
-<Item class="Part" referent="RBX957">
+<Item class="Part" referent="RBX937">
     <Properties>
       <string name="Name">Zone3_Ground</string>
       <bool name="Anchored">true</bool>
@@ -17024,7 +16604,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX958">
+<Item class="Part" referent="RBX938">
     <Properties>
       <string name="Name">Zone3_Water</string>
       <bool name="Anchored">true</bool>
@@ -17045,9 +16625,9 @@
     </Properties>
     
   </Item>
-<Item class="Model" referent="RBX968">
+<Item class="Model" referent="RBX948">
     <Properties><string name="Name">ReturnHub_Zone3</string></Properties>
-    <Item class="Part" referent="RBX959">
+    <Item class="Part" referent="RBX939">
     <Properties>
       <string name="Name">Base</string>
       <bool name="Anchored">true</bool>
@@ -17068,7 +16648,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX967">
+<Item class="Part" referent="RBX947">
     <Properties>
       <string name="Name">ReturnCore</string>
       <bool name="Anchored">true</bool>
@@ -17087,14 +16667,14 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="PointLight" referent="RBX960">
+    <Item class="PointLight" referent="RBX940">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>1.000</R><G>0.831</G><B>0.373</B></Color3>
       <float name="Brightness">2.0</float>
       <float name="Range">24</float>
     </Properties>
-  </Item><Item class="ProximityPrompt" referent="RBX961">
+  </Item><Item class="ProximityPrompt" referent="RBX941">
     <Properties>
       <string name="Name">ReturnHubPrompt</string>
       <string name="ActionText">วาร์ปกลับลานกลางหมู่บ้าน</string>
@@ -17103,7 +16683,7 @@
       <float name="HoldDuration">0</float>
       <bool name="RequiresLineOfSight">false</bool>
     </Properties>
-  </Item><Item class="BillboardGui" referent="RBX963">
+  </Item><Item class="BillboardGui" referent="RBX943">
     <Properties>
       <string name="Name">SignBillboard</string>
       <bool name="AlwaysOnTop">false</bool>
@@ -17111,17 +16691,17 @@
       <UDim2 name="Size"><XS>9.0</XS><XO>0</XO><YS>2.5</YS><YO>0</YO></UDim2>
       <Vector3 name="StudsOffset"><X>0</X><Y>4.6</Y><Z>0</Z></Vector3>
     </Properties>
-    <Item class="Frame" referent="RBX964">
+    <Item class="Frame" referent="RBX944">
       <Properties>
         <string name="Name">Card</string>
         <Color3 name="BackgroundColor3"><R>0.08</R><G>0.07</G><B>0.12</B></Color3>
         <float name="BackgroundTransparency">0.28</float>
         <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       </Properties>
-      <Item class="UICorner" referent="RBX965">
+      <Item class="UICorner" referent="RBX945">
         <Properties><UDim name="CornerRadius"><S>0</S><O>8</O></UDim></Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX966">
+      <Item class="TextLabel" referent="RBX946">
         <Properties>
           <string name="Name">Title</string>
           <float name="BackgroundTransparency">1</float>
@@ -17134,7 +16714,7 @@
           <token name="Font">4</token>
         </Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX962">
+      <Item class="TextLabel" referent="RBX942">
         <Properties>
           <string name="Name">Sub</string>
           <float name="BackgroundTransparency">1</float>
@@ -17151,9 +16731,9 @@
   </Item>
   </Item>
   </Item>
-<Item class="Model" referent="RBX971">
+<Item class="Model" referent="RBX951">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX969">
+    <Item class="Part" referent="RBX949">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -17173,7 +16753,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX970">
+  </Item><Item class="Part" referent="RBX950">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -17195,9 +16775,9 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX974">
+<Item class="Model" referent="RBX954">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX972">
+    <Item class="Part" referent="RBX952">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -17217,7 +16797,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX973">
+  </Item><Item class="Part" referent="RBX953">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -17239,9 +16819,9 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX977">
+<Item class="Model" referent="RBX957">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX975">
+    <Item class="Part" referent="RBX955">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -17261,7 +16841,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX976">
+  </Item><Item class="Part" referent="RBX956">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -17283,9 +16863,9 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX980">
+<Item class="Model" referent="RBX960">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX978">
+    <Item class="Part" referent="RBX958">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -17305,7 +16885,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX979">
+  </Item><Item class="Part" referent="RBX959">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -17327,7 +16907,7 @@
     
   </Item>
   </Item>
-<Item class="Part" referent="RBX981">
+<Item class="Part" referent="RBX961">
     <Properties>
       <string name="Name">Zone4_Ground</string>
       <bool name="Anchored">true</bool>
@@ -17348,9 +16928,9 @@
     </Properties>
     
   </Item>
-<Item class="Model" referent="RBX991">
+<Item class="Model" referent="RBX971">
     <Properties><string name="Name">ReturnHub_Zone4</string></Properties>
-    <Item class="Part" referent="RBX982">
+    <Item class="Part" referent="RBX962">
     <Properties>
       <string name="Name">Base</string>
       <bool name="Anchored">true</bool>
@@ -17371,7 +16951,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX990">
+<Item class="Part" referent="RBX970">
     <Properties>
       <string name="Name">ReturnCore</string>
       <bool name="Anchored">true</bool>
@@ -17390,14 +16970,14 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="PointLight" referent="RBX983">
+    <Item class="PointLight" referent="RBX963">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>1.000</R><G>0.831</G><B>0.373</B></Color3>
       <float name="Brightness">2.0</float>
       <float name="Range">24</float>
     </Properties>
-  </Item><Item class="ProximityPrompt" referent="RBX984">
+  </Item><Item class="ProximityPrompt" referent="RBX964">
     <Properties>
       <string name="Name">ReturnHubPrompt</string>
       <string name="ActionText">วาร์ปกลับลานกลางหมู่บ้าน</string>
@@ -17406,7 +16986,7 @@
       <float name="HoldDuration">0</float>
       <bool name="RequiresLineOfSight">false</bool>
     </Properties>
-  </Item><Item class="BillboardGui" referent="RBX986">
+  </Item><Item class="BillboardGui" referent="RBX966">
     <Properties>
       <string name="Name">SignBillboard</string>
       <bool name="AlwaysOnTop">false</bool>
@@ -17414,17 +16994,17 @@
       <UDim2 name="Size"><XS>9.0</XS><XO>0</XO><YS>2.5</YS><YO>0</YO></UDim2>
       <Vector3 name="StudsOffset"><X>0</X><Y>4.6</Y><Z>0</Z></Vector3>
     </Properties>
-    <Item class="Frame" referent="RBX987">
+    <Item class="Frame" referent="RBX967">
       <Properties>
         <string name="Name">Card</string>
         <Color3 name="BackgroundColor3"><R>0.08</R><G>0.07</G><B>0.12</B></Color3>
         <float name="BackgroundTransparency">0.28</float>
         <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       </Properties>
-      <Item class="UICorner" referent="RBX988">
+      <Item class="UICorner" referent="RBX968">
         <Properties><UDim name="CornerRadius"><S>0</S><O>8</O></UDim></Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX989">
+      <Item class="TextLabel" referent="RBX969">
         <Properties>
           <string name="Name">Title</string>
           <float name="BackgroundTransparency">1</float>
@@ -17437,7 +17017,7 @@
           <token name="Font">4</token>
         </Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX985">
+      <Item class="TextLabel" referent="RBX965">
         <Properties>
           <string name="Name">Sub</string>
           <float name="BackgroundTransparency">1</float>
@@ -17454,7 +17034,7 @@
   </Item>
   </Item>
   </Item>
-<Item class="Part" referent="RBX992">
+<Item class="Part" referent="RBX972">
     <Properties>
       <string name="Name">CavePillar</string>
       <bool name="Anchored">true</bool>
@@ -17475,7 +17055,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX994">
+<Item class="Part" referent="RBX974">
     <Properties>
       <string name="Name">Brazier</string>
       <bool name="Anchored">true</bool>
@@ -17494,7 +17074,7 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="PointLight" referent="RBX993">
+    <Item class="PointLight" referent="RBX973">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>1.000</R><G>0.431</G><B>0.176</B></Color3>
@@ -17503,7 +17083,7 @@
     </Properties>
   </Item>
   </Item>
-<Item class="Part" referent="RBX995">
+<Item class="Part" referent="RBX975">
     <Properties>
       <string name="Name">CavePillar</string>
       <bool name="Anchored">true</bool>
@@ -17524,7 +17104,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX997">
+<Item class="Part" referent="RBX977">
     <Properties>
       <string name="Name">Brazier</string>
       <bool name="Anchored">true</bool>
@@ -17543,7 +17123,7 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="PointLight" referent="RBX996">
+    <Item class="PointLight" referent="RBX976">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>1.000</R><G>0.431</G><B>0.176</B></Color3>
@@ -17552,7 +17132,7 @@
     </Properties>
   </Item>
   </Item>
-<Item class="Part" referent="RBX998">
+<Item class="Part" referent="RBX978">
     <Properties>
       <string name="Name">CavePillar</string>
       <bool name="Anchored">true</bool>
@@ -17573,7 +17153,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1000">
+<Item class="Part" referent="RBX980">
     <Properties>
       <string name="Name">Brazier</string>
       <bool name="Anchored">true</bool>
@@ -17592,7 +17172,7 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="PointLight" referent="RBX999">
+    <Item class="PointLight" referent="RBX979">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>1.000</R><G>0.431</G><B>0.176</B></Color3>
@@ -17601,7 +17181,7 @@
     </Properties>
   </Item>
   </Item>
-<Item class="Part" referent="RBX1001">
+<Item class="Part" referent="RBX981">
     <Properties>
       <string name="Name">CavePillar</string>
       <bool name="Anchored">true</bool>
@@ -17622,7 +17202,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1003">
+<Item class="Part" referent="RBX983">
     <Properties>
       <string name="Name">Brazier</string>
       <bool name="Anchored">true</bool>
@@ -17641,7 +17221,7 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="PointLight" referent="RBX1002">
+    <Item class="PointLight" referent="RBX982">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>1.000</R><G>0.431</G><B>0.176</B></Color3>
@@ -17650,7 +17230,7 @@
     </Properties>
   </Item>
   </Item>
-<Item class="Part" referent="RBX1004">
+<Item class="Part" referent="RBX984">
     <Properties>
       <string name="Name">Zone5_Ground</string>
       <bool name="Anchored">true</bool>
@@ -17671,7 +17251,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1005">
+<Item class="Part" referent="RBX985">
     <Properties>
       <string name="Name">Zone5_MagicCore</string>
       <bool name="Anchored">true</bool>
@@ -17692,9 +17272,9 @@
     </Properties>
     
   </Item>
-<Item class="Model" referent="RBX1015">
+<Item class="Model" referent="RBX995">
     <Properties><string name="Name">ReturnHub_Zone5</string></Properties>
-    <Item class="Part" referent="RBX1006">
+    <Item class="Part" referent="RBX986">
     <Properties>
       <string name="Name">Base</string>
       <bool name="Anchored">true</bool>
@@ -17715,7 +17295,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1014">
+<Item class="Part" referent="RBX994">
     <Properties>
       <string name="Name">ReturnCore</string>
       <bool name="Anchored">true</bool>
@@ -17734,14 +17314,14 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="PointLight" referent="RBX1007">
+    <Item class="PointLight" referent="RBX987">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>1.000</R><G>0.831</G><B>0.373</B></Color3>
       <float name="Brightness">2.0</float>
       <float name="Range">24</float>
     </Properties>
-  </Item><Item class="ProximityPrompt" referent="RBX1008">
+  </Item><Item class="ProximityPrompt" referent="RBX988">
     <Properties>
       <string name="Name">ReturnHubPrompt</string>
       <string name="ActionText">วาร์ปกลับลานกลางหมู่บ้าน</string>
@@ -17750,7 +17330,7 @@
       <float name="HoldDuration">0</float>
       <bool name="RequiresLineOfSight">false</bool>
     </Properties>
-  </Item><Item class="BillboardGui" referent="RBX1010">
+  </Item><Item class="BillboardGui" referent="RBX990">
     <Properties>
       <string name="Name">SignBillboard</string>
       <bool name="AlwaysOnTop">false</bool>
@@ -17758,17 +17338,17 @@
       <UDim2 name="Size"><XS>9.0</XS><XO>0</XO><YS>2.5</YS><YO>0</YO></UDim2>
       <Vector3 name="StudsOffset"><X>0</X><Y>4.6</Y><Z>0</Z></Vector3>
     </Properties>
-    <Item class="Frame" referent="RBX1011">
+    <Item class="Frame" referent="RBX991">
       <Properties>
         <string name="Name">Card</string>
         <Color3 name="BackgroundColor3"><R>0.08</R><G>0.07</G><B>0.12</B></Color3>
         <float name="BackgroundTransparency">0.28</float>
         <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       </Properties>
-      <Item class="UICorner" referent="RBX1012">
+      <Item class="UICorner" referent="RBX992">
         <Properties><UDim name="CornerRadius"><S>0</S><O>8</O></UDim></Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX1013">
+      <Item class="TextLabel" referent="RBX993">
         <Properties>
           <string name="Name">Title</string>
           <float name="BackgroundTransparency">1</float>
@@ -17781,7 +17361,7 @@
           <token name="Font">4</token>
         </Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX1009">
+      <Item class="TextLabel" referent="RBX989">
         <Properties>
           <string name="Name">Sub</string>
           <float name="BackgroundTransparency">1</float>
@@ -17798,9 +17378,9 @@
   </Item>
   </Item>
   </Item>
-<Item class="Model" referent="RBX1018">
+<Item class="Model" referent="RBX998">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX1016">
+    <Item class="Part" referent="RBX996">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -17820,7 +17400,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX1017">
+  </Item><Item class="Part" referent="RBX997">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -17842,9 +17422,9 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX1021">
+<Item class="Model" referent="RBX1001">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX1019">
+    <Item class="Part" referent="RBX999">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -17864,7 +17444,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX1020">
+  </Item><Item class="Part" referent="RBX1000">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -17886,9 +17466,9 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX1024">
+<Item class="Model" referent="RBX1004">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX1022">
+    <Item class="Part" referent="RBX1002">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -17908,7 +17488,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX1023">
+  </Item><Item class="Part" referent="RBX1003">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -17930,9 +17510,9 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX1027">
+<Item class="Model" referent="RBX1007">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX1025">
+    <Item class="Part" referent="RBX1005">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -17952,7 +17532,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX1026">
+  </Item><Item class="Part" referent="RBX1006">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -17976,7 +17556,7 @@
   </Item>
   </Item>
   </Item>
-  <Item class="Lighting" referent="RBX1029">
+  <Item class="Lighting" referent="RBX1009">
     <Properties>
       <string name="Name">Lighting</string>
       <float name="ClockTime">20.8</float>
@@ -17988,7 +17568,7 @@
       <float name="FogEnd">580</float>
       <bool name="GlobalShadows">true</bool>
     </Properties>
-    <Item class="Sky" referent="RBX1030">
+    <Item class="Sky" referent="RBX1010">
       <Properties>
         <string name="Name">ThaiNightSky</string>
         <bool name="CelestialBodiesShown">true</bool>
@@ -17996,7 +17576,7 @@
         <float name="MoonAngularSize">18</float>
       </Properties>
     </Item>
-    <Item class="Atmosphere" referent="RBX1031">
+    <Item class="Atmosphere" referent="RBX1011">
       <Properties>
         <string name="Name">NightAtmosphere</string>
         <float name="Density">0.24</float>
@@ -18007,7 +17587,7 @@
         <float name="Haze">1.1</float>
       </Properties>
     </Item>
-    <Item class="BloomEffect" referent="RBX1032">
+    <Item class="BloomEffect" referent="RBX1012">
       <Properties>
         <string name="Name">LanternBloom</string>
         <bool name="Enabled">true</bool>
@@ -18017,9 +17597,9 @@
       </Properties>
     </Item>
   </Item>
-  <Item class="ReplicatedStorage" referent="RBX1033">
+  <Item class="ReplicatedStorage" referent="RBX1013">
     <Properties><string name="Name">ReplicatedStorage</string></Properties>
-    <Item class="ModuleScript" referent="RBX1034">
+    <Item class="ModuleScript" referent="RBX1014">
     <Properties>
       <string name="Name">GameConfig</string>
       <ProtectedString name="Source"><![CDATA[-- GameConfig.luau (ReplicatedStorage.GameConfig)
@@ -18987,9 +18567,9 @@ return GameConfig
     </Properties>
   </Item>
   </Item>
-  <Item class="ServerScriptService" referent="RBX1035">
+  <Item class="ServerScriptService" referent="RBX1015">
     <Properties><string name="Name">ServerScriptService</string></Properties>
-    <Item class="Script" referent="RBX1036">
+    <Item class="Script" referent="RBX1016">
     <Properties>
       <string name="Name">GameServer</string>
       <ProtectedString name="Source"><![CDATA[-- GameServer.luau (ServerScriptService.GameServer)
@@ -19131,78 +18711,139 @@ local function weldParts(p0, p1, c0)
 	return w
 end
 
+local function makeGearPart(parent, size, color, material, shape, transparency)
+	local p = Instance.new("Part")
+	p.Size = size
+	p.Color = color
+	p.Material = material or Enum.Material.SmoothPlastic
+	p.Shape = shape or Enum.PartType.Block
+	p.Transparency = transparency or 0
+	p.CanCollide = false
+	p.Massless = true
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.Parent = parent
+	return p
+end
+
 local function buildWeaponOnHand(character, hand, swordCfg, modelName)
 	local model = Instance.new("Model")
 	model.Name = modelName
 
 	local style = swordCfg.WeaponStyle or "Sword"
-	local handleLen = (style == "Polearm" or style == "Trident") and 3.4 or 1.15
+	local id = swordCfg.Id or 1
+	local handleLen = (style == "Polearm" or style == "Trident") and 3.8 or 1.2
 
-	local handle = Instance.new("Part")
+	local handle = makeGearPart(model, Vector3.new(0.24, handleLen, 0.24), swordCfg.HiltColor, Enum.Material.Wood)
 	handle.Name = "Handle"
-	handle.Size = Vector3.new(0.26, handleLen, 0.26)
-	handle.Color = swordCfg.HiltColor
-	handle.Material = Enum.Material.Wood
-	handle.CanCollide = false
-	handle.Massless = true
-	handle.Parent = model
 
-	local guard = Instance.new("Part")
-	guard.Name = "Guard"
-	guard.Size = style == "Trident" and Vector3.new(1.3, 0.24, 0.32) or Vector3.new(0.72, 0.24, 0.42)
-	guard.Color = swordCfg.GuardColor
-	guard.Material = Enum.Material.Metal
-	guard.CanCollide = false
-	guard.Massless = true
-	guard.Parent = model
-	weldParts(handle, guard, CFrame.new(0, handleLen * 0.5 + 0.1, 0))
+	-- ลูกตุ้มปลายด้าม (Pommel)
+	local pommel = makeGearPart(model, Vector3.new(0.38, 0.32, 0.38), swordCfg.GuardColor, Enum.Material.Metal, Enum.PartType.Ball)
+	weldParts(handle, pommel, CFrame.new(0, -handleLen * 0.5 - 0.12, 0))
 
+	local topY = handleLen * 0.5
 	local bladeLen = swordCfg.BladeLength or 3.6
-	local bladeWidth = style == "Cleaver" and 0.62 or 0.36
-	local blade = Instance.new("Part")
-	blade.Name = "Blade"
-	blade.Size = Vector3.new(0.18, bladeLen, bladeWidth)
-	blade.Color = swordCfg.BladeColor
-	blade.Material = swordCfg.Material
-	blade.CanCollide = false
-	blade.Massless = true
-	blade.Parent = model
-	weldParts(handle, blade, CFrame.new(0, handleLen * 0.5 + 0.15 + bladeLen * 0.5, 0))
+	local mainBlade
 
-	if style == "Trident" then
-		-- ปลายสามง่ามซ้าย-ขวา
-		for _, side in ipairs({ -0.55, 0.55 }) do
-			local prong = Instance.new("Part")
-			prong.Name = "Prong"
-			prong.Size = Vector3.new(0.16, 1.8, 0.16)
-			prong.Color = swordCfg.BladeColor
-			prong.Material = swordCfg.Material
-			prong.CanCollide = false
-			prong.Massless = true
-			prong.Parent = model
-			weldParts(handle, prong, CFrame.new(side, handleLen * 0.5 + 1.1, 0))
+	if style == "Trident" or id == 6 then
+		-- ตรีศูลสามง่ามทองคำ (ตามคอนเซปต์อาร์ต)
+		local collar = makeGearPart(model, Vector3.new(0.55, 0.45, 0.55), swordCfg.GuardColor, Enum.Material.Metal)
+		weldParts(handle, collar, CFrame.new(0, topY + 0.15, 0))
+		local cross = makeGearPart(model, Vector3.new(1.55, 0.28, 0.32), swordCfg.GuardColor, Enum.Material.Metal)
+		weldParts(handle, cross, CFrame.new(0, topY + 0.55, 0))
+		mainBlade = makeGearPart(model, Vector3.new(0.24, 2.35, 0.24), swordCfg.BladeColor, swordCfg.Material)
+		mainBlade.Name = "Blade"
+		weldParts(handle, mainBlade, CFrame.new(0, topY + 1.7, 0))
+		local midTip = Instance.new("WedgePart")
+		midTip.Size = Vector3.new(0.24, 0.75, 0.28)
+		midTip.Color = swordCfg.BladeColor
+		midTip.Material = swordCfg.Material
+		midTip.CanCollide = false
+		midTip.Massless = true
+		midTip.Parent = model
+		weldParts(handle, midTip, CFrame.new(0, topY + 3.2, 0))
+		for _, s in ipairs({ -1, 1 }) do
+			local prongLow = makeGearPart(model, Vector3.new(0.18, 0.95, 0.18), swordCfg.BladeColor, swordCfg.Material)
+			weldParts(handle, prongLow, CFrame.new(s * 0.72, topY + 1.05, 0) * CFrame.Angles(0, 0, math.rad(s * -22)))
+			local prongUp = makeGearPart(model, Vector3.new(0.16, 1.35, 0.16), swordCfg.BladeColor, swordCfg.Material)
+			weldParts(handle, prongUp, CFrame.new(s * 0.85, topY + 2.0, 0) * CFrame.Angles(0, 0, math.rad(s * 12)))
 		end
+
+	elseif style == "Kris" or id == 9 then
+		-- กริชพญานาคใบหยักคลื่นสีเขียวมรกต + ด้ามหัวพญานาคทอง
+		local guard = makeGearPart(model, Vector3.new(0.95, 0.38, 0.55), swordCfg.GuardColor, Enum.Material.Metal)
+		weldParts(handle, guard, CFrame.new(0, topY + 0.18, 0))
+		local nagaCrest = makeGearPart(model, Vector3.new(0.42, 0.65, 0.65), Color3.fromRGB(255, 215, 65), Enum.Material.Neon)
+		weldParts(handle, nagaCrest, CFrame.new(0, topY + 0.45, 0.25) * CFrame.Angles(math.rad(-25), 0, 0))
+		local segs = 5
+		local segLen = bladeLen / segs
+		for i = 1, segs do
+			local dir = (i % 2 == 1) and 1 or -1
+			local seg = makeGearPart(model, Vector3.new(0.16, segLen + 0.16, 0.42 - i * 0.03), swordCfg.BladeColor, swordCfg.Material)
+			seg.Name = i == 3 and "Blade" or ("KrisSeg_" .. tostring(i))
+			weldParts(handle, seg, CFrame.new(0, topY + 0.35 + (i - 0.5) * segLen, dir * 0.14) * CFrame.Angles(math.rad(dir * 16), 0, 0))
+			if i == 3 then
+				mainBlade = seg
+			end
+		end
+
+	elseif id == 7 then
+		-- ดาบฟ้าฟื้น: ใบดาบคริสตัลสายฟ้าสีน้ำเงิน-ม่วง + สายฟ้าแลบข้างใบดาบ
+		local guard = makeGearPart(model, Vector3.new(1.05, 0.32, 0.52), Color3.fromRGB(165, 195, 255), Enum.Material.Metal)
+		weldParts(handle, guard, CFrame.new(0, topY + 0.15, 0))
+		mainBlade = makeGearPart(model, Vector3.new(0.2, bladeLen, 0.52), swordCfg.BladeColor, Enum.Material.Neon)
+		mainBlade.Name = "Blade"
+		weldParts(handle, mainBlade, CFrame.new(0, topY + 0.25 + bladeLen * 0.5, 0))
+		-- สายฟ้าสีฟ้าอ่อนหยักพาดรอบใบดาบ
+		for i = 1, 4 do
+			local s = (i % 2 == 1) and 1 or -1
+			local bolt = makeGearPart(model, Vector3.new(0.1, 0.95, 0.14), Color3.fromRGB(175, 235, 255), Enum.Material.Neon)
+			weldParts(handle, bolt, CFrame.new(s * 0.18, topY + 0.7 + i * 0.9, s * 0.22) * CFrame.Angles(math.rad(s * 28), 0, math.rad(s * 22)))
+		end
+
+	elseif id == 10 then
+		-- ดาบสุริยันจันทรา: การ์ดพระอาทิตย์เปล่งรัศมีทอง + ใบดาบเพลิงอักขระทอง
+		local sunCore = makeGearPart(model, Vector3.new(0.95, 0.95, 0.35), Color3.fromRGB(255, 215, 60), Enum.Material.Neon, Enum.PartType.Ball)
+		weldParts(handle, sunCore, CFrame.new(0, topY + 0.28, 0))
+		for _, s in ipairs({ -1, 1 }) do
+			local ray = makeGearPart(model, Vector3.new(0.22, 0.95, 0.22), Color3.fromRGB(255, 175, 45), Enum.Material.Neon)
+			weldParts(handle, ray, CFrame.new(s * 0.65, topY + 0.4, 0) * CFrame.Angles(0, 0, math.rad(s * -48)))
+		end
+		mainBlade = makeGearPart(model, Vector3.new(0.22, bladeLen, 0.62), swordCfg.BladeColor, Enum.Material.Neon)
+		mainBlade.Name = "Blade"
+		weldParts(handle, mainBlade, CFrame.new(0, topY + 0.45 + bladeLen * 0.5, 0))
+		local runeCore = makeGearPart(model, Vector3.new(0.26, bladeLen * 0.8, 0.2), Color3.fromRGB(255, 248, 200), Enum.Material.Neon)
+		weldParts(handle, runeCore, CFrame.new(0, topY + 0.45 + bladeLen * 0.5, 0))
+
 	else
+		-- ดาบไม้ซ้อม / ดาบเมืองโค้ง / ดาบคู่ / ง้าว / พระแสงขรรค์
+		local guard = makeGearPart(model, Vector3.new(0.78, 0.24, 0.46), swordCfg.GuardColor, Enum.Material.Metal)
+		weldParts(handle, guard, CFrame.new(0, topY + 0.12, 0))
+		local bladeWidth = (style == "Cleaver" or id == 1) and 0.52 or 0.36
+		mainBlade = makeGearPart(model, Vector3.new(0.18, bladeLen, bladeWidth), swordCfg.BladeColor, swordCfg.Material)
+		mainBlade.Name = "Blade"
+		weldParts(handle, mainBlade, CFrame.new(0, topY + 0.18 + bladeLen * 0.5, 0))
+
 		local tip = Instance.new("WedgePart")
 		tip.Name = "Tip"
-		tip.Size = Vector3.new(0.18, 0.72, bladeWidth)
+		tip.Size = Vector3.new(0.18, 0.78, bladeWidth)
 		tip.Color = swordCfg.BladeColor
 		tip.Material = swordCfg.Material
 		tip.CanCollide = false
 		tip.Massless = true
 		tip.Parent = model
-		weldParts(handle, tip, CFrame.new(0, handleLen * 0.5 + 0.15 + bladeLen + 0.36, 0))
+		weldParts(handle, tip, CFrame.new(0, topY + 0.18 + bladeLen + 0.38, (id == 3 or id == 5) and -0.08 or 0) * CFrame.Angles(math.rad((id == 3 or id == 5) and -10 or 0), 0, 0))
 	end
 
-	if swordCfg.Glow then
+	if swordCfg.Glow and mainBlade then
 		local light = Instance.new("PointLight")
 		light.Color = swordCfg.GlowColor or swordCfg.BladeColor
 		light.Brightness = 2.2
 		light.Range = 13
-		light.Parent = blade
+		light.Parent = mainBlade
 	end
 
-	if swordCfg.Particles then
+	if swordCfg.Particles and mainBlade then
 		local pe = Instance.new("ParticleEmitter")
 		pe.Color = ColorSequence.new(swordCfg.GlowColor or swordCfg.BladeColor, Color3.fromRGB(255, 255, 255))
 		pe.LightEmission = 1
@@ -19214,7 +18855,7 @@ local function buildWeaponOnHand(character, hand, swordCfg, modelName)
 		pe.Rate = 26
 		pe.Speed = NumberRange.new(1.5, 4)
 		pe.SpreadAngle = Vector2.new(40, 40)
-		pe.Parent = blade
+		pe.Parent = mainBlade
 	end
 
 	model.PrimaryPart = handle
@@ -19258,17 +18899,91 @@ local function applyCharacterGear(character, data)
 		end
 	end
 
-	-- 2) ชุดเกราะ / ออร่า / ชฎา
+	-- 2) ชุดไทย & เกราะ 3D ตามคอนเซปต์อาร์ต (ม่อฮ่อม / เสื้อยันต์ / บางระจัน / ขุนศึก / เทพหนุมาน)
 	local armorCfg = GameConfig.Armors[data.ArmorId] or GameConfig.Armors[1]
 	local hrp = character:FindFirstChild("HumanoidRootPart")
+	local torso = character:FindFirstChild("UpperTorso") or character:FindFirstChild("Torso")
+	local lowerTorso = character:FindFirstChild("LowerTorso") or torso
 	local head = character:FindFirstChild("Head")
+
 	if hrp then
+		local oldAura = hrp:FindFirstChild("ArmorAura")
+		if oldAura then
+			oldAura:Destroy()
+		end
+
 		local armorFolder = Instance.new("Folder")
 		armorFolder.Name = "ThaiArmorVisual"
 		armorFolder.Parent = character
 
+		local aId = armorCfg.Id or 1
+		if torso then
+			if aId == 1 then
+				-- ชุดม่อฮ่อม + ผ้าขาวม้าคาดเอว
+				local sash = makeGearPart(armorFolder, Vector3.new(2.1, 0.42, 1.25), Color3.fromRGB(185, 52, 58), Enum.Material.Fabric)
+				weldParts(lowerTorso, sash, CFrame.new(0, 0.15, 0))
+				local sashStripe = makeGearPart(armorFolder, Vector3.new(2.14, 0.16, 1.28), Color3.fromRGB(240, 235, 225), Enum.Material.Fabric)
+				weldParts(lowerTorso, sashStripe, CFrame.new(0, 0.15, 0))
+			elseif aId == 2 then
+				-- เสื้อยันต์แดง + ตรายันต์ทอง + ผ้าประเจียดโพกหัว
+				local vest = makeGearPart(armorFolder, Vector3.new(2.05, 1.55, 1.18), Color3.fromRGB(168, 32, 32), Enum.Material.Fabric)
+				weldParts(torso, vest, CFrame.new(0, 0, 0))
+				local yant = makeGearPart(armorFolder, Vector3.new(0.85, 0.85, 0.08), Color3.fromRGB(245, 205, 72), Enum.Material.Neon)
+				weldParts(torso, yant, CFrame.new(0, 0.05, -0.62))
+				if head then
+					local band = makeGearPart(armorFolder, Vector3.new(1.32, 0.24, 1.32), Color3.fromRGB(185, 32, 32), Enum.Material.Fabric)
+					weldParts(head, band, CFrame.new(0, 0.35, 0))
+				end
+			elseif aId == 3 then
+				-- นักรบบางระจัน: สายสิญจน์/ตะกรุดไขว้อก + ผ้าประเจียดแดง
+				for _, ang in ipairs({ -42, 42 }) do
+					local cord = makeGearPart(armorFolder, Vector3.new(0.18, 2.0, 1.18), Color3.fromRGB(238, 228, 202), Enum.Material.Fabric)
+					weldParts(torso, cord, CFrame.Angles(0, 0, math.rad(ang)))
+				end
+				if head then
+					local band = makeGearPart(armorFolder, Vector3.new(1.32, 0.26, 1.32), Color3.fromRGB(195, 35, 35), Enum.Material.Fabric)
+					weldParts(head, band, CFrame.new(0, 0.36, 0))
+				end
+			elseif aId == 4 or aId == 5 or aId == 6 then
+				-- เกราะขุนศึก / จอมขมังเวท / เกราะพระยา (เกราะอก + ไหล่ทอง + หมวกขุนศึก)
+				local chest = makeGearPart(armorFolder, Vector3.new(2.12, 1.62, 1.24), armorCfg.Color, Enum.Material.Metal)
+				weldParts(torso, chest, CFrame.new(0, 0, 0))
+				local trim = makeGearPart(armorFolder, Vector3.new(1.25, 0.5, 1.3), armorCfg.AccentColor, Enum.Material.Metal)
+				weldParts(torso, trim, CFrame.new(0, 0.3, 0))
+				for _, s in ipairs({ -1, 1 }) do
+					local pauldron = makeGearPart(armorFolder, Vector3.new(0.75, 0.45, 1.15), armorCfg.AccentColor, Enum.Material.Metal)
+					weldParts(torso, pauldron, CFrame.new(s * 1.25, 0.65, 0) * CFrame.Angles(0, 0, math.rad(s * -18)))
+				end
+				if aId == 4 and head then
+					local helm = makeGearPart(armorFolder, Vector3.new(1.42, 0.65, 1.42), Color3.fromRGB(142, 92, 42), Enum.Material.Metal)
+					weldParts(head, helm, CFrame.new(0, 0.55, 0))
+					local spire = makeGearPart(armorFolder, Vector3.new(0.32, 0.65, 0.32), Color3.fromRGB(242, 198, 62), Enum.Material.Metal)
+					weldParts(head, spire, CFrame.new(0, 1.1, 0))
+				end
+			elseif aId >= 7 then
+				-- เกราะเทพหนุมาน / ทศกัณฐ์: เกราะทองลายกนก + อินทรธนูไหล่ + ชฎา 3 ชั้นเรืองแสง
+				local chest = makeGearPart(armorFolder, Vector3.new(2.18, 1.68, 1.28), Color3.fromRGB(245, 242, 232), Enum.Material.Metal)
+				weldParts(torso, chest, CFrame.new(0, 0, 0))
+				local goldCollar = makeGearPart(armorFolder, Vector3.new(2.26, 0.55, 1.34), Color3.fromRGB(255, 208, 52), Enum.Material.Neon)
+				weldParts(torso, goldCollar, CFrame.new(0, 0.55, 0))
+				for _, s in ipairs({ -1, 1 }) do
+					local pauldron = makeGearPart(armorFolder, Vector3.new(0.88, 0.55, 1.2), Color3.fromRGB(255, 208, 52), Enum.Material.Metal)
+					weldParts(torso, pauldron, CFrame.new(s * 1.32, 0.78, 0) * CFrame.Angles(0, 0, math.rad(s * 24)))
+				end
+				if head then
+					local c1 = makeGearPart(armorFolder, Vector3.new(1.45, 0.38, 1.45), Color3.fromRGB(255, 210, 55), Enum.Material.Metal)
+					weldParts(head, c1, CFrame.new(0, 0.65, 0))
+					local c2 = makeGearPart(armorFolder, Vector3.new(0.95, 0.65, 0.95), Color3.fromRGB(255, 215, 65), Enum.Material.Neon)
+					weldParts(head, c2, CFrame.new(0, 1.15, 0))
+					local c3 = makeGearPart(armorFolder, Vector3.new(0.35, 0.85, 0.35), Color3.fromRGB(255, 235, 115), Enum.Material.Neon)
+					weldParts(head, c3, CFrame.new(0, 1.85, 0))
+				end
+			end
+		end
+
 		if armorCfg.HasAura then
 			local pe = Instance.new("ParticleEmitter")
+			pe.Name = "ArmorAura"
 			pe.Color = ColorSequence.new(armorCfg.Color, armorCfg.AccentColor)
 			pe.LightEmission = 0.85
 			pe.Size = NumberSequence.new({
@@ -19280,24 +18995,44 @@ local function applyCharacterGear(character, data)
 			pe.Speed = NumberRange.new(1, 3)
 			pe.SpreadAngle = Vector2.new(180, 180)
 			pe.Parent = hrp
-			-- เก็บ reference ไว้ลบตอนเปลี่ยนชุด
-			pe.Name = "ArmorAura"
 		end
 
-		if armorCfg.HasCrown and head then
-			local crown = Instance.new("Part")
-			crown.Name = "ThaiCrown"
-			crown.Size = Vector3.new(1.1, 1.5, 1.1)
-			crown.Color = Color3.fromRGB(255, 210, 55)
-			crown.Material = Enum.Material.Neon
-			crown.CanCollide = false
-			crown.Massless = true
-			crown.Parent = armorFolder
-			weldParts(head, crown, CFrame.new(0, 1.15, 0))
+		-- 3) รองเท้า 3D บนเท้าซ้าย-ขวา (รองเท้าสาน / ช้างดาวขาว-น้ำเงิน / เกือกทองติดปีก)
+		local bootsCfg = GameConfig.Boots[data.BootsId] or GameConfig.Boots[1]
+		local bId = bootsCfg.Id or 1
+		local feet = {
+			character:FindFirstChild("LeftFoot") or character:FindFirstChild("Left Leg"),
+			character:FindFirstChild("RightFoot") or character:FindFirstChild("Right Leg"),
+		}
+		for idx, foot in ipairs(feet) do
+			if foot then
+				local yOff = (foot.Name == "Left Leg" or foot.Name == "Right Leg") and -0.88 or -0.1
+				if bId == 1 then
+					local sole = makeGearPart(armorFolder, Vector3.new(1.05, 0.2, 1.25), Color3.fromRGB(196, 152, 82), Enum.Material.WoodPlanks)
+					weldParts(foot, sole, CFrame.new(0, yOff, -0.05))
+				elseif bId == 2 then
+					-- รองเท้าแตะช้างดาว: พื้นขาว + สายคีบสีน้ำเงิน!
+					local sole = makeGearPart(armorFolder, Vector3.new(1.08, 0.22, 1.3), Color3.fromRGB(245, 248, 255), Enum.Material.SmoothPlastic)
+					weldParts(foot, sole, CFrame.new(0, yOff, -0.05))
+					local strap = makeGearPart(armorFolder, Vector3.new(1.12, 0.16, 0.45), Color3.fromRGB(36, 112, 225), Enum.Material.SmoothPlastic)
+					weldParts(foot, strap, CFrame.new(0, yOff + 0.16, -0.22))
+				elseif bId >= 5 then
+					-- เกือกทอง / วายุภักษ์ / พญาครุฑ: เกราะรองเท้าทอง + ปีกข้างข้อเท้า!
+					local bootCol = (bId == 7) and Color3.fromRGB(255, 175, 45) or Color3.fromRGB(245, 202, 62)
+					local greave = makeGearPart(armorFolder, Vector3.new(1.15, 0.72, 1.32), bootCol, Enum.Material.Metal)
+					weldParts(foot, greave, CFrame.new(0, yOff + 0.24, -0.05))
+					local side = (idx == 1) and -1 or 1
+					local wing = makeGearPart(armorFolder, Vector3.new(0.14, 0.55, 0.85), Color3.fromRGB(255, 250, 235), Enum.Material.Neon)
+					weldParts(foot, wing, CFrame.new(side * 0.65, yOff + 0.42, 0.28) * CFrame.Angles(math.rad(20), math.rad(side * -18), 0))
+				else
+					local boot = makeGearPart(armorFolder, Vector3.new(1.1, 0.55, 1.28), Color3.fromRGB(132, 82, 42), Enum.Material.Leather or Enum.Material.Wood)
+					weldParts(foot, boot, CFrame.new(0, yOff + 0.16, -0.05))
+				end
+			end
 		end
 	end
 
-	-- 3) รองเท้า -> WalkSpeed + VIP +6 + ฝุ่นประกายวิ่ง
+	-- WalkSpeed + VIP +6 + ฝุ่นประกายวิ่ง
 	local bootsCfg = GameConfig.Boots[data.BootsId] or GameConfig.Boots[1]
 	local vipSpeed = (data.Passes and data.Passes.VIP) and 6 or 0
 	local hum = character:FindFirstChildOfClass("Humanoid")
@@ -19345,9 +19080,10 @@ local function applyCharacterGear(character, data)
 		light.Parent = orb
 
 		local bg = Instance.new("BillboardGui")
-		bg.Size = UDim2.new(0, 110, 0, 26)
+		bg.Size = UDim2.new(4.2, 0, 1.1, 0)
 		bg.StudsOffset = Vector3.new(0, 1.1, 0)
-		bg.AlwaysOnTop = true
+		bg.AlwaysOnTop = false
+		bg.MaxDistance = 35
 		bg.Parent = orb
 
 		local lbl = Instance.new("TextLabel")
@@ -19355,8 +19091,8 @@ local function applyCharacterGear(character, data)
 		lbl.BackgroundTransparency = 1
 		lbl.Text = amulet.Name
 		lbl.TextColor3 = amulet.Color
-		lbl.TextStrokeTransparency = 0.2
-		lbl.Font = Enum.Font.GothamBold
+		lbl.TextStrokeTransparency = 0.25
+		lbl.Font = Enum.Font.SourceSansBold
 		lbl.TextScaled = true
 		lbl.Parent = bg
 
@@ -19561,25 +19297,24 @@ local function buildCustomMonsterAppearance(model, root, mCfg, scale, tall)
 		addEyesOnHead(model, head.CFrame, scale, Color3.fromRGB(255, 225, 45), 0.82, 0.15, 0.38)
 
 	elseif name == "[บอส] เสือสมิง" then
-		animStyle = "quadruped"
-		root.Size = Vector3.new(2.3 * scale, 2.1 * scale, 3.8 * scale)
-		-- ลายพาดกลอนสีดำ
-		for _, sz in ipairs({ -1.1, 0, 1.1 }) do
-			makeMonsterPart(model, rootCF, { name = "Stripe", size = Vector3.new(2.42 * scale, 1.65 * scale, 0.32 * scale), color = accCol, cf = CFrame.new(0, 0.1 * scale, sz * scale) })
+		-- เสือสมิงยืน 2 ขาตามคอนเซปต์อาร์ต (ร่างนักรบเสือกล้ามโต + ผ้านุ่ง + ลายพาดกลอน + หาง)
+		animStyle = "giant"
+		root.Size = Vector3.new(2.4 * scale, 2.8 * scale, 1.45 * scale)
+		makeMonsterPart(model, rootCF, { name = "WhiteBelly", size = Vector3.new(1.45 * scale, 2.2 * scale, 1.52 * scale), color = Color3.fromRGB(245, 232, 208), cf = CFrame.new(0, -0.1 * scale, -0.05 * scale) })
+		makeMonsterPart(model, rootCF, { name = "Loincloth", size = Vector3.new(2.55 * scale, 1.05 * scale, 1.58 * scale), color = Color3.fromRGB(108, 62, 32), cf = CFrame.new(0, -1.15 * scale, 0) })
+		for _, sy in ipairs({ -0.35, 0.35, 0.95 }) do
+			makeMonsterPart(model, rootCF, { name = "Stripe", size = Vector3.new(2.48 * scale, 0.26 * scale, 1.5 * scale), color = accCol, cf = CFrame.new(0, sy * scale, 0) })
 		end
-		head = makeMonsterPart(model, rootCF, { name = "Head", size = Vector3.new(1.85 * scale, 1.7 * scale, 1.85 * scale), color = headCol, cf = CFrame.new(0, 0.9 * scale, -2.3 * scale), lightColor = Color3.fromRGB(255, 115, 35), lightBrightness = 1.8, lightRange = 22 })
-		makeMonsterPart(model, head.CFrame, { name = "Muzzle", size = Vector3.new(1.0 * scale, 0.72 * scale, 0.75 * scale), color = Color3.fromRGB(245, 225, 195), cf = CFrame.new(0, -0.3 * scale, -1.0 * scale) })
+		head = makeMonsterPart(model, rootCF, { name = "Head", size = Vector3.new(1.75 * scale, 1.65 * scale, 1.75 * scale), color = headCol, cf = CFrame.new(0, 2.25 * scale, -0.1 * scale), lightColor = Color3.fromRGB(255, 115, 35), lightBrightness = 1.8, lightRange = 22 })
+		makeMonsterPart(model, head.CFrame, { name = "Muzzle", size = Vector3.new(0.95 * scale, 0.68 * scale, 0.72 * scale), color = Color3.fromRGB(245, 228, 200), cf = CFrame.new(0, -0.25 * scale, -0.95 * scale) })
 		for _, s in ipairs({ -1, 1 }) do
-			makeMonsterPart(model, head.CFrame, { name = "Ear", size = Vector3.new(0.42 * scale, 0.55 * scale, 0.32 * scale), color = headCol, cf = CFrame.new(s * 0.7 * scale, 0.95 * scale, 0.1 * scale) })
-			makeMonsterPart(model, head.CFrame, { name = "Fang", size = Vector3.new(0.16 * scale, 0.48 * scale, 0.16 * scale), color = Color3.fromRGB(255, 255, 245), cf = CFrame.new(s * 0.32 * scale, -0.68 * scale, -1.18 * scale) })
+			makeMonsterPart(model, head.CFrame, { name = "Ear", size = Vector3.new(0.42 * scale, 0.52 * scale, 0.3 * scale), color = headCol, cf = CFrame.new(s * 0.68 * scale, 0.92 * scale, 0.1 * scale) })
+			makeMonsterPart(model, head.CFrame, { name = "Fang", size = Vector3.new(0.16 * scale, 0.45 * scale, 0.16 * scale), color = Color3.fromRGB(255, 255, 245), cf = CFrame.new(s * 0.3 * scale, -0.62 * scale, -1.12 * scale) })
+			makeMonsterPart(model, rootCF, { name = "Arm", size = Vector3.new(0.88 * scale, 2.4 * scale, 0.88 * scale), color = bodyCol, cf = CFrame.new(s * 1.68 * scale, 0.2 * scale, -0.15 * scale) * CFrame.Angles(math.rad(-18), 0, math.rad(s * 12)) })
+			makeMonsterPart(model, rootCF, { name = "Leg", size = Vector3.new(0.92 * scale, 2.1 * scale, 0.92 * scale), color = bodyCol, cf = CFrame.new(s * 0.65 * scale, -2.3 * scale, 0) })
 		end
-		addEyesOnHead(model, head.CFrame, scale, Color3.fromRGB(255, 40, 25), 0.94, 0.2, 0.45)
-		makeMonsterPart(model, rootCF, { name = "Tail", size = Vector3.new(0.38 * scale, 0.38 * scale, 2.4 * scale), color = bodyCol, cf = CFrame.new(0, 0.65 * scale, 2.75 * scale) * CFrame.Angles(math.rad(22), 0, 0) })
-		for _, lx in ipairs({ -0.88, 0.88 }) do
-			for _, lz in ipairs({ -1.35, 1.35 }) do
-				makeMonsterPart(model, rootCF, { name = "Leg", size = Vector3.new(0.68 * scale, 1.85 * scale, 0.68 * scale), color = bodyCol, cf = CFrame.new(lx * scale, -1.55 * scale, lz * scale) })
-			end
-		end
+		addEyesOnHead(model, head.CFrame, scale, Color3.fromRGB(255, 65, 25), 0.9, 0.2, 0.42)
+		makeMonsterPart(model, rootCF, { name = "Tail", size = Vector3.new(0.36 * scale, 0.36 * scale, 2.4 * scale), color = bodyCol, cf = CFrame.new(0, -0.95 * scale, 1.8 * scale) * CFrame.Angles(math.rad(28), 0, 0) })
 
 	elseif name == "ผีกองกอย" then
 		animStyle = "hop"
@@ -19634,9 +19369,29 @@ local function buildCustomMonsterAppearance(model, root, mCfg, scale, tall)
 			makeMonsterPart(model, rootCF, { name = "LongLeg", size = Vector3.new(0.55 * scale, 2.2 * scale * tall, 0.55 * scale), color = bodyCol, cf = CFrame.new(s * 0.42 * scale, -2.5 * scale * tall, 0) })
 		end
 
-	elseif name == "จระเข้ยักษ์" or name == "[บอส] พญาชาละวัน" then
+	elseif name == "[บอส] พญาชาละวัน" then
+		-- พญาชาละวันยืน 2 ขาสวมเกราะไหล่ทองและเข็มขัดไทยตามคอนเซปต์อาร์ต
+		animStyle = "giant"
+		root.Size = Vector3.new(2.5 * scale, 2.9 * scale, 1.55 * scale)
+		root.Color = Color3.fromRGB(48, 92, 54)
+		root.Material = Enum.Material.Slate
+		makeMonsterPart(model, rootCF, { name = "CrocBelly", size = Vector3.new(1.55 * scale, 2.4 * scale, 1.62 * scale), color = Color3.fromRGB(205, 192, 132), cf = CFrame.new(0, -0.1 * scale, -0.05 * scale) })
+		makeMonsterPart(model, rootCF, { name = "GoldBelt", size = Vector3.new(2.65 * scale, 0.85 * scale, 1.68 * scale), color = accCol, material = Enum.Material.Metal, cf = CFrame.new(0, -1.0 * scale, 0) })
+		head = makeMonsterPart(model, rootCF, { name = "Head", size = Vector3.new(1.9 * scale, 1.25 * scale, 2.8 * scale), color = Color3.fromRGB(54, 108, 60), cf = CFrame.new(0, 2.15 * scale, -0.75 * scale), lightColor = accCol, lightBrightness = 2.0, lightRange = 28 })
+		for _, s in ipairs({ -1, 1 }) do
+			for _, tz in ipairs({ -1.0, -0.5, 0.0 }) do
+				makeMonsterPart(model, head.CFrame, { name = "Tooth", size = Vector3.new(0.18 * scale, 0.35 * scale, 0.18 * scale), color = Color3.fromRGB(255, 255, 245), cf = CFrame.new(s * 0.82 * scale, -0.58 * scale, tz * scale) })
+			end
+			makeMonsterPart(model, rootCF, { name = "GoldPauldron", size = Vector3.new(1.15 * scale, 0.72 * scale, 1.3 * scale), color = accCol, material = Enum.Material.Metal, cf = CFrame.new(s * 1.75 * scale, 1.25 * scale, 0) })
+			makeMonsterPart(model, rootCF, { name = "Arm", size = Vector3.new(0.9 * scale, 2.35 * scale, 0.9 * scale), color = Color3.fromRGB(48, 92, 54), cf = CFrame.new(s * 1.75 * scale, 0.05 * scale, -0.15 * scale) })
+			makeMonsterPart(model, rootCF, { name = "Leg", size = Vector3.new(0.95 * scale, 2.1 * scale, 0.95 * scale), color = Color3.fromRGB(48, 92, 54), cf = CFrame.new(s * 0.68 * scale, -2.35 * scale, 0) })
+		end
+		addEyesOnHead(model, head.CFrame, scale, Color3.fromRGB(255, 215, 55), 0.25, 0.62, 0.62)
+		makeMonsterPart(model, rootCF, { name = "CrocTail", size = Vector3.new(1.05 * scale, 0.85 * scale, 3.4 * scale), color = Color3.fromRGB(42, 82, 48), cf = CFrame.new(0, -1.2 * scale, 2.2 * scale) * CFrame.Angles(math.rad(15), 0, 0) })
+
+	elseif name == "จระเข้ยักษ์" then
 		animStyle = "quadruped"
-		local isKing = (name == "[บอส] พญาชาละวัน")
+		local isKing = false
 		root.Size = Vector3.new(2.5 * scale, 1.35 * scale, 4.8 * scale)
 		root.Material = Enum.Material.Slate
 		-- เกล็ดสันหลังเรียงยาว + หางจระเข้
@@ -19725,19 +19480,22 @@ local function buildCustomMonsterAppearance(model, root, mCfg, scale, tall)
 	elseif name == "[บอส] ยักษ์วัดแจ้ง" then
 		animStyle = "giant"
 		root.Size = Vector3.new(2.7 * scale, 3.2 * scale, 1.65 * scale)
-		-- เกราะทอง + อินทรธนูไหล่ + เขี้ยวยักษ์ + ชฎายอดแหลม + กระบองยักษ์
-		makeMonsterPart(model, rootCF, { name = "GoldArmor", size = Vector3.new(2.85 * scale, 1.75 * scale, 1.78 * scale), color = accCol, material = Enum.Material.Metal, cf = CFrame.new(0, 0.45 * scale, 0) })
+		-- เกราะอกแดง-ทอง + อินทรธนูไหล่ + เขี้ยวยักษ์ + ชฎายอดแหลม + กระบองหนามเหล็กดำ
+		makeMonsterPart(model, rootCF, { name = "CrimsonArmor", size = Vector3.new(2.8 * scale, 2.0 * scale, 1.74 * scale), color = Color3.fromRGB(162, 32, 32), cf = CFrame.new(0, 0.2 * scale, 0) })
+		makeMonsterPart(model, rootCF, { name = "GoldArmor", size = Vector3.new(2.9 * scale, 0.85 * scale, 1.82 * scale), color = accCol, material = Enum.Material.Metal, cf = CFrame.new(0, 0.85 * scale, 0) })
+		makeMonsterPart(model, rootCF, { name = "GoldWaist", size = Vector3.new(2.85 * scale, 0.65 * scale, 1.8 * scale), color = accCol, material = Enum.Material.Metal, cf = CFrame.new(0, -1.1 * scale, 0) })
 		head = makeMonsterPart(model, rootCF, { name = "Head", size = Vector3.new(1.85 * scale, 1.85 * scale, 1.85 * scale), color = headCol, cf = CFrame.new(0, 2.55 * scale, 0), lightColor = accCol, lightBrightness = 2.0, lightRange = 28 })
 		addThaiChada(model, head.CFrame, scale * 1.1, accCol, 0.92)
-		addEyesOnHead(model, head.CFrame, scale, Color3.fromRGB(255, 55, 40), 0.94, 0.2, 0.45)
+		addEyesOnHead(model, head.CFrame, scale, Color3.fromRGB(255, 225, 65), 0.94, 0.2, 0.45)
 		for _, s in ipairs({ -1, 1 }) do
 			makeMonsterPart(model, head.CFrame, { name = "YakFang", size = Vector3.new(0.22 * scale, 0.62 * scale, 0.22 * scale), color = Color3.fromRGB(255, 255, 245), cf = CFrame.new(s * 0.48 * scale, -0.45 * scale, -0.95 * scale) * CFrame.Angles(math.rad(-20), 0, math.rad(s * -15)) })
 			makeMonsterPart(model, rootCF, { name = "Pauldron", size = Vector3.new(1.25 * scale, 0.65 * scale, 1.35 * scale), color = accCol, material = Enum.Material.Metal, cf = CFrame.new(s * 1.85 * scale, 1.45 * scale, 0) })
 			makeMonsterPart(model, rootCF, { name = "Arm", size = Vector3.new(0.95 * scale, 2.55 * scale, 0.95 * scale), color = bodyCol, cf = CFrame.new(s * 1.85 * scale, 0.1 * scale, 0) })
 			makeMonsterPart(model, rootCF, { name = "Leg", size = Vector3.new(1.05 * scale, 2.2 * scale, 1.05 * scale), color = bodyCol, cf = CFrame.new(s * 0.68 * scale, -2.55 * scale, 0) })
 		end
-		-- กระบองยักษ์ในมือขวา
-		makeMonsterPart(model, rootCF, { name = "GiantClub", size = Vector3.new(0.75 * scale, 5.2 * scale, 0.75 * scale), color = accCol, material = Enum.Material.Metal, cf = CFrame.new(2.25 * scale, 0.8 * scale, -1.1 * scale) * CFrame.Angles(math.rad(-28), 0, 0) })
+		-- กระบองหนามเหล็กดำในมือ
+		makeMonsterPart(model, rootCF, { name = "GiantClub", size = Vector3.new(0.75 * scale, 5.4 * scale, 0.75 * scale), color = Color3.fromRGB(68, 72, 82), material = Enum.Material.Metal, cf = CFrame.new(2.25 * scale, 0.5 * scale, -1.2 * scale) * CFrame.Angles(math.rad(-35), 0, math.rad(15)) })
+		makeMonsterPart(model, rootCF, { name = "ClubHead", size = Vector3.new(1.35 * scale, 1.65 * scale, 1.35 * scale), color = Color3.fromRGB(54, 58, 66), material = Enum.Material.Metal, shape = Enum.PartType.Ball, cf = CFrame.new(2.55 * scale, 2.4 * scale, -2.25 * scale) })
 
 	elseif name == "กินรีนักรบ" then
 		animStyle = "wings"
@@ -19809,16 +19567,18 @@ local function buildCustomMonsterAppearance(model, root, mCfg, scale, tall)
 	elseif name == "[บอสใหญ่] พญาครุฑ" then
 		animStyle = "wings"
 		root.Size = Vector3.new(2.5 * scale, 3.0 * scale, 1.5 * scale)
-		-- เกราะอกทอง + หัวครุฑจงอยปากทอง + ชฎาทอง + ปีกครุฑแดง-ทองสยายใหญ่
+		root.Color = Color3.fromRGB(238, 178, 52)
+		-- เกราะทองอร่าม + ผ้านุ่งแดง + หัวครุฑจงอยปากทอง + ชฎาทอง + ปีกครุฑสีทองสยายใหญ่ตามคอนเซปต์อาร์ต
 		makeMonsterPart(model, rootCF, { name = "GarudaArmor", size = Vector3.new(2.65 * scale, 1.8 * scale, 1.65 * scale), color = headCol, material = Enum.Material.Metal, cf = CFrame.new(0, 0.35 * scale, 0) })
-		head = makeMonsterPart(model, rootCF, { name = "Head", size = Vector3.new(1.8 * scale, 1.75 * scale, 1.8 * scale), color = bodyCol, cf = CFrame.new(0, 2.4 * scale, 0), lightColor = accCol, lightBrightness = 2.6, lightRange = 36 })
-		makeMonsterPart(model, head.CFrame, { name = "Beak", size = Vector3.new(0.68 * scale, 0.65 * scale, 1.35 * scale), color = headCol, material = Enum.Material.Neon, cf = CFrame.new(0, -0.18 * scale, -1.25 * scale) * CFrame.Angles(math.rad(-22), 0, 0) })
+		makeMonsterPart(model, rootCF, { name = "GarudaSkirt", size = Vector3.new(2.6 * scale, 1.0 * scale, 1.6 * scale), color = Color3.fromRGB(185, 36, 32), cf = CFrame.new(0, -1.1 * scale, 0) })
+		head = makeMonsterPart(model, rootCF, { name = "Head", size = Vector3.new(1.8 * scale, 1.75 * scale, 1.8 * scale), color = Color3.fromRGB(242, 186, 62), cf = CFrame.new(0, 2.4 * scale, 0), lightColor = headCol, lightBrightness = 2.6, lightRange = 36 })
+		makeMonsterPart(model, head.CFrame, { name = "Beak", size = Vector3.new(0.68 * scale, 0.65 * scale, 1.35 * scale), color = Color3.fromRGB(255, 220, 75), material = Enum.Material.Neon, cf = CFrame.new(0, -0.18 * scale, -1.25 * scale) * CFrame.Angles(math.rad(-22), 0, 0) })
 		addThaiChada(model, head.CFrame, scale * 1.05, headCol, 0.9)
-		addEyesOnHead(model, head.CFrame, scale, Color3.fromRGB(255, 235, 70), 0.92, 0.22, 0.46)
+		addEyesOnHead(model, head.CFrame, scale, Color3.fromRGB(255, 75, 35), 0.92, 0.22, 0.46)
 		for _, s in ipairs({ -1, 1 }) do
-			makeMonsterPart(model, rootCF, { name = "WingUpper", size = Vector3.new(4.4 * scale, 1.8 * scale, 0.45 * scale), color = bodyCol, cf = CFrame.new(s * 3.3 * scale, 1.2 * scale, 0.75 * scale) * CFrame.Angles(0, math.rad(s * -18), math.rad(s * 22)) })
-			makeMonsterPart(model, rootCF, { name = "WingGoldTip", size = Vector3.new(4.8 * scale, 0.75 * scale, 0.48 * scale), color = headCol, material = Enum.Material.Neon, cf = CFrame.new(s * 3.55 * scale, 0.25 * scale, 0.78 * scale) * CFrame.Angles(0, math.rad(s * -18), math.rad(s * 14)) })
-			makeMonsterPart(model, rootCF, { name = "Arm", size = Vector3.new(0.88 * scale, 2.35 * scale, 0.88 * scale), color = bodyCol, cf = CFrame.new(s * 1.72 * scale, 0.1 * scale, 0) })
+			makeMonsterPart(model, rootCF, { name = "WingUpper", size = Vector3.new(4.8 * scale, 1.9 * scale, 0.42 * scale), color = Color3.fromRGB(245, 192, 58), material = Enum.Material.Metal, cf = CFrame.new(s * 3.4 * scale, 1.45 * scale, 0.72 * scale) * CFrame.Angles(0, math.rad(s * -16), math.rad(s * 28)) })
+			makeMonsterPart(model, rootCF, { name = "WingGoldTip", size = Vector3.new(5.2 * scale, 0.85 * scale, 0.45 * scale), color = Color3.fromRGB(255, 224, 95), material = Enum.Material.Neon, cf = CFrame.new(s * 3.7 * scale, 0.4 * scale, 0.76 * scale) * CFrame.Angles(0, math.rad(s * -16), math.rad(s * 18)) })
+			makeMonsterPart(model, rootCF, { name = "Arm", size = Vector3.new(0.88 * scale, 2.35 * scale, 0.88 * scale), color = Color3.fromRGB(238, 178, 52), cf = CFrame.new(s * 1.72 * scale, 0.1 * scale, 0) })
 			makeMonsterPart(model, rootCF, { name = "TalonLeg", size = Vector3.new(0.85 * scale, 2.0 * scale, 0.85 * scale), color = headCol, material = Enum.Material.Metal, cf = CFrame.new(s * 0.68 * scale, -2.4 * scale, 0) })
 		end
 
@@ -20667,11 +20427,11 @@ end
     </Properties>
   </Item>
   </Item>
-  <Item class="StarterPlayer" referent="RBX1037">
+  <Item class="StarterPlayer" referent="RBX1017">
     <Properties><string name="Name">StarterPlayer</string></Properties>
-    <Item class="StarterPlayerScripts" referent="RBX1038">
+    <Item class="StarterPlayerScripts" referent="RBX1018">
       <Properties><string name="Name">StarterPlayerScripts</string></Properties>
-      <Item class="LocalScript" referent="RBX1039">
+      <Item class="LocalScript" referent="RBX1019">
     <Properties>
       <string name="Name">ClientController</string>
       <ProtectedString name="Source"><![CDATA[-- ClientController.luau (StarterPlayer.StarterPlayerScripts.ClientController)

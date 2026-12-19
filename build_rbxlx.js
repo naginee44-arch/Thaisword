@@ -543,7 +543,7 @@ function buildWarpPortal(zoneId, cx, cz, title, subText, portalColor) {
       children:
         pointLightXml(portalColor, 2.6, 30) +
         promptXml(`WarpPortalPrompt_${zoneId}`, `วาร์ปไปด่าน ${zoneId}`, title, 12) +
-        billboardXml(title, subText, 6.4, portalColor, "PortalSign", 10.5, 2.8, 65),
+        billboardXml(title, subText, 12.2, portalColor, "PortalSign", 10.5, 2.8, 65),
     })
   );
 
@@ -695,26 +695,26 @@ function buildPerimeterWall() {
 function buildHub() {
   const items = [];
 
-  // พื้นหญ้ากลางคืนรอบนอก + ลานหินกลางหมู่บ้าน
-  items.push(partXml({ name: "HubOuterGrass", pos: [0, -1.8, 0], size: [220, 1.6, 220], color: [34, 64, 42], material: MAT.Grass }));
-  items.push(partXml({ name: "HubGround", pos: [0, -1, 0], size: [170, 2, 170], color: [72, 68, 80], material: MAT.Cobblestone }));
+  // พื้นหญ้าเขียวชอุ่ม + ลานดินหมู่บ้านไทยอบอุ่นตาม VIEW 1
+  items.push(partXml({ name: "HubOuterGrass", pos: [0, -1.8, 0], size: [220, 1.6, 220], color: [42, 82, 42], material: MAT.Grass }));
+  items.push(partXml({ name: "HubGround", pos: [0, -1, 0], size: [170, 2, 170], color: [58, 106, 52], material: MAT.Grass }));
 
-  // ลานวงในสไตล์วัด/หมู่บ้านไทย (ขอบทอง + อิฐแดงเข้ม)
-  items.push(partXml({ name: "HubInnerGoldBorder", pos: [0, 0.05, -4], size: [48, 0.14, 48], color: [228, 182, 58], material: MAT.Metal }));
-  items.push(partXml({ name: "HubInnerRing", pos: [0, 0.1, -4], size: [45, 0.2, 45], color: [128, 36, 36], material: MAT.Brick }));
-
-  // ทางเดินหินเชื่อมจุดสำคัญ
-  items.push(partXml({ name: "PathNorthSouth", pos: [0, 0.06, -10], size: [12, 0.18, 108], color: [112, 102, 92], material: MAT.Slate }));
-  items.push(partXml({ name: "PathEastWest", pos: [0, 0.06, 0], size: [108, 0.18, 10], color: [112, 102, 92], material: MAT.Slate }));
+  // ลานดินทรายกลางหมู่บ้าน & ทางเดินดินเชื่อมศาลา-โรงตีดาบ-ลานซ้อม-ซุ้มวาร์ป
+  items.push(partXml({ name: "HubDirtPlaza", pos: [0, 0.04, 2], size: [64, 0.16, 68], color: [164, 128, 82], material: MAT.Sand }));
+  items.push(partXml({ name: "PathNorthSouth", pos: [0, 0.06, -12], size: [14, 0.18, 108], color: [172, 136, 88], material: MAT.Sand }));
+  items.push(partXml({ name: "PathEastWest", pos: [0, 0.06, 0], size: [112, 0.18, 12], color: [172, 136, 88], material: MAT.Sand }));
+  // วงแหวนอิฐขอบทองรอบศาลาไทย
+  items.push(partXml({ name: "HubInnerGoldBorder", pos: [0, 0.09, -4], size: [28, 0.14, 28], color: [228, 182, 58], material: MAT.Metal }));
+  items.push(partXml({ name: "HubInnerRing", pos: [0, 0.12, -4], size: [25, 0.18, 25], color: [132, 42, 38], material: MAT.Brick }));
   // พื้นลานซุ้มประตูวาร์ป 5 ด่าน (ฝั่งทิศเหนือ)
   items.push(
     partXml({
       name: "PortalPlazaFloor",
       pos: [0, 0.12, -58],
       size: [116, 0.25, 22],
-      color: [54, 52, 68],
-      material: MAT.Slate,
-      children: billboardXml("ซุ้มประตูวาร์ป 5 ด่าน", "ด่าน 1 เข้าได้ทันที | ด่าน 2-5 ปลดล็อกเมื่อพลังถึง!", 14, [255, 224, 105]),
+      color: [72, 66, 78],
+      material: MAT.Cobblestone,
+      children: billboardXml("ซุ้มประตูวาร์ป 5 ด่าน", "ด่าน 1 เข้าได้ทันที | ด่าน 2-5 ปลดล็อกเมื่อพลังถึง!", 22.5, [255, 224, 105], "SignBillboard", 13.0, 3.0, 80),
     })
   );
   items.push(partXml({ name: "PortalPlazaTrim", pos: [0, 0.16, -47], size: [116, 0.2, 1.0], color: [242, 196, 58], material: MAT.Metal }));
@@ -785,7 +785,14 @@ function buildHub() {
     })
   );
 
-  // ซุ้มเปิดผอบ / สุ่มเครื่องราง (ฝั่งตะวันตกเฉียงใต้ของ Hub)
+  // เตาหลอมเหล็กไฟลุก + ถังไม้ + หีบสมบัติข้างโรงตีดาบ (ตาม VIEW 1)
+  items.push(partXml({ name: "ForgeFurnace", pos: [-44, 3.2, -20], size: [5.5, 6.4, 4.5], color: [96, 92, 94], material: MAT.Cobblestone }));
+  items.push(partXml({ name: "ForgeFire", pos: [-44, 2.2, -17.6], size: [3.2, 2.4, 0.8], color: [255, 115, 32], material: MAT.Neon, children: pointLightXml([255, 125, 40], 2.6, 26) }));
+  items.push(partXml({ name: "ForgeBarrel", pos: [-33, 1.5, -18], size: [2.8, 2.2, 2.2], color: [118, 72, 38], material: MAT.Wood, shape: 2, rotZ: 90 }));
+  items.push(partXml({ name: "ForgeChest", pos: [-33, 1.2, -6], size: [3.4, 2.2, 2.4], color: [132, 74, 36], material: MAT.Wood }));
+  items.push(partXml({ name: "ForgeChestGold", pos: [-33, 2.0, -6], size: [3.6, 0.4, 2.6], color: [245, 200, 62], material: MAT.Metal }));
+
+  // ซุ้มเปิดผอบโดมแก้วเรืองแสง (ตาม VIEW 1 ด้านขวา)
   items.push(
     buildThaiSala(
       "AmuletGachaShrine",
@@ -803,25 +810,41 @@ function buildHub() {
       name: "GachaPedestal",
       pos: [-34, 1.5, 18],
       size: [4.2, 3, 4.2],
-      color: [205, 110, 255],
-      material: MAT.Neon,
+      color: [228, 182, 58],
+      material: MAT.Metal,
       children:
-        pointLightXml([205, 115, 255], 2.4, 22) +
-        promptXml("GachaPrompt", "เปิดผอบสุ่มเครื่องราง (500 เหรียญ)", "ผอบอาคม"),
+        pointLightXml([135, 225, 255], 2.6, 26) +
+        promptXml("GachaPrompt", "เปิดผอบสุ่มเครื่องราง (500 เหรียญ)", "ผอบแก้วอาคม"),
     })
   );
+  items.push(partXml({ name: "GachaCrystalDome", pos: [-34, 4.8, 18], size: [4.2, 4.2, 4.2], color: [145, 232, 255], material: MAT.Neon, shape: 0, transparency: 0.45, canCollide: false }));
 
-  // พื้นลานซ้อมฟันดาบ (ฝั่งตะวันออกของ Hub)
+  // พื้นลานซ้อมฟันดาบ + รั้วไม้ล้อมลานซ้อม + ชั้นวางดาบไม้ (ตาม VIEW 1)
   items.push(
     partXml({
       name: "TrainingGround",
       pos: [38, 0.1, 0],
-      size: [20, 0.25, 66],
-      color: [122, 82, 48],
-      material: MAT.WoodPlanks,
-      children: billboardXml("ลานซ้อมฟันดาบ 5 ขั้น", "ฟันหุ่นเพิ่มพลังเพื่อปลดล็อกวาร์ปด่าน 2-5!", 9, [110, 235, 255]),
+      size: [24, 0.25, 68],
+      color: [162, 126, 78],
+      material: MAT.Sand,
+      children: billboardXml("ลานซ้อมฟันดาบ 5 ขั้น", "กด [E] ที่หุ่นเพื่อออโต้ฟันปลดล็อกด่าน!", 12.5, [110, 235, 255], "SignBillboard", 10.0, 2.6, 60),
     })
   );
+  // รั้วไม้คอกล้อมลานซ้อม (เว้นทางเข้าฝั่งตะวันตกตรงกลาง)
+  for (const rz of [-34, 34]) {
+    items.push(partXml({ name: "TrainFenceRail", pos: [38, 2.2, rz], size: [24, 0.45, 0.45], color: [118, 74, 40], material: MAT.Wood }));
+    items.push(partXml({ name: "TrainFenceRailLow", pos: [38, 1.1, rz], size: [24, 0.4, 0.4], color: [118, 74, 40], material: MAT.Wood }));
+  }
+  for (const rz of [-22, 22]) {
+    items.push(partXml({ name: "TrainFenceSide", pos: [26, 2.2, rz], size: [0.45, 0.45, 22], color: [118, 74, 40], material: MAT.Wood }));
+    items.push(partXml({ name: "TrainFenceSideLow", pos: [26, 1.1, rz], size: [0.4, 0.4, 22], color: [118, 74, 40], material: MAT.Wood }));
+  }
+  // แผงร้านค้าหมู่บ้าน & ชั้นวางอาวุธ + โอ่งดินเผา (ตาม VIEW 1)
+  items.push(partXml({ name: "MarketStallRoof", pos: [24, 7.2, 42], size: [10, 0.8, 7], color: [168, 128, 66], material: MAT.Grass, rotX: 14 }));
+  items.push(partXml({ name: "MarketStallCounter", pos: [24, 2.0, 42], size: [8.5, 2.4, 3.2], color: [118, 72, 38], material: MAT.WoodPlanks }));
+  for (const [jx, jz] of [[18, 42], [29, 43], [-22, 24]]) {
+    items.push(partXml({ name: "ClayJar", pos: [jx, 1.3, jz], size: [2.2, 2.4, 2.2], color: [152, 86, 52], material: MAT.Brick, shape: 0 }));
+  }
 
   // ซุ้มประตูวาร์ปด่าน 1 - 5 เรียงสวยงามทางทิศเหนือของลานกลาง
   const portalConfigs = [
@@ -888,7 +911,7 @@ function buildNextZoneGate(targetZoneId, cx, cz, rotY, title, sub, glowColor, pi
       children:
         pointLightXml(glowColor, 2.2, 26) +
         promptXml(`WarpPortalPrompt_${targetZoneId}`, `ข้ามไปด่าน ${targetZoneId}`, title, 14) +
-        billboardXml(title, sub, 5.8, glowColor, "NextZoneSign", 9.5, 2.6, 55),
+        billboardXml(title, sub, 9.8, glowColor, "NextZoneSign", 9.5, 2.6, 55),
     })
   );
   return modelXml(`Gate_ToZone${targetZoneId}`, parts.join("\n"));

@@ -1291,7 +1291,8 @@ RunService.RenderStepped:Connect(function(dt)
 	local isMoving = speed > 1.2
 	local walkRatio = math.clamp(speed / 16, 0, 2.2)
 
-	local waist, waistBase = getJointWithBase(char, { "Waist", "RootJoint" })
+	local rootJoint, rootBase = getJointWithBase(char, { "Root", "RootJoint" })
+	local waist, waistBase = getJointWithBase(char, { "Waist" })
 	local rShoulder, rShBase = getJointWithBase(char, { "RightShoulder", "Right Shoulder" })
 	local lShoulder, lShBase = getJointWithBase(char, { "LeftShoulder", "Left Shoulder" })
 	local rElbow, rElBase = getJointWithBase(char, { "RightElbow" })
@@ -1300,7 +1301,8 @@ RunService.RenderStepped:Connect(function(dt)
 	local swordCfg = GameConfig.Swords[State.SwordId] or GameConfig.Swords[1]
 	local isDual = (swordCfg.WeaponStyle == "Dual")
 
-	-- 1) ท่ายืนถือดาบ & ท่าวิ่งโน้มตัว (ซ้อนบน BaseC0 อย่างนุ่มนวล)
+	-- 1) ท่ายืนถือดาบ & ท่าวิ่งโน้มตัว
+	local rootOff = CFrame.new()
 	local waistOff = CFrame.new()
 	local rShOff = CFrame.Angles(math.rad(18), 0, math.rad(10))
 	local lShOff = CFrame.Angles(math.rad(isDual and 18 or 4), 0, math.rad(-8))
@@ -1320,47 +1322,50 @@ RunService.RenderStepped:Connect(function(dt)
 		lShOff = CFrame.Angles(math.rad(isDual and 24 or 6) - math.rad(breath * 3), math.rad(8), math.rad(-12))
 	end
 
-	-- 2) ท่าฟันดาบคอมโบ 3 จังหวะ (C0 ไม่โดน Animate เขียนทับ!)
+	-- 2) ท่าฟันดาบคอมโบ 3 จังหวะ (จังหวะ 1 หมุนตัว 360° / จังหวะ 2 เอนตัวตวัด / จังหวะ 3 กระโดดตีลังกาหน้า 360° ฟันผ่ากลาง!)
 	local swingElapsed = os.clock() - SwingAnimStart
+	local activeDur = (SwingComboIndex == 3) and 0.44 or SwingAnimDuration
 	local lerpAlpha = 0.25
-	if swingElapsed < SwingAnimDuration then
-		lerpAlpha = 0.65
-		local t = math.clamp(swingElapsed / SwingAnimDuration, 0, 1)
-		local p = 1 - (1 - t) * (1 - t) -- ease out
+	if swingElapsed < activeDur then
+		lerpAlpha = 0.72
+		local t = math.clamp(swingElapsed / activeDur, 0, 1)
+		local p = 1 - (1 - t) * (1 - t)
 		local s = math.sin(t * math.pi)
 
 		if SwingComboIndex == 1 then
-			-- จังหวะ 1: ง้างแขนขวาแล้วฟันเฉียงขวาไปซ้ายเต็มแรง + บิดลำตัว
-			waistOff = CFrame.Angles(math.rad(-10 * s), math.rad(-42 + p * 92), 0)
-			rShOff = CFrame.Angles(math.rad(135 - p * 175), math.rad(-40 + p * 85), math.rad(35 - p * 65))
-			rElOff = CFrame.Angles(math.rad(35 * (1 - s * 0.6)), 0, 0)
-			if isDual then
-				lShOff = CFrame.Angles(math.rad(-25 + s * 40), math.rad(20), math.rad(-25))
-			end
+			-- จังหวะ 1: หมุนตัว 360° ฟันเฉียงรอบวง
+			rootOff = CFrame.new(0, s * 0.55, 0) * CFrame.Angles(math.rad(-10 * s), -p * math.pi * 2, 0)
+			waistOff = CFrame.Angles(math.rad(-10 * s), math.rad(-30 + p * 60), 0)
+			rShOff = CFrame.Angles(math.rad(120 - p * 155), math.rad(-40 + p * 85), math.rad(35 - p * 65))
+			rElOff = CFrame.Angles(math.rad(28 * (1 - s * 0.5)), 0, 0)
 		elseif SwingComboIndex == 2 then
-			-- จังหวะ 2: ตวัดกลับซ้ายไปขวา (หรือฟันมือซ้ายถ้าถือดาบคู่)
-			waistOff = CFrame.Angles(math.rad(8 * s), math.rad(46 - p * 96), 0)
+			-- จังหวะ 2: เอนตัวตวัดดาบเฉียงขึ้น
+			rootOff = CFrame.new(0, s * 0.75, -s * 0.4) * CFrame.Angles(math.rad(14 * s), math.rad(48 - p * 96), math.rad(-16 * s))
+			waistOff = CFrame.Angles(math.rad(8 * s), math.rad(35 - p * 70), 0)
 			if isDual then
 				lShOff = CFrame.Angles(math.rad(135 - p * 175), math.rad(40 - p * 85), math.rad(-35 + p * 65))
-				rShOff = CFrame.Angles(math.rad(-20 + s * 35), math.rad(-20), math.rad(25))
 			else
 				rShOff = CFrame.Angles(math.rad(-45 + p * 185), math.rad(55 - p * 115), math.rad(-40 + p * 75))
-				rElOff = CFrame.Angles(math.rad(28), 0, 0)
 			end
 		else
-			-- จังหวะ 3: ยกเหนือหัวฟันผ่ากลางหนักหน่วง (ดาบคู่ฟันไขว้สองมือ!)
-			waistOff = CFrame.Angles(math.rad(22 - p * 52), math.rad(10 * s), 0)
-			rShOff = CFrame.Angles(math.rad(165 - p * 205), math.rad(-15), math.rad(22 - p * 35))
-			rElOff = CFrame.Angles(math.rad(16), 0, 0)
+			-- จังหวะ 3: กระโดดตีลังกาหน้า 360° ฟันผ่ากลาง! (เห็นชัดทุกอวตารรวมถึง Skinned Mesh!)
+			local flipJumpY = math.sin(t * math.pi) * 2.6
+			local flipAngle = -p * math.pi * 2
+			rootOff = CFrame.new(0, flipJumpY, -s * 0.65) * CFrame.Angles(flipAngle, 0, 0)
+			waistOff = CFrame.Angles(math.rad(20 - p * 45), 0, 0)
+			rShOff = CFrame.Angles(math.rad(175 - p * 215), math.rad(-12), math.rad(18 - p * 30))
+			rElOff = CFrame.Angles(math.rad(14), 0, 0)
 			if isDual then
-				lShOff = CFrame.Angles(math.rad(165 - p * 205), math.rad(15), math.rad(-22 + p * 35))
-				lElOff = CFrame.Angles(math.rad(16), 0, 0)
+				lShOff = CFrame.Angles(math.rad(175 - p * 215), math.rad(12), math.rad(-18 + p * 30))
 			else
-				lShOff = CFrame.Angles(math.rad(85 - p * 110), math.rad(28), math.rad(-22))
+				lShOff = CFrame.Angles(math.rad(95 - p * 120), math.rad(22), math.rad(-20))
 			end
 		end
 	end
 
+	if rootJoint and rootBase then
+		rootJoint.C0 = rootJoint.C0:Lerp(rootBase * rootOff, lerpAlpha)
+	end
 	if waist and waistBase then
 		waist.C0 = waist.C0:Lerp(waistBase * waistOff, lerpAlpha)
 	end

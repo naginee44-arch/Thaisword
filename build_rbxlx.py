@@ -461,7 +461,7 @@ def build_warp_portal(zone_id, cx, cz, title, sub_text, portal_color) -> str:
             can_collide=False,
             children=point_light_xml(portal_color, 2.6, 30)
             + prompt_xml(f"WarpPortalPrompt_{zone_id}", f"วาร์ปไปด่าน {zone_id}", title, 12)
-            + billboard_xml(title, sub_text, 6.4, portal_color, "PortalSign", 10.5, 2.8, 65),
+            + billboard_xml(title, sub_text, 12.2, portal_color, "PortalSign", 10.5, 2.8, 65),
         )
     )
     return model_xml(f"Portal_Zone{zone_id}", "\n".join(parts))
@@ -573,19 +573,20 @@ def build_perimeter_wall() -> str:
 
 def build_hub() -> str:
     items = [
-        part_xml(name="HubOuterGrass", pos=(0, -1.8, 0), size=(220, 1.6, 220), color=(34, 64, 42), material=MAT["Grass"]),
-        part_xml(name="HubGround", pos=(0, -1, 0), size=(170, 2, 170), color=(72, 68, 80), material=MAT["Cobblestone"]),
-        part_xml(name="HubInnerGoldBorder", pos=(0, 0.05, -4), size=(48, 0.14, 48), color=(228, 182, 58), material=MAT["Metal"]),
-        part_xml(name="HubInnerRing", pos=(0, 0.1, -4), size=(45, 0.2, 45), color=(128, 36, 36), material=MAT["Brick"]),
-        part_xml(name="PathNorthSouth", pos=(0, 0.06, -10), size=(12, 0.18, 108), color=(112, 102, 92), material=MAT["Slate"]),
-        part_xml(name="PathEastWest", pos=(0, 0.06, 0), size=(108, 0.18, 10), color=(112, 102, 92), material=MAT["Slate"]),
+        part_xml(name="HubOuterGrass", pos=(0, -1.8, 0), size=(220, 1.6, 220), color=(42, 82, 42), material=MAT["Grass"]),
+        part_xml(name="HubGround", pos=(0, -1, 0), size=(170, 2, 170), color=(58, 106, 52), material=MAT["Grass"]),
+        part_xml(name="HubDirtPlaza", pos=(0, 0.04, 2), size=(64, 0.16, 68), color=(164, 128, 82), material=MAT["Sand"]),
+        part_xml(name="PathNorthSouth", pos=(0, 0.06, -12), size=(14, 0.18, 108), color=(172, 136, 88), material=MAT["Sand"]),
+        part_xml(name="PathEastWest", pos=(0, 0.06, 0), size=(112, 0.18, 12), color=(172, 136, 88), material=MAT["Sand"]),
+        part_xml(name="HubInnerGoldBorder", pos=(0, 0.09, -4), size=(28, 0.14, 28), color=(228, 182, 58), material=MAT["Metal"]),
+        part_xml(name="HubInnerRing", pos=(0, 0.12, -4), size=(25, 0.18, 25), color=(132, 42, 38), material=MAT["Brick"]),
         part_xml(
             name="PortalPlazaFloor",
             pos=(0, 0.12, -58),
             size=(116, 0.25, 22),
-            color=(54, 52, 68),
-            material=MAT["Slate"],
-            children=billboard_xml("ซุ้มประตูวาร์ป 5 ด่าน", "ด่าน 1 เข้าได้ทันที | ด่าน 2-5 ปลดล็อกเมื่อพลังถึง!", 14, (255, 224, 105)),
+            color=(72, 66, 78),
+            material=MAT["Cobblestone"],
+            children=billboard_xml("ซุ้มประตูวาร์ป 5 ด่าน", "ด่าน 1 เข้าได้ทันที | ด่าน 2-5 ปลดล็อกเมื่อพลังถึง!", 22.5, (255, 224, 105), "SignBillboard", 13.0, 3.0, 80),
         ),
         part_xml(name="PortalPlazaTrim", pos=(0, 0.16, -47), size=(116, 0.2, 1.0), color=(242, 196, 58), material=MAT["Metal"]),
         (
@@ -620,23 +621,40 @@ def build_hub() -> str:
             material=MAT["Neon"],
             children=point_light_xml((255, 145, 50), 2.5, 22) + prompt_xml("ForgePrompt", "เปิดโรงตีดาบ / ร้านค้า", "ช่างตีดาบไทย"),
         ),
+        part_xml(name="ForgeFurnace", pos=(-44, 3.2, -20), size=(5.5, 6.4, 4.5), color=(96, 92, 94), material=MAT["Cobblestone"]),
+        part_xml(name="ForgeFire", pos=(-44, 2.2, -17.6), size=(3.2, 2.4, 0.8), color=(255, 115, 32), material=MAT["Neon"], children=point_light_xml((255, 125, 40), 2.6, 26)),
+        part_xml(name="ForgeBarrel", pos=(-33, 1.5, -18), size=(2.8, 2.2, 2.2), color=(118, 72, 38), material=MAT["Wood"], shape=2, rot_z=90),
+        part_xml(name="ForgeChest", pos=(-33, 1.2, -6), size=(3.4, 2.2, 2.4), color=(132, 74, 36), material=MAT["Wood"]),
+        part_xml(name="ForgeChestGold", pos=(-33, 2.0, -6), size=(3.6, 0.4, 2.6), color=(245, 200, 62), material=MAT["Metal"]),
         build_thai_sala("AmuletGachaShrine", -44, 0, 18, 0.76, (96, 40, 145), "ซุ้มเปิดผอบเครื่องรางไทย", "กด [E] สุ่ม กุมารทอง / นางกวัก / พญาครุฑ"),
         part_xml(
             name="GachaPedestal",
             pos=(-34, 1.5, 18),
             size=(4.2, 3, 4.2),
-            color=(205, 110, 255),
-            material=MAT["Neon"],
-            children=point_light_xml((205, 115, 255), 2.4, 22) + prompt_xml("GachaPrompt", "เปิดผอบสุ่มเครื่องราง (500 เหรียญ)", "ผอบอาคม"),
+            color=(228, 182, 58),
+            material=MAT["Metal"],
+            children=point_light_xml((135, 225, 255), 2.6, 26) + prompt_xml("GachaPrompt", "เปิดผอบสุ่มเครื่องราง (500 เหรียญ)", "ผอบแก้วอาคม"),
         ),
+        part_xml(name="GachaCrystalDome", pos=(-34, 4.8, 18), size=(4.2, 4.2, 4.2), color=(145, 232, 255), material=MAT["Neon"], shape=0, transparency=0.45, can_collide=False),
         part_xml(
             name="TrainingGround",
             pos=(38, 0.1, 0),
-            size=(20, 0.25, 66),
-            color=(122, 82, 48),
-            material=MAT["WoodPlanks"],
-            children=billboard_xml("ลานซ้อมฟันดาบ 5 ขั้น", "ฟันหุ่นเพิ่มพลังเพื่อปลดล็อกวาร์ปด่าน 2-5!", 9, (110, 235, 255)),
+            size=(24, 0.25, 68),
+            color=(162, 126, 78),
+            material=MAT["Sand"],
+            children=billboard_xml("ลานซ้อมฟันดาบ 5 ขั้น", "กด [E] ที่หุ่นเพื่อออโต้ฟันปลดล็อกด่าน!", 12.5, (110, 235, 255), "SignBillboard", 10.0, 2.6, 60),
         ),
+        part_xml(name="TrainFenceRailN", pos=(38, 2.2, -34), size=(24, 0.45, 0.45), color=(118, 74, 40), material=MAT["Wood"]),
+        part_xml(name="TrainFenceRailNL", pos=(38, 1.1, -34), size=(24, 0.4, 0.4), color=(118, 74, 40), material=MAT["Wood"]),
+        part_xml(name="TrainFenceRailS", pos=(38, 2.2, 34), size=(24, 0.45, 0.45), color=(118, 74, 40), material=MAT["Wood"]),
+        part_xml(name="TrainFenceRailSL", pos=(38, 1.1, 34), size=(24, 0.4, 0.4), color=(118, 74, 40), material=MAT["Wood"]),
+        part_xml(name="TrainFenceSideN", pos=(26, 2.2, -22), size=(0.45, 0.45, 22), color=(118, 74, 40), material=MAT["Wood"]),
+        part_xml(name="TrainFenceSideS", pos=(26, 2.2, 22), size=(0.45, 0.45, 22), color=(118, 74, 40), material=MAT["Wood"]),
+        part_xml(name="MarketStallRoof", pos=(24, 7.2, 42), size=(10, 0.8, 7), color=(168, 128, 66), material=MAT["Grass"], rot_x=14),
+        part_xml(name="MarketStallCounter", pos=(24, 2.0, 42), size=(8.5, 2.4, 3.2), color=(118, 72, 38), material=MAT["WoodPlanks"]),
+        part_xml(name="ClayJar1", pos=(18, 1.3, 42), size=(2.2, 2.4, 2.2), color=(152, 86, 52), material=MAT["Brick"], shape=0),
+        part_xml(name="ClayJar2", pos=(29, 1.3, 43), size=(2.2, 2.4, 2.2), color=(152, 86, 52), material=MAT["Brick"], shape=0),
+        part_xml(name="ClayJar3", pos=(-22, 1.3, 24), size=(2.2, 2.4, 2.2), color=(152, 86, 52), material=MAT["Brick"], shape=0),
     ]
 
     portal_configs = [
@@ -688,7 +706,7 @@ def build_next_zone_gate(target_zone_id, cx, cz, rot_y, title, sub, glow_color, 
             rot_y=rot_y,
             children=point_light_xml(glow_color, 2.2, 26)
             + prompt_xml(f"WarpPortalPrompt_{target_zone_id}", f"ข้ามไปด่าน {target_zone_id}", title, 14)
-            + billboard_xml(title, sub, 5.8, glow_color, "NextZoneSign", 9.5, 2.6, 55),
+            + billboard_xml(title, sub, 9.8, glow_color, "NextZoneSign", 9.5, 2.6, 55),
         )
     )
     return model_xml(f"Gate_ToZone{target_zone_id}", "\n".join(parts))

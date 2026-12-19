@@ -9908,7 +9908,7 @@
           <float name="BackgroundTransparency">1</float>
           <UDim2 name="Position"><XS>0.04</XS><XO>0</XO><YS>0.56</YS><YO>0</YO></UDim2>
           <UDim2 name="Size"><XS>0.92</XS><XO>0</XO><YS>0.38</YS><YO>0</YO></UDim2>
-          <string name="Text">ต้องใช้พลัง 300+ | บอส: ผีเปรต</string>
+          <string name="Text">ต้องใช้พลัง 100K+ | บอส: ผีเปรต</string>
           <Color3 name="TextColor3"><R>0.96</R><G>0.96</G><B>1</B></Color3>
           <float name="TextStrokeTransparency">0.4</float>
           <bool name="TextScaled">true</bool>
@@ -10140,7 +10140,7 @@
     <Properties>
       <string name="Name">WarpPortalPrompt_3</string>
       <string name="ActionText">วาร์ปไปด่าน 3</string>
-      <string name="ObjectText">ด่าน 3: ลุ่มน้ำโขงและหนองน้ำ</string>
+      <string name="ObjectText">ด่าน 3: ลุ่มน้ำโขงและถ้ำนาคา</string>
       <float name="MaxActivationDistance">12</float>
       <float name="HoldDuration">0</float>
       <bool name="RequiresLineOfSight">false</bool>
@@ -10169,7 +10169,7 @@
           <float name="BackgroundTransparency">1</float>
           <UDim2 name="Position"><XS>0.04</XS><XO>0</XO><YS>0.06</YS><YO>0</YO></UDim2>
           <UDim2 name="Size"><XS>0.92</XS><XO>0</XO><YS>0.50</YS><YO>0</YO></UDim2>
-          <string name="Text">ด่าน 3: ลุ่มน้ำโขงและหนองน้ำ</string>
+          <string name="Text">ด่าน 3: ลุ่มน้ำโขงและถ้ำนาคา</string>
           <Color3 name="TextColor3"><R>0.294</R><G>0.843</G><B>1.000</B></Color3>
           <float name="TextStrokeTransparency">0.35</float>
           <bool name="TextScaled">true</bool>
@@ -10182,7 +10182,7 @@
           <float name="BackgroundTransparency">1</float>
           <UDim2 name="Position"><XS>0.04</XS><XO>0</XO><YS>0.56</YS><YO>0</YO></UDim2>
           <UDim2 name="Size"><XS>0.92</XS><XO>0</XO><YS>0.38</YS><YO>0</YO></UDim2>
-          <string name="Text">ต้องใช้พลัง 2.2K+ | บอส: พญาชาละวัน</string>
+          <string name="Text">ต้องใช้พลัง 100M+ | บอส: พญาชาละวัน</string>
           <Color3 name="TextColor3"><R>0.96</R><G>0.96</G><B>1</B></Color3>
           <float name="TextStrokeTransparency">0.4</float>
           <bool name="TextScaled">true</bool>
@@ -10414,7 +10414,7 @@
     <Properties>
       <string name="Name">WarpPortalPrompt_4</string>
       <string name="ActionText">วาร์ปไปด่าน 4</string>
-      <string name="ObjectText">ด่าน 4: ถ้ำลับและหุบเขาอาถรรพ์</string>
+      <string name="ObjectText">ด่าน 4: หุบเขายักษ์</string>
       <float name="MaxActivationDistance">12</float>
       <float name="HoldDuration">0</float>
       <bool name="RequiresLineOfSight">false</bool>
@@ -10443,7 +10443,7 @@
           <float name="BackgroundTransparency">1</float>
           <UDim2 name="Position"><XS>0.04</XS><XO>0</XO><YS>0.06</YS><YO>0</YO></UDim2>
           <UDim2 name="Size"><XS>0.92</XS><XO>0</XO><YS>0.50</YS><YO>0</YO></UDim2>
-          <string name="Text">ด่าน 4: ถ้ำลับและหุบเขาอาถรรพ์</string>
+          <string name="Text">ด่าน 4: หุบเขายักษ์</string>
           <Color3 name="TextColor3"><R>1.000</R><G>0.490</G><B>0.255</B></Color3>
           <float name="TextStrokeTransparency">0.35</float>
           <bool name="TextScaled">true</bool>
@@ -10456,7 +10456,7 @@
           <float name="BackgroundTransparency">1</float>
           <UDim2 name="Position"><XS>0.04</XS><XO>0</XO><YS>0.56</YS><YO>0</YO></UDim2>
           <UDim2 name="Size"><XS>0.92</XS><XO>0</XO><YS>0.38</YS><YO>0</YO></UDim2>
-          <string name="Text">ต้องใช้พลัง 12K+ | บอส: ยักษ์วัดแจ้ง</string>
+          <string name="Text">ต้องใช้พลัง 100B+ | บอส: ยักษ์วัดแจ้ง</string>
           <Color3 name="TextColor3"><R>0.96</R><G>0.96</G><B>1</B></Color3>
           <float name="TextStrokeTransparency">0.4</float>
           <bool name="TextScaled">true</bool>
@@ -10730,7 +10730,7 @@
           <float name="BackgroundTransparency">1</float>
           <UDim2 name="Position"><XS>0.04</XS><XO>0</XO><YS>0.56</YS><YO>0</YO></UDim2>
           <UDim2 name="Size"><XS>0.92</XS><XO>0</XO><YS>0.38</YS><YO>0</YO></UDim2>
-          <string name="Text">ต้องใช้พลัง 75K+ | พญานาค &amp; พญาครุฑ</string>
+          <string name="Text">ต้องใช้พลัง 100T+ | พญาครุฑ &amp; พญานาค</string>
           <Color3 name="TextColor3"><R>0.96</R><G>0.96</G><B>1</B></Color3>
           <float name="TextStrokeTransparency">0.4</float>
           <bool name="TextScaled">true</bool>
@@ -14292,7 +14292,7 @@
   </Item>
   </Item>
   </Item>
-    <Item class="Folder" referent="RBX904">
+    <Item class="Folder" referent="RBX924">
     <Properties><string name="Name">TrainingDummies</string></Properties>
     <Item class="Model" referent="RBX815">
     <Properties><string name="Name">Dummy_1</string></Properties>
@@ -14302,7 +14302,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>0.5500</Y><Z>-26.0000</Z>
+    <X>38.0000</X><Y>0.5500</Y><Z>-28.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -14323,7 +14323,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>1.2500</Y><Z>-26.0000</Z>
+    <X>38.0000</X><Y>1.2500</Y><Z>-28.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -14344,7 +14344,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>2.7000</Y><Z>-26.0000</Z>
+    <X>38.0000</X><Y>2.7000</Y><Z>-28.0000</Z>
     <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
     <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -14365,7 +14365,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.2000</Y><Z>-26.0000</Z>
+    <X>38.0000</X><Y>5.2000</Y><Z>-28.0000</Z>
     <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
     <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -14402,7 +14402,7 @@
           <float name="BackgroundTransparency">1</float>
           <UDim2 name="Position"><XS>0.04</XS><XO>0</XO><YS>0.06</YS><YO>0</YO></UDim2>
           <UDim2 name="Size"><XS>0.92</XS><XO>0</XO><YS>0.50</YS><YO>0</YO></UDim2>
-          <string name="Text">หุ่นฟางพันเชือก (ขั้น 1)</string>
+          <string name="Text">หุ่นฟาง (ขั้น 1)</string>
           <Color3 name="TextColor3"><R>1.000</R><G>0.922</G><B>0.549</B></Color3>
           <float name="TextStrokeTransparency">0.35</float>
           <bool name="TextScaled">true</bool>
@@ -14415,7 +14415,7 @@
           <float name="BackgroundTransparency">1</float>
           <UDim2 name="Position"><XS>0.04</XS><XO>0</XO><YS>0.56</YS><YO>0</YO></UDim2>
           <UDim2 name="Size"><XS>0.92</XS><XO>0</XO><YS>0.38</YS><YO>0</YO></UDim2>
-          <string name="Text">พลัง 0+ | +5 พลัง/ครั้ง</string>
+          <string name="Text">เริ่มต้น | +10 พลัง/ครั้ง</string>
           <Color3 name="TextColor3"><R>0.96</R><G>0.96</G><B>1</B></Color3>
           <float name="TextStrokeTransparency">0.4</float>
           <bool name="TextScaled">true</bool>
@@ -14427,7 +14427,7 @@
     <Properties>
       <string name="Name">AutoTrainDummyPrompt_1</string>
       <string name="ActionText">ออโต้ฟันหุ่นนี้ (กดซ้ำเพื่อหยุด)</string>
-      <string name="ObjectText">หุ่นฟางพันเชือก (ขั้น 1)</string>
+      <string name="ObjectText">หุ่นฟาง (ขั้น 1)</string>
       <float name="MaxActivationDistance">14</float>
       <float name="HoldDuration">0</float>
       <bool name="RequiresLineOfSight">false</bool>
@@ -14440,7 +14440,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>-26.0000</Z>
+    <X>38.0000</X><Y>5.8000</Y><Z>-28.0000</Z>
     <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
@@ -14461,7 +14461,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>7.2500</Y><Z>-26.0000</Z>
+    <X>38.0000</X><Y>7.2500</Y><Z>-28.0000</Z>
     <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
     <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -14482,7 +14482,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>8.2000</Y><Z>-26.0000</Z>
+    <X>38.0000</X><Y>8.2000</Y><Z>-28.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -14503,7 +14503,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>8.5500</Y><Z>-26.0000</Z>
+    <X>38.0000</X><Y>8.5500</Y><Z>-28.0000</Z>
     <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
     <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -14524,7 +14524,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>9.4500</Y><Z>-26.0000</Z>
+    <X>38.0000</X><Y>9.4500</Y><Z>-28.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -14545,7 +14545,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>-28.9500</Z>
+    <X>38.0000</X><Y>5.8000</Y><Z>-30.9500</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -14566,7 +14566,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>-23.0500</Z>
+    <X>38.0000</X><Y>5.8000</Y><Z>-25.0500</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -14587,7 +14587,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>3.7000</Y><Z>-26.0000</Z>
+    <X>38.0000</X><Y>3.7000</Y><Z>-28.0000</Z>
     <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
     <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -14608,7 +14608,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>4.4500</Y><Z>-26.0000</Z>
+    <X>38.0000</X><Y>4.4500</Y><Z>-28.0000</Z>
     <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
     <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -14629,7 +14629,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.2000</Y><Z>-26.0000</Z>
+    <X>38.0000</X><Y>5.2000</Y><Z>-28.0000</Z>
     <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
     <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -14650,7 +14650,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.9500</Y><Z>-26.0000</Z>
+    <X>38.0000</X><Y>5.9500</Y><Z>-28.0000</Z>
     <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
     <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -14671,7 +14671,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>6.7000</Y><Z>-26.0000</Z>
+    <X>38.0000</X><Y>6.7000</Y><Z>-28.0000</Z>
     <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
     <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -14692,7 +14692,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.3000</Y><Z>-26.0000</Z>
+    <X>38.0000</X><Y>5.3000</Y><Z>-28.0000</Z>
     <R00>1.000000</R00><R01>-0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>0.743145</R11><R12>0.669131</R12>
     <R20>-0.000000</R20><R21>-0.669131</R21><R22>0.743145</R22>
@@ -14713,7 +14713,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.3000</Y><Z>-26.0000</Z>
+    <X>38.0000</X><Y>5.3000</Y><Z>-28.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>0.743145</R11><R12>-0.669131</R12>
     <R20>0.000000</R20><R21>0.669131</R21><R22>0.743145</R22>
@@ -14734,7 +14734,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>-28.0000</Z>
+    <X>38.0000</X><Y>5.8000</Y><Z>-30.0000</Z>
     <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
@@ -14755,7 +14755,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>-27.5000</Z>
+    <X>38.0000</X><Y>5.8000</Y><Z>-29.5000</Z>
     <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
@@ -14776,7 +14776,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>-24.5000</Z>
+    <X>38.0000</X><Y>5.8000</Y><Z>-26.5000</Z>
     <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
@@ -14797,7 +14797,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>-24.0000</Z>
+    <X>38.0000</X><Y>5.8000</Y><Z>-26.0000</Z>
     <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
@@ -14821,7 +14821,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>0.5500</Y><Z>-13.0000</Z>
+    <X>38.0000</X><Y>0.5500</Y><Z>-17.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -14842,7 +14842,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>4.4000</Y><Z>-13.0000</Z>
+    <X>38.0000</X><Y>4.4000</Y><Z>-17.0000</Z>
     <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
     <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -14879,7 +14879,7 @@
           <float name="BackgroundTransparency">1</float>
           <UDim2 name="Position"><XS>0.04</XS><XO>0</XO><YS>0.06</YS><YO>0</YO></UDim2>
           <UDim2 name="Size"><XS>0.92</XS><XO>0</XO><YS>0.50</YS><YO>0</YO></UDim2>
-          <string name="Text">ต้นกล้วยซ้อม (ขั้น 2)</string>
+          <string name="Text">ต้นกล้วย (ขั้น 2)</string>
           <Color3 name="TextColor3"><R>1.000</R><G>0.922</G><B>0.549</B></Color3>
           <float name="TextStrokeTransparency">0.35</float>
           <bool name="TextScaled">true</bool>
@@ -14892,7 +14892,7 @@
           <float name="BackgroundTransparency">1</float>
           <UDim2 name="Position"><XS>0.04</XS><XO>0</XO><YS>0.56</YS><YO>0</YO></UDim2>
           <UDim2 name="Size"><XS>0.92</XS><XO>0</XO><YS>0.38</YS><YO>0</YO></UDim2>
-          <string name="Text">พลัง 120+ | +22 พลัง/ครั้ง</string>
+          <string name="Text">พลัง 500+ | +250 พลัง/ครั้ง</string>
           <Color3 name="TextColor3"><R>0.96</R><G>0.96</G><B>1</B></Color3>
           <float name="TextStrokeTransparency">0.4</float>
           <bool name="TextScaled">true</bool>
@@ -14904,7 +14904,7 @@
     <Properties>
       <string name="Name">AutoTrainDummyPrompt_2</string>
       <string name="ActionText">ออโต้ฟันหุ่นนี้ (กดซ้ำเพื่อหยุด)</string>
-      <string name="ObjectText">ต้นกล้วยซ้อม (ขั้น 2)</string>
+      <string name="ObjectText">ต้นกล้วย (ขั้น 2)</string>
       <float name="MaxActivationDistance">14</float>
       <float name="HoldDuration">0</float>
       <bool name="RequiresLineOfSight">false</bool>
@@ -14917,7 +14917,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>2.6000</Y><Z>-13.0000</Z>
+    <X>38.0000</X><Y>2.6000</Y><Z>-17.0000</Z>
     <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
     <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -14938,7 +14938,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>3.5000</Y><Z>-13.0000</Z>
+    <X>38.0000</X><Y>3.5000</Y><Z>-17.0000</Z>
     <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
     <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -14959,7 +14959,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>4.4000</Y><Z>-13.0000</Z>
+    <X>38.0000</X><Y>4.4000</Y><Z>-17.0000</Z>
     <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
     <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -14980,7 +14980,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.3000</Y><Z>-13.0000</Z>
+    <X>38.0000</X><Y>5.3000</Y><Z>-17.0000</Z>
     <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
     <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -15001,7 +15001,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>8.2000</Y><Z>-10.6000</Z>
+    <X>38.0000</X><Y>8.2000</Y><Z>-14.6000</Z>
     <R00>1.000000</R00><R01>-0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>0.913545</R11><R12>0.406737</R12>
     <R20>-0.000000</R20><R21>-0.406737</R21><R22>0.913545</R22>
@@ -15022,7 +15022,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>40.0785</X><Y>8.2000</Y><Z>-11.8000</Z>
+    <X>40.0785</X><Y>8.2000</Y><Z>-15.8000</Z>
     <R00>0.500000</R00><R01>-0.352244</R01><R02>0.791154</R02>
     <R10>0.000000</R10><R11>0.913545</R11><R12>0.406737</R12>
     <R20>-0.866025</R20><R21>-0.203368</R21><R22>0.456773</R22>
@@ -15043,7 +15043,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>40.0785</X><Y>8.2000</Y><Z>-14.2000</Z>
+    <X>40.0785</X><Y>8.2000</Y><Z>-18.2000</Z>
     <R00>-0.500000</R00><R01>-0.352244</R01><R02>0.791154</R02>
     <R10>0.000000</R10><R11>0.913545</R11><R12>0.406737</R12>
     <R20>-0.866025</R20><R21>0.203368</R21><R22>-0.456773</R22>
@@ -15064,7 +15064,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>8.2000</Y><Z>-15.4000</Z>
+    <X>38.0000</X><Y>8.2000</Y><Z>-19.4000</Z>
     <R00>-1.000000</R00><R01>-0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>0.913545</R11><R12>0.406737</R12>
     <R20>-0.000000</R20><R21>0.406737</R21><R22>-0.913545</R22>
@@ -15085,7 +15085,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>35.9215</X><Y>8.2000</Y><Z>-14.2000</Z>
+    <X>35.9215</X><Y>8.2000</Y><Z>-18.2000</Z>
     <R00>-0.500000</R00><R01>0.352244</R01><R02>-0.791154</R02>
     <R10>0.000000</R10><R11>0.913545</R11><R12>0.406737</R12>
     <R20>0.866025</R20><R21>0.203368</R21><R22>-0.456773</R22>
@@ -15106,7 +15106,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>35.9215</X><Y>8.2000</Y><Z>-11.8000</Z>
+    <X>35.9215</X><Y>8.2000</Y><Z>-15.8000</Z>
     <R00>0.500000</R00><R01>0.352244</R01><R02>-0.791154</R02>
     <R10>0.000000</R10><R11>0.913545</R11><R12>0.406737</R12>
     <R20>0.866025</R20><R21>-0.203368</R21><R22>0.456773</R22>
@@ -15130,7 +15130,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>0.5500</Y><Z>0.0000</Z>
+    <X>38.0000</X><Y>0.5500</Y><Z>-6.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -15151,7 +15151,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>1.2500</Y><Z>0.0000</Z>
+    <X>38.0000</X><Y>1.2500</Y><Z>-6.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -15172,7 +15172,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>2.7000</Y><Z>0.0000</Z>
+    <X>38.0000</X><Y>2.7000</Y><Z>-6.0000</Z>
     <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
     <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -15193,7 +15193,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.2000</Y><Z>0.0000</Z>
+    <X>38.0000</X><Y>5.2000</Y><Z>-6.0000</Z>
     <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
     <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -15230,7 +15230,7 @@
           <float name="BackgroundTransparency">1</float>
           <UDim2 name="Position"><XS>0.04</XS><XO>0</XO><YS>0.06</YS><YO>0</YO></UDim2>
           <UDim2 name="Size"><XS>0.92</XS><XO>0</XO><YS>0.50</YS><YO>0</YO></UDim2>
-          <string name="Text">หุ่นไม้สักมัดสายสิญจน์ (ขั้น 3)</string>
+          <string name="Text">หุ่นไม้สัก (ขั้น 3)</string>
           <Color3 name="TextColor3"><R>1.000</R><G>0.922</G><B>0.549</B></Color3>
           <float name="TextStrokeTransparency">0.35</float>
           <bool name="TextScaled">true</bool>
@@ -15243,7 +15243,7 @@
           <float name="BackgroundTransparency">1</float>
           <UDim2 name="Position"><XS>0.04</XS><XO>0</XO><YS>0.56</YS><YO>0</YO></UDim2>
           <UDim2 name="Size"><XS>0.92</XS><XO>0</XO><YS>0.38</YS><YO>0</YO></UDim2>
-          <string name="Text">พลัง 800+ | +95 พลัง/ครั้ง</string>
+          <string name="Text">พลัง 50K+ | +15K พลัง/ครั้ง</string>
           <Color3 name="TextColor3"><R>0.96</R><G>0.96</G><B>1</B></Color3>
           <float name="TextStrokeTransparency">0.4</float>
           <bool name="TextScaled">true</bool>
@@ -15255,7 +15255,7 @@
     <Properties>
       <string name="Name">AutoTrainDummyPrompt_3</string>
       <string name="ActionText">ออโต้ฟันหุ่นนี้ (กดซ้ำเพื่อหยุด)</string>
-      <string name="ObjectText">หุ่นไม้สักมัดสายสิญจน์ (ขั้น 3)</string>
+      <string name="ObjectText">หุ่นไม้สัก (ขั้น 3)</string>
       <float name="MaxActivationDistance">14</float>
       <float name="HoldDuration">0</float>
       <bool name="RequiresLineOfSight">false</bool>
@@ -15268,7 +15268,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>0.0000</Z>
+    <X>38.0000</X><Y>5.8000</Y><Z>-6.0000</Z>
     <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
@@ -15289,7 +15289,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>7.2500</Y><Z>0.0000</Z>
+    <X>38.0000</X><Y>7.2500</Y><Z>-6.0000</Z>
     <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
     <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -15310,7 +15310,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>8.2000</Y><Z>0.0000</Z>
+    <X>38.0000</X><Y>8.2000</Y><Z>-6.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -15331,7 +15331,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>8.5500</Y><Z>0.0000</Z>
+    <X>38.0000</X><Y>8.5500</Y><Z>-6.0000</Z>
     <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
     <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -15352,7 +15352,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>9.4500</Y><Z>0.0000</Z>
+    <X>38.0000</X><Y>9.4500</Y><Z>-6.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -15373,7 +15373,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>-2.9500</Z>
+    <X>38.0000</X><Y>5.8000</Y><Z>-8.9500</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -15394,7 +15394,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>2.9500</Z>
+    <X>38.0000</X><Y>5.8000</Y><Z>-3.0500</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -15415,7 +15415,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>3.7000</Y><Z>0.0000</Z>
+    <X>38.0000</X><Y>3.7000</Y><Z>-6.0000</Z>
     <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
     <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -15436,7 +15436,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>4.4500</Y><Z>0.0000</Z>
+    <X>38.0000</X><Y>4.4500</Y><Z>-6.0000</Z>
     <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
     <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -15457,7 +15457,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.2000</Y><Z>0.0000</Z>
+    <X>38.0000</X><Y>5.2000</Y><Z>-6.0000</Z>
     <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
     <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -15478,7 +15478,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.9500</Y><Z>0.0000</Z>
+    <X>38.0000</X><Y>5.9500</Y><Z>-6.0000</Z>
     <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
     <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -15499,7 +15499,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>6.7000</Y><Z>0.0000</Z>
+    <X>38.0000</X><Y>6.7000</Y><Z>-6.0000</Z>
     <R00>0.000000</R00><R01>-1.000000</R01><R02>0.000000</R02>
     <R10>1.000000</R10><R11>0.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -15520,7 +15520,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.3000</Y><Z>0.0000</Z>
+    <X>38.0000</X><Y>5.3000</Y><Z>-6.0000</Z>
     <R00>1.000000</R00><R01>-0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>0.743145</R11><R12>0.669131</R12>
     <R20>-0.000000</R20><R21>-0.669131</R21><R22>0.743145</R22>
@@ -15541,7 +15541,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.3000</Y><Z>0.0000</Z>
+    <X>38.0000</X><Y>5.3000</Y><Z>-6.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>0.743145</R11><R12>-0.669131</R12>
     <R20>0.000000</R20><R21>0.669131</R21><R22>0.743145</R22>
@@ -15562,7 +15562,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>-2.0000</Z>
+    <X>38.0000</X><Y>5.8000</Y><Z>-8.0000</Z>
     <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
@@ -15583,7 +15583,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>-1.5000</Z>
+    <X>38.0000</X><Y>5.8000</Y><Z>-7.5000</Z>
     <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
@@ -15604,7 +15604,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>1.5000</Z>
+    <X>38.0000</X><Y>5.8000</Y><Z>-4.5000</Z>
     <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
@@ -15625,7 +15625,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>5.8000</Y><Z>2.0000</Z>
+    <X>38.0000</X><Y>5.8000</Y><Z>-4.0000</Z>
     <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
@@ -15649,7 +15649,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>0.6500</Y><Z>13.0000</Z>
+    <X>38.0000</X><Y>0.6500</Y><Z>6.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -15670,7 +15670,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>4.8000</Y><Z>13.0000</Z>
+    <X>38.0000</X><Y>4.8000</Y><Z>6.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -15707,7 +15707,7 @@
           <float name="BackgroundTransparency">1</float>
           <UDim2 name="Position"><XS>0.04</XS><XO>0</XO><YS>0.06</YS><YO>0</YO></UDim2>
           <UDim2 name="Size"><XS>0.92</XS><XO>0</XO><YS>0.50</YS><YO>0</YO></UDim2>
-          <string name="Text">ศิลาอักขระ (ขั้น 4)</string>
+          <string name="Text">เสาหินอักขระ (ขั้น 4)</string>
           <Color3 name="TextColor3"><R>1.000</R><G>0.831</G><B>0.306</B></Color3>
           <float name="TextStrokeTransparency">0.35</float>
           <bool name="TextScaled">true</bool>
@@ -15720,7 +15720,7 @@
           <float name="BackgroundTransparency">1</float>
           <UDim2 name="Position"><XS>0.04</XS><XO>0</XO><YS>0.56</YS><YO>0</YO></UDim2>
           <UDim2 name="Size"><XS>0.92</XS><XO>0</XO><YS>0.38</YS><YO>0</YO></UDim2>
-          <string name="Text">พลัง 4.5K+ | +420 พลัง/ครั้ง</string>
+          <string name="Text">พลัง 100M+ | +2.5M พลัง/ครั้ง</string>
           <Color3 name="TextColor3"><R>0.96</R><G>0.96</G><B>1</B></Color3>
           <float name="TextStrokeTransparency">0.4</float>
           <bool name="TextScaled">true</bool>
@@ -15732,7 +15732,7 @@
     <Properties>
       <string name="Name">AutoTrainDummyPrompt_4</string>
       <string name="ActionText">ออโต้ฟันหุ่นนี้ (กดซ้ำเพื่อหยุด)</string>
-      <string name="ObjectText">ศิลาอักขระ (ขั้น 4)</string>
+      <string name="ObjectText">เสาหินอักขระ (ขั้น 4)</string>
       <float name="MaxActivationDistance">14</float>
       <float name="HoldDuration">0</float>
       <bool name="RequiresLineOfSight">false</bool>
@@ -15752,7 +15752,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>8.8500</Y><Z>13.0000</Z>
+    <X>38.0000</X><Y>8.8500</Y><Z>6.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -15773,7 +15773,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>36.8200</X><Y>2.8000</Y><Z>13.0000</Z>
+    <X>36.8200</X><Y>2.8000</Y><Z>6.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -15794,7 +15794,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>39.1800</X><Y>2.8000</Y><Z>13.0000</Z>
+    <X>39.1800</X><Y>2.8000</Y><Z>6.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -15815,7 +15815,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>36.8200</X><Y>4.2500</Y><Z>13.0000</Z>
+    <X>36.8200</X><Y>4.2500</Y><Z>6.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -15836,7 +15836,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>39.1800</X><Y>4.2500</Y><Z>13.0000</Z>
+    <X>39.1800</X><Y>4.2500</Y><Z>6.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -15857,7 +15857,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>36.8200</X><Y>5.7000</Y><Z>13.0000</Z>
+    <X>36.8200</X><Y>5.7000</Y><Z>6.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -15878,7 +15878,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>39.1800</X><Y>5.7000</Y><Z>13.0000</Z>
+    <X>39.1800</X><Y>5.7000</Y><Z>6.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -15899,7 +15899,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>36.8200</X><Y>7.1500</Y><Z>13.0000</Z>
+    <X>36.8200</X><Y>7.1500</Y><Z>6.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -15920,7 +15920,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>39.1800</X><Y>7.1500</Y><Z>13.0000</Z>
+    <X>39.1800</X><Y>7.1500</Y><Z>6.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -15941,7 +15941,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>9.7000</Y><Z>13.0000</Z>
+    <X>38.0000</X><Y>9.7000</Y><Z>6.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -15965,7 +15965,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>0.6500</Y><Z>26.0000</Z>
+    <X>38.0000</X><Y>0.6500</Y><Z>17.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -15986,7 +15986,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>4.8000</Y><Z>26.0000</Z>
+    <X>38.0000</X><Y>4.8000</Y><Z>17.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -16023,7 +16023,7 @@
           <float name="BackgroundTransparency">1</float>
           <UDim2 name="Position"><XS>0.04</XS><XO>0</XO><YS>0.06</YS><YO>0</YO></UDim2>
           <UDim2 name="Size"><XS>0.92</XS><XO>0</XO><YS>0.50</YS><YO>0</YO></UDim2>
-          <string name="Text">ศิลาทองคำ / เหล็กไหล (ขั้น 5)</string>
+          <string name="Text">ศิลาทองคำ (ขั้น 5)</string>
           <Color3 name="TextColor3"><R>1.000</R><G>0.843</G><B>0.275</B></Color3>
           <float name="TextStrokeTransparency">0.35</float>
           <bool name="TextScaled">true</bool>
@@ -16036,7 +16036,7 @@
           <float name="BackgroundTransparency">1</float>
           <UDim2 name="Position"><XS>0.04</XS><XO>0</XO><YS>0.56</YS><YO>0</YO></UDim2>
           <UDim2 name="Size"><XS>0.92</XS><XO>0</XO><YS>0.38</YS><YO>0</YO></UDim2>
-          <string name="Text">พลัง 25K+ | +2.2K พลัง/ครั้ง</string>
+          <string name="Text">พลัง 100B+ | +500M พลัง/ครั้ง</string>
           <Color3 name="TextColor3"><R>0.96</R><G>0.96</G><B>1</B></Color3>
           <float name="TextStrokeTransparency">0.4</float>
           <bool name="TextScaled">true</bool>
@@ -16048,7 +16048,7 @@
     <Properties>
       <string name="Name">AutoTrainDummyPrompt_5</string>
       <string name="ActionText">ออโต้ฟันหุ่นนี้ (กดซ้ำเพื่อหยุด)</string>
-      <string name="ObjectText">ศิลาทองคำ / เหล็กไหล (ขั้น 5)</string>
+      <string name="ObjectText">ศิลาทองคำ (ขั้น 5)</string>
       <float name="MaxActivationDistance">14</float>
       <float name="HoldDuration">0</float>
       <bool name="RequiresLineOfSight">false</bool>
@@ -16068,7 +16068,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>8.8500</Y><Z>26.0000</Z>
+    <X>38.0000</X><Y>8.8500</Y><Z>17.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -16089,7 +16089,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>36.8200</X><Y>2.8000</Y><Z>26.0000</Z>
+    <X>36.8200</X><Y>2.8000</Y><Z>17.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -16110,7 +16110,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>39.1800</X><Y>2.8000</Y><Z>26.0000</Z>
+    <X>39.1800</X><Y>2.8000</Y><Z>17.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -16131,7 +16131,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>36.8200</X><Y>4.2500</Y><Z>26.0000</Z>
+    <X>36.8200</X><Y>4.2500</Y><Z>17.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -16152,7 +16152,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>39.1800</X><Y>4.2500</Y><Z>26.0000</Z>
+    <X>39.1800</X><Y>4.2500</Y><Z>17.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -16173,7 +16173,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>36.8200</X><Y>5.7000</Y><Z>26.0000</Z>
+    <X>36.8200</X><Y>5.7000</Y><Z>17.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -16194,7 +16194,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>39.1800</X><Y>5.7000</Y><Z>26.0000</Z>
+    <X>39.1800</X><Y>5.7000</Y><Z>17.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -16215,7 +16215,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>36.8200</X><Y>7.1500</Y><Z>26.0000</Z>
+    <X>36.8200</X><Y>7.1500</Y><Z>17.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -16236,7 +16236,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>39.1800</X><Y>7.1500</Y><Z>26.0000</Z>
+    <X>39.1800</X><Y>7.1500</Y><Z>17.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -16257,7 +16257,7 @@
       <bool name="Anchored">true</bool>
       <bool name="CanCollide">true</bool>
       <CoordinateFrame name="CFrame">
-    <X>38.0000</X><Y>9.7000</Y><Z>26.0000</Z>
+    <X>38.0000</X><Y>9.7000</Y><Z>17.0000</Z>
     <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
     <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
     <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
@@ -16273,10 +16273,326 @@
     
   </Item>
   </Item>
+<Item class="Model" referent="RBX923">
+    <Properties><string name="Name">Dummy_6</string></Properties>
+    <Item class="Part" referent="RBX911">
+    <Properties>
+      <string name="Name">Pedestal</string>
+      <bool name="Anchored">true</bool>
+      <bool name="CanCollide">true</bool>
+      <CoordinateFrame name="CFrame">
+    <X>38.0000</X><Y>0.6500</Y><Z>28.0000</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+  </CoordinateFrame>
+      <Vector3 name="size"><X>6.4</X><Y>1.3</Y><Z>6.4</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4282532940</Color3uint8>
+      <token name="Material">1536</token>
+      <float name="Transparency">0</float>
+      <token name="TopSurface">0</token>
+      <token name="BottomSurface">0</token>
+      <token name="shape">1</token>
+    </Properties>
+    
   </Item>
-    <Item class="Folder" referent="RBX1251">
+<Item class="Part" referent="RBX912">
+    <Properties>
+      <string name="Name">Torso</string>
+      <bool name="Anchored">true</bool>
+      <bool name="CanCollide">true</bool>
+      <CoordinateFrame name="CFrame">
+    <X>38.0000</X><Y>4.8000</Y><Z>28.0000</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+  </CoordinateFrame>
+      <Vector3 name="size"><X>2.3</X><Y>7.2</Y><Z>3.2</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4280689206</Color3uint8>
+      <token name="Material">1088</token>
+      <float name="Transparency">0</float>
+      <token name="TopSurface">0</token>
+      <token name="BottomSurface">0</token>
+      <token name="shape">1</token>
+    </Properties>
+    <Item class="BillboardGui" referent="RBX905">
+    <Properties>
+      <string name="Name">SignBillboard</string>
+      <bool name="AlwaysOnTop">false</bool>
+      <float name="MaxDistance">32</float>
+      <UDim2 name="Size"><XS>6.2</XS><XO>0</XO><YS>1.85</YS><YO>0</YO></UDim2>
+      <Vector3 name="StudsOffset"><X>0</X><Y>4.2</Y><Z>0</Z></Vector3>
+    </Properties>
+    <Item class="Frame" referent="RBX906">
+      <Properties>
+        <string name="Name">Card</string>
+        <Color3 name="BackgroundColor3"><R>0.08</R><G>0.07</G><B>0.12</B></Color3>
+        <float name="BackgroundTransparency">0.28</float>
+        <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
+      </Properties>
+      <Item class="UICorner" referent="RBX907">
+        <Properties><UDim name="CornerRadius"><S>0</S><O>8</O></UDim></Properties>
+      </Item>
+      <Item class="TextLabel" referent="RBX908">
+        <Properties>
+          <string name="Name">Title</string>
+          <float name="BackgroundTransparency">1</float>
+          <UDim2 name="Position"><XS>0.04</XS><XO>0</XO><YS>0.06</YS><YO>0</YO></UDim2>
+          <UDim2 name="Size"><XS>0.92</XS><XO>0</XO><YS>0.50</YS><YO>0</YO></UDim2>
+          <string name="Text">แท่นเหล็กไหล (ขั้น 6)</string>
+          <Color3 name="TextColor3"><R>0.725</R><G>0.412</G><B>1.000</B></Color3>
+          <float name="TextStrokeTransparency">0.35</float>
+          <bool name="TextScaled">true</bool>
+          <token name="Font">4</token>
+        </Properties>
+      </Item>
+      <Item class="TextLabel" referent="RBX904">
+        <Properties>
+          <string name="Name">Sub</string>
+          <float name="BackgroundTransparency">1</float>
+          <UDim2 name="Position"><XS>0.04</XS><XO>0</XO><YS>0.56</YS><YO>0</YO></UDim2>
+          <UDim2 name="Size"><XS>0.92</XS><XO>0</XO><YS>0.38</YS><YO>0</YO></UDim2>
+          <string name="Text">พลัง 100T+ | +100B พลัง/ครั้ง</string>
+          <Color3 name="TextColor3"><R>0.96</R><G>0.96</G><B>1</B></Color3>
+          <float name="TextStrokeTransparency">0.4</float>
+          <bool name="TextScaled">true</bool>
+          <token name="Font">39</token>
+        </Properties>
+      </Item>
+    </Item>
+  </Item><Item class="ProximityPrompt" referent="RBX909">
+    <Properties>
+      <string name="Name">AutoTrainDummyPrompt_6</string>
+      <string name="ActionText">ออโต้ฟันหุ่นนี้ (กดซ้ำเพื่อหยุด)</string>
+      <string name="ObjectText">แท่นเหล็กไหล (ขั้น 6)</string>
+      <float name="MaxActivationDistance">14</float>
+      <float name="HoldDuration">0</float>
+      <bool name="RequiresLineOfSight">false</bool>
+    </Properties>
+  </Item><Item class="PointLight" referent="RBX910">
+    <Properties>
+      <string name="Name">PointLight</string>
+      <Color3 name="Color"><R>0.725</R><G>0.412</G><B>1.000</B></Color3>
+      <float name="Brightness">2.0</float>
+      <float name="Range">18</float>
+    </Properties>
+  </Item>
+  </Item>
+<Item class="Part" referent="RBX913">
+    <Properties>
+      <string name="Name">SteleTop</string>
+      <bool name="Anchored">true</bool>
+      <bool name="CanCollide">true</bool>
+      <CoordinateFrame name="CFrame">
+    <X>38.0000</X><Y>8.8500</Y><Z>28.0000</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+  </CoordinateFrame>
+      <Vector3 name="size"><X>1.85</X><Y>1.2</Y><Z>2.5</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4280689206</Color3uint8>
+      <token name="Material">1088</token>
+      <float name="Transparency">0</float>
+      <token name="TopSurface">0</token>
+      <token name="BottomSurface">0</token>
+      <token name="shape">1</token>
+    </Properties>
+    
+  </Item>
+<Item class="Part" referent="RBX914">
+    <Properties>
+      <string name="Name">RuneGlyph_1</string>
+      <bool name="Anchored">true</bool>
+      <bool name="CanCollide">true</bool>
+      <CoordinateFrame name="CFrame">
+    <X>36.8200</X><Y>2.8000</Y><Z>28.0000</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+  </CoordinateFrame>
+      <Vector3 name="size"><X>0.12</X><Y>0.65</Y><Z>1.25</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4290338815</Color3uint8>
+      <token name="Material">288</token>
+      <float name="Transparency">0</float>
+      <token name="TopSurface">0</token>
+      <token name="BottomSurface">0</token>
+      <token name="shape">1</token>
+    </Properties>
+    
+  </Item>
+<Item class="Part" referent="RBX915">
+    <Properties>
+      <string name="Name">RuneGlyphBack_1</string>
+      <bool name="Anchored">true</bool>
+      <bool name="CanCollide">true</bool>
+      <CoordinateFrame name="CFrame">
+    <X>39.1800</X><Y>2.8000</Y><Z>28.0000</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+  </CoordinateFrame>
+      <Vector3 name="size"><X>0.12</X><Y>0.65</Y><Z>1.25</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4290338815</Color3uint8>
+      <token name="Material">288</token>
+      <float name="Transparency">0</float>
+      <token name="TopSurface">0</token>
+      <token name="BottomSurface">0</token>
+      <token name="shape">1</token>
+    </Properties>
+    
+  </Item>
+<Item class="Part" referent="RBX916">
+    <Properties>
+      <string name="Name">RuneGlyph_2</string>
+      <bool name="Anchored">true</bool>
+      <bool name="CanCollide">true</bool>
+      <CoordinateFrame name="CFrame">
+    <X>36.8200</X><Y>4.2500</Y><Z>28.0000</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+  </CoordinateFrame>
+      <Vector3 name="size"><X>0.12</X><Y>0.65</Y><Z>1.13</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4290338815</Color3uint8>
+      <token name="Material">288</token>
+      <float name="Transparency">0</float>
+      <token name="TopSurface">0</token>
+      <token name="BottomSurface">0</token>
+      <token name="shape">1</token>
+    </Properties>
+    
+  </Item>
+<Item class="Part" referent="RBX917">
+    <Properties>
+      <string name="Name">RuneGlyphBack_2</string>
+      <bool name="Anchored">true</bool>
+      <bool name="CanCollide">true</bool>
+      <CoordinateFrame name="CFrame">
+    <X>39.1800</X><Y>4.2500</Y><Z>28.0000</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+  </CoordinateFrame>
+      <Vector3 name="size"><X>0.12</X><Y>0.65</Y><Z>1.13</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4290338815</Color3uint8>
+      <token name="Material">288</token>
+      <float name="Transparency">0</float>
+      <token name="TopSurface">0</token>
+      <token name="BottomSurface">0</token>
+      <token name="shape">1</token>
+    </Properties>
+    
+  </Item>
+<Item class="Part" referent="RBX918">
+    <Properties>
+      <string name="Name">RuneGlyph_3</string>
+      <bool name="Anchored">true</bool>
+      <bool name="CanCollide">true</bool>
+      <CoordinateFrame name="CFrame">
+    <X>36.8200</X><Y>5.7000</Y><Z>28.0000</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+  </CoordinateFrame>
+      <Vector3 name="size"><X>0.12</X><Y>0.65</Y><Z>1.01</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4290338815</Color3uint8>
+      <token name="Material">288</token>
+      <float name="Transparency">0</float>
+      <token name="TopSurface">0</token>
+      <token name="BottomSurface">0</token>
+      <token name="shape">1</token>
+    </Properties>
+    
+  </Item>
+<Item class="Part" referent="RBX919">
+    <Properties>
+      <string name="Name">RuneGlyphBack_3</string>
+      <bool name="Anchored">true</bool>
+      <bool name="CanCollide">true</bool>
+      <CoordinateFrame name="CFrame">
+    <X>39.1800</X><Y>5.7000</Y><Z>28.0000</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+  </CoordinateFrame>
+      <Vector3 name="size"><X>0.12</X><Y>0.65</Y><Z>1.01</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4290338815</Color3uint8>
+      <token name="Material">288</token>
+      <float name="Transparency">0</float>
+      <token name="TopSurface">0</token>
+      <token name="BottomSurface">0</token>
+      <token name="shape">1</token>
+    </Properties>
+    
+  </Item>
+<Item class="Part" referent="RBX920">
+    <Properties>
+      <string name="Name">RuneGlyph_4</string>
+      <bool name="Anchored">true</bool>
+      <bool name="CanCollide">true</bool>
+      <CoordinateFrame name="CFrame">
+    <X>36.8200</X><Y>7.1500</Y><Z>28.0000</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+  </CoordinateFrame>
+      <Vector3 name="size"><X>0.12</X><Y>0.65</Y><Z>0.89</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4290338815</Color3uint8>
+      <token name="Material">288</token>
+      <float name="Transparency">0</float>
+      <token name="TopSurface">0</token>
+      <token name="BottomSurface">0</token>
+      <token name="shape">1</token>
+    </Properties>
+    
+  </Item>
+<Item class="Part" referent="RBX921">
+    <Properties>
+      <string name="Name">RuneGlyphBack_4</string>
+      <bool name="Anchored">true</bool>
+      <bool name="CanCollide">true</bool>
+      <CoordinateFrame name="CFrame">
+    <X>39.1800</X><Y>7.1500</Y><Z>28.0000</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+  </CoordinateFrame>
+      <Vector3 name="size"><X>0.12</X><Y>0.65</Y><Z>0.89</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4290338815</Color3uint8>
+      <token name="Material">288</token>
+      <float name="Transparency">0</float>
+      <token name="TopSurface">0</token>
+      <token name="BottomSurface">0</token>
+      <token name="shape">1</token>
+    </Properties>
+    
+  </Item>
+<Item class="Part" referent="RBX922">
+    <Properties>
+      <string name="Name">SteleCrown</string>
+      <bool name="Anchored">true</bool>
+      <bool name="CanCollide">true</bool>
+      <CoordinateFrame name="CFrame">
+    <X>38.0000</X><Y>9.7000</Y><Z>28.0000</Z>
+    <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+    <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+    <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+  </CoordinateFrame>
+      <Vector3 name="size"><X>0.9</X><Y>0.9</Y><Z>0.9</Z></Vector3>
+      <Color3uint8 name="Color3uint8">4285787135</Color3uint8>
+      <token name="Material">288</token>
+      <float name="Transparency">0</float>
+      <token name="TopSurface">0</token>
+      <token name="BottomSurface">0</token>
+      <token name="shape">0</token>
+    </Properties>
+    
+  </Item>
+  </Item>
+  </Item>
+    <Item class="Folder" referent="RBX1271">
     <Properties><string name="Name">MonsterZones</string></Properties>
-    <Item class="Part" referent="RBX905">
+    <Item class="Part" referent="RBX925">
     <Properties>
       <string name="Name">Zone1_Ground</string>
       <bool name="Anchored">true</bool>
@@ -16297,9 +16613,9 @@
     </Properties>
     
   </Item>
-<Item class="Model" referent="RBX915">
+<Item class="Model" referent="RBX935">
     <Properties><string name="Name">ReturnHub_Zone1</string></Properties>
-    <Item class="Part" referent="RBX906">
+    <Item class="Part" referent="RBX926">
     <Properties>
       <string name="Name">Base</string>
       <bool name="Anchored">true</bool>
@@ -16320,7 +16636,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX914">
+<Item class="Part" referent="RBX934">
     <Properties>
       <string name="Name">ReturnCore</string>
       <bool name="Anchored">true</bool>
@@ -16339,14 +16655,14 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="PointLight" referent="RBX907">
+    <Item class="PointLight" referent="RBX927">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>1.000</R><G>0.831</G><B>0.373</B></Color3>
       <float name="Brightness">2.0</float>
       <float name="Range">24</float>
     </Properties>
-  </Item><Item class="ProximityPrompt" referent="RBX908">
+  </Item><Item class="ProximityPrompt" referent="RBX928">
     <Properties>
       <string name="Name">ReturnHubPrompt</string>
       <string name="ActionText">วาร์ปกลับลานกลางหมู่บ้าน</string>
@@ -16355,7 +16671,7 @@
       <float name="HoldDuration">0</float>
       <bool name="RequiresLineOfSight">false</bool>
     </Properties>
-  </Item><Item class="BillboardGui" referent="RBX910">
+  </Item><Item class="BillboardGui" referent="RBX930">
     <Properties>
       <string name="Name">SignBillboard</string>
       <bool name="AlwaysOnTop">false</bool>
@@ -16363,17 +16679,17 @@
       <UDim2 name="Size"><XS>9.0</XS><XO>0</XO><YS>2.5</YS><YO>0</YO></UDim2>
       <Vector3 name="StudsOffset"><X>0</X><Y>4.6</Y><Z>0</Z></Vector3>
     </Properties>
-    <Item class="Frame" referent="RBX911">
+    <Item class="Frame" referent="RBX931">
       <Properties>
         <string name="Name">Card</string>
         <Color3 name="BackgroundColor3"><R>0.08</R><G>0.07</G><B>0.12</B></Color3>
         <float name="BackgroundTransparency">0.28</float>
         <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       </Properties>
-      <Item class="UICorner" referent="RBX912">
+      <Item class="UICorner" referent="RBX932">
         <Properties><UDim name="CornerRadius"><S>0</S><O>8</O></UDim></Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX913">
+      <Item class="TextLabel" referent="RBX933">
         <Properties>
           <string name="Name">Title</string>
           <float name="BackgroundTransparency">1</float>
@@ -16386,7 +16702,7 @@
           <token name="Font">4</token>
         </Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX909">
+      <Item class="TextLabel" referent="RBX929">
         <Properties>
           <string name="Name">Sub</string>
           <float name="BackgroundTransparency">1</float>
@@ -16403,7 +16719,7 @@
   </Item>
   </Item>
   </Item>
-<Item class="Part" referent="RBX916">
+<Item class="Part" referent="RBX936">
     <Properties>
       <string name="Name">Z1_DirtPath</string>
       <bool name="Anchored">true</bool>
@@ -16424,7 +16740,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX917">
+<Item class="Part" referent="RBX937">
     <Properties>
       <string name="Name">BambooFence</string>
       <bool name="Anchored">true</bool>
@@ -16445,7 +16761,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX918">
+<Item class="Part" referent="RBX938">
     <Properties>
       <string name="Name">BambooFence</string>
       <bool name="Anchored">true</bool>
@@ -16466,7 +16782,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX919">
+<Item class="Part" referent="RBX939">
     <Properties>
       <string name="Name">BambooFence</string>
       <bool name="Anchored">true</bool>
@@ -16487,7 +16803,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX920">
+<Item class="Part" referent="RBX940">
     <Properties>
       <string name="Name">BambooFence</string>
       <bool name="Anchored">true</bool>
@@ -16508,7 +16824,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX921">
+<Item class="Part" referent="RBX941">
     <Properties>
       <string name="Name">BambooFence</string>
       <bool name="Anchored">true</bool>
@@ -16529,7 +16845,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX922">
+<Item class="Part" referent="RBX942">
     <Properties>
       <string name="Name">BambooFence</string>
       <bool name="Anchored">true</bool>
@@ -16550,7 +16866,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX923">
+<Item class="Part" referent="RBX943">
     <Properties>
       <string name="Name">BambooFence</string>
       <bool name="Anchored">true</bool>
@@ -16571,7 +16887,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX924">
+<Item class="Part" referent="RBX944">
     <Properties>
       <string name="Name">BambooFence</string>
       <bool name="Anchored">true</bool>
@@ -16592,7 +16908,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX925">
+<Item class="Part" referent="RBX945">
     <Properties>
       <string name="Name">BambooFence</string>
       <bool name="Anchored">true</bool>
@@ -16613,7 +16929,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX926">
+<Item class="Part" referent="RBX946">
     <Properties>
       <string name="Name">BambooFence</string>
       <bool name="Anchored">true</bool>
@@ -16634,7 +16950,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX927">
+<Item class="Part" referent="RBX947">
     <Properties>
       <string name="Name">PaddyBund</string>
       <bool name="Anchored">true</bool>
@@ -16655,7 +16971,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX928">
+<Item class="Part" referent="RBX948">
     <Properties>
       <string name="Name">PaddyWater</string>
       <bool name="Anchored">true</bool>
@@ -16676,7 +16992,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX929">
+<Item class="Part" referent="RBX949">
     <Properties>
       <string name="Name">RiceCrop</string>
       <bool name="Anchored">true</bool>
@@ -16697,7 +17013,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX930">
+<Item class="Part" referent="RBX950">
     <Properties>
       <string name="Name">PaddyBund</string>
       <bool name="Anchored">true</bool>
@@ -16718,7 +17034,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX931">
+<Item class="Part" referent="RBX951">
     <Properties>
       <string name="Name">PaddyWater</string>
       <bool name="Anchored">true</bool>
@@ -16739,7 +17055,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX932">
+<Item class="Part" referent="RBX952">
     <Properties>
       <string name="Name">RiceCrop</string>
       <bool name="Anchored">true</bool>
@@ -16760,7 +17076,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX933">
+<Item class="Part" referent="RBX953">
     <Properties>
       <string name="Name">PaddyBund</string>
       <bool name="Anchored">true</bool>
@@ -16781,7 +17097,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX934">
+<Item class="Part" referent="RBX954">
     <Properties>
       <string name="Name">PaddyWater</string>
       <bool name="Anchored">true</bool>
@@ -16802,7 +17118,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX935">
+<Item class="Part" referent="RBX955">
     <Properties>
       <string name="Name">RiceCrop</string>
       <bool name="Anchored">true</bool>
@@ -16823,7 +17139,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX936">
+<Item class="Part" referent="RBX956">
     <Properties>
       <string name="Name">PaddyBund</string>
       <bool name="Anchored">true</bool>
@@ -16844,7 +17160,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX937">
+<Item class="Part" referent="RBX957">
     <Properties>
       <string name="Name">PaddyWater</string>
       <bool name="Anchored">true</bool>
@@ -16865,7 +17181,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX938">
+<Item class="Part" referent="RBX958">
     <Properties>
       <string name="Name">RiceCrop</string>
       <bool name="Anchored">true</bool>
@@ -16886,9 +17202,9 @@
     </Properties>
     
   </Item>
-<Item class="Model" referent="RBX942">
+<Item class="Model" referent="RBX962">
     <Properties><string name="Name">ThatchedHut</string></Properties>
-    <Item class="Part" referent="RBX939">
+    <Item class="Part" referent="RBX959">
     <Properties>
       <string name="Name">Base</string>
       <bool name="Anchored">true</bool>
@@ -16908,7 +17224,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX940">
+  </Item><Item class="Part" referent="RBX960">
     <Properties>
       <string name="Name">RoofL</string>
       <bool name="Anchored">true</bool>
@@ -16928,7 +17244,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX941">
+  </Item><Item class="Part" referent="RBX961">
     <Properties>
       <string name="Name">RoofR</string>
       <bool name="Anchored">true</bool>
@@ -16950,9 +17266,9 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX946">
+<Item class="Model" referent="RBX966">
     <Properties><string name="Name">ThatchedHut</string></Properties>
-    <Item class="Part" referent="RBX943">
+    <Item class="Part" referent="RBX963">
     <Properties>
       <string name="Name">Base</string>
       <bool name="Anchored">true</bool>
@@ -16972,7 +17288,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX944">
+  </Item><Item class="Part" referent="RBX964">
     <Properties>
       <string name="Name">RoofL</string>
       <bool name="Anchored">true</bool>
@@ -16992,7 +17308,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX945">
+  </Item><Item class="Part" referent="RBX965">
     <Properties>
       <string name="Name">RoofR</string>
       <bool name="Anchored">true</bool>
@@ -17014,7 +17330,7 @@
     
   </Item>
   </Item>
-<Item class="Part" referent="RBX947">
+<Item class="Part" referent="RBX967">
     <Properties>
       <string name="Name">Haystack</string>
       <bool name="Anchored">true</bool>
@@ -17035,7 +17351,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX948">
+<Item class="Part" referent="RBX968">
     <Properties>
       <string name="Name">Haystack</string>
       <bool name="Anchored">true</bool>
@@ -17056,7 +17372,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX949">
+<Item class="Part" referent="RBX969">
     <Properties>
       <string name="Name">Haystack</string>
       <bool name="Anchored">true</bool>
@@ -17077,7 +17393,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX955">
+<Item class="Part" referent="RBX975">
     <Properties>
       <string name="Name">WeretigerArenaFloor</string>
       <bool name="Anchored">true</bool>
@@ -17096,7 +17412,7 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="BillboardGui" referent="RBX951">
+    <Item class="BillboardGui" referent="RBX971">
     <Properties>
       <string name="Name">ArenaSign</string>
       <bool name="AlwaysOnTop">false</bool>
@@ -17104,17 +17420,17 @@
       <UDim2 name="Size"><XS>9.0</XS><XO>0</XO><YS>2.3</YS><YO>0</YO></UDim2>
       <Vector3 name="StudsOffset"><X>0</X><Y>9</Y><Z>0</Z></Vector3>
     </Properties>
-    <Item class="Frame" referent="RBX952">
+    <Item class="Frame" referent="RBX972">
       <Properties>
         <string name="Name">Card</string>
         <Color3 name="BackgroundColor3"><R>0.08</R><G>0.07</G><B>0.12</B></Color3>
         <float name="BackgroundTransparency">0.28</float>
         <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       </Properties>
-      <Item class="UICorner" referent="RBX953">
+      <Item class="UICorner" referent="RBX973">
         <Properties><UDim name="CornerRadius"><S>0</S><O>8</O></UDim></Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX954">
+      <Item class="TextLabel" referent="RBX974">
         <Properties>
           <string name="Name">Title</string>
           <float name="BackgroundTransparency">1</float>
@@ -17127,7 +17443,7 @@
           <token name="Font">4</token>
         </Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX950">
+      <Item class="TextLabel" referent="RBX970">
         <Properties>
           <string name="Name">Sub</string>
           <float name="BackgroundTransparency">1</float>
@@ -17143,7 +17459,7 @@
     </Item>
   </Item>
   </Item>
-<Item class="Part" referent="RBX956">
+<Item class="Part" referent="RBX976">
     <Properties>
       <string name="Name">ArenaPost</string>
       <bool name="Anchored">true</bool>
@@ -17164,7 +17480,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX958">
+<Item class="Part" referent="RBX978">
     <Properties>
       <string name="Name">ArenaTorch</string>
       <bool name="Anchored">true</bool>
@@ -17183,7 +17499,7 @@
       <token name="BottomSurface">0</token>
       <token name="shape">0</token>
     </Properties>
-    <Item class="PointLight" referent="RBX957">
+    <Item class="PointLight" referent="RBX977">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>1.000</R><G>0.569</G><B>0.216</B></Color3>
@@ -17192,7 +17508,7 @@
     </Properties>
   </Item>
   </Item>
-<Item class="Part" referent="RBX959">
+<Item class="Part" referent="RBX979">
     <Properties>
       <string name="Name">ArenaPost</string>
       <bool name="Anchored">true</bool>
@@ -17213,7 +17529,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX961">
+<Item class="Part" referent="RBX981">
     <Properties>
       <string name="Name">ArenaTorch</string>
       <bool name="Anchored">true</bool>
@@ -17232,7 +17548,7 @@
       <token name="BottomSurface">0</token>
       <token name="shape">0</token>
     </Properties>
-    <Item class="PointLight" referent="RBX960">
+    <Item class="PointLight" referent="RBX980">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>1.000</R><G>0.569</G><B>0.216</B></Color3>
@@ -17241,7 +17557,7 @@
     </Properties>
   </Item>
   </Item>
-<Item class="Part" referent="RBX962">
+<Item class="Part" referent="RBX982">
     <Properties>
       <string name="Name">ArenaPost</string>
       <bool name="Anchored">true</bool>
@@ -17262,7 +17578,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX964">
+<Item class="Part" referent="RBX984">
     <Properties>
       <string name="Name">ArenaTorch</string>
       <bool name="Anchored">true</bool>
@@ -17281,7 +17597,7 @@
       <token name="BottomSurface">0</token>
       <token name="shape">0</token>
     </Properties>
-    <Item class="PointLight" referent="RBX963">
+    <Item class="PointLight" referent="RBX983">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>1.000</R><G>0.569</G><B>0.216</B></Color3>
@@ -17290,7 +17606,7 @@
     </Properties>
   </Item>
   </Item>
-<Item class="Part" referent="RBX965">
+<Item class="Part" referent="RBX985">
     <Properties>
       <string name="Name">ArenaPost</string>
       <bool name="Anchored">true</bool>
@@ -17311,7 +17627,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX967">
+<Item class="Part" referent="RBX987">
     <Properties>
       <string name="Name">ArenaTorch</string>
       <bool name="Anchored">true</bool>
@@ -17330,7 +17646,7 @@
       <token name="BottomSurface">0</token>
       <token name="shape">0</token>
     </Properties>
-    <Item class="PointLight" referent="RBX966">
+    <Item class="PointLight" referent="RBX986">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>1.000</R><G>0.569</G><B>0.216</B></Color3>
@@ -17339,9 +17655,9 @@
     </Properties>
   </Item>
   </Item>
-<Item class="Model" referent="RBX981">
+<Item class="Model" referent="RBX1001">
     <Properties><string name="Name">Gate_ToZone2</string></Properties>
-    <Item class="Part" referent="RBX968">
+    <Item class="Part" referent="RBX988">
     <Properties>
       <string name="Name">GatePillar</string>
       <bool name="Anchored">true</bool>
@@ -17362,7 +17678,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX969">
+<Item class="Part" referent="RBX989">
     <Properties>
       <string name="Name">GateCap</string>
       <bool name="Anchored">true</bool>
@@ -17383,7 +17699,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX970">
+<Item class="Part" referent="RBX990">
     <Properties>
       <string name="Name">GatePillar</string>
       <bool name="Anchored">true</bool>
@@ -17404,7 +17720,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX971">
+<Item class="Part" referent="RBX991">
     <Properties>
       <string name="Name">GateCap</string>
       <bool name="Anchored">true</bool>
@@ -17425,7 +17741,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX972">
+<Item class="Part" referent="RBX992">
     <Properties>
       <string name="Name">GateArch</string>
       <bool name="Anchored">true</bool>
@@ -17446,7 +17762,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX980">
+<Item class="Part" referent="RBX1000">
     <Properties>
       <string name="Name">PortalCore</string>
       <bool name="Anchored">true</bool>
@@ -17465,14 +17781,14 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="PointLight" referent="RBX973">
+    <Item class="PointLight" referent="RBX993">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>0.725</R><G>0.490</G><B>1.000</B></Color3>
       <float name="Brightness">2.2</float>
       <float name="Range">26</float>
     </Properties>
-  </Item><Item class="ProximityPrompt" referent="RBX974">
+  </Item><Item class="ProximityPrompt" referent="RBX994">
     <Properties>
       <string name="Name">WarpPortalPrompt_2</string>
       <string name="ActionText">ข้ามไปด่าน 2</string>
@@ -17481,7 +17797,7 @@
       <float name="HoldDuration">0</float>
       <bool name="RequiresLineOfSight">false</bool>
     </Properties>
-  </Item><Item class="BillboardGui" referent="RBX976">
+  </Item><Item class="BillboardGui" referent="RBX996">
     <Properties>
       <string name="Name">NextZoneSign</string>
       <bool name="AlwaysOnTop">false</bool>
@@ -17489,17 +17805,17 @@
       <UDim2 name="Size"><XS>9.5</XS><XO>0</XO><YS>2.6</YS><YO>0</YO></UDim2>
       <Vector3 name="StudsOffset"><X>0</X><Y>9.8</Y><Z>0</Z></Vector3>
     </Properties>
-    <Item class="Frame" referent="RBX977">
+    <Item class="Frame" referent="RBX997">
       <Properties>
         <string name="Name">Card</string>
         <Color3 name="BackgroundColor3"><R>0.08</R><G>0.07</G><B>0.12</B></Color3>
         <float name="BackgroundTransparency">0.28</float>
         <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       </Properties>
-      <Item class="UICorner" referent="RBX978">
+      <Item class="UICorner" referent="RBX998">
         <Properties><UDim name="CornerRadius"><S>0</S><O>8</O></UDim></Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX979">
+      <Item class="TextLabel" referent="RBX999">
         <Properties>
           <string name="Name">Title</string>
           <float name="BackgroundTransparency">1</float>
@@ -17512,13 +17828,13 @@
           <token name="Font">4</token>
         </Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX975">
+      <Item class="TextLabel" referent="RBX995">
         <Properties>
           <string name="Name">Sub</string>
           <float name="BackgroundTransparency">1</float>
           <UDim2 name="Position"><XS>0.04</XS><XO>0</XO><YS>0.56</YS><YO>0</YO></UDim2>
           <UDim2 name="Size"><XS>0.92</XS><XO>0</XO><YS>0.38</YS><YO>0</YO></UDim2>
-          <string name="Text">ต้องใช้พลัง 300+</string>
+          <string name="Text">ต้องใช้พลัง 100K+</string>
           <Color3 name="TextColor3"><R>0.96</R><G>0.96</G><B>1</B></Color3>
           <float name="TextStrokeTransparency">0.4</float>
           <bool name="TextScaled">true</bool>
@@ -17529,9 +17845,9 @@
   </Item>
   </Item>
   </Item>
-<Item class="Model" referent="RBX984">
+<Item class="Model" referent="RBX1004">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX982">
+    <Item class="Part" referent="RBX1002">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -17551,7 +17867,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX983">
+  </Item><Item class="Part" referent="RBX1003">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -17573,9 +17889,9 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX987">
+<Item class="Model" referent="RBX1007">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX985">
+    <Item class="Part" referent="RBX1005">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -17595,7 +17911,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX986">
+  </Item><Item class="Part" referent="RBX1006">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -17617,9 +17933,9 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX990">
+<Item class="Model" referent="RBX1010">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX988">
+    <Item class="Part" referent="RBX1008">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -17639,7 +17955,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX989">
+  </Item><Item class="Part" referent="RBX1009">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -17661,9 +17977,9 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX993">
+<Item class="Model" referent="RBX1013">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX991">
+    <Item class="Part" referent="RBX1011">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -17683,7 +17999,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX992">
+  </Item><Item class="Part" referent="RBX1012">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -17705,9 +18021,9 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX996">
+<Item class="Model" referent="RBX1016">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX994">
+    <Item class="Part" referent="RBX1014">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -17727,7 +18043,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX995">
+  </Item><Item class="Part" referent="RBX1015">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -17749,7 +18065,7 @@
     
   </Item>
   </Item>
-<Item class="Part" referent="RBX997">
+<Item class="Part" referent="RBX1017">
     <Properties>
       <string name="Name">Zone2_Ground</string>
       <bool name="Anchored">true</bool>
@@ -17770,9 +18086,9 @@
     </Properties>
     
   </Item>
-<Item class="Model" referent="RBX1007">
+<Item class="Model" referent="RBX1027">
     <Properties><string name="Name">ReturnHub_Zone2</string></Properties>
-    <Item class="Part" referent="RBX998">
+    <Item class="Part" referent="RBX1018">
     <Properties>
       <string name="Name">Base</string>
       <bool name="Anchored">true</bool>
@@ -17793,7 +18109,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1006">
+<Item class="Part" referent="RBX1026">
     <Properties>
       <string name="Name">ReturnCore</string>
       <bool name="Anchored">true</bool>
@@ -17812,14 +18128,14 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="PointLight" referent="RBX999">
+    <Item class="PointLight" referent="RBX1019">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>1.000</R><G>0.831</G><B>0.373</B></Color3>
       <float name="Brightness">2.0</float>
       <float name="Range">24</float>
     </Properties>
-  </Item><Item class="ProximityPrompt" referent="RBX1000">
+  </Item><Item class="ProximityPrompt" referent="RBX1020">
     <Properties>
       <string name="Name">ReturnHubPrompt</string>
       <string name="ActionText">วาร์ปกลับลานกลางหมู่บ้าน</string>
@@ -17828,7 +18144,7 @@
       <float name="HoldDuration">0</float>
       <bool name="RequiresLineOfSight">false</bool>
     </Properties>
-  </Item><Item class="BillboardGui" referent="RBX1002">
+  </Item><Item class="BillboardGui" referent="RBX1022">
     <Properties>
       <string name="Name">SignBillboard</string>
       <bool name="AlwaysOnTop">false</bool>
@@ -17836,17 +18152,17 @@
       <UDim2 name="Size"><XS>9.0</XS><XO>0</XO><YS>2.5</YS><YO>0</YO></UDim2>
       <Vector3 name="StudsOffset"><X>0</X><Y>4.6</Y><Z>0</Z></Vector3>
     </Properties>
-    <Item class="Frame" referent="RBX1003">
+    <Item class="Frame" referent="RBX1023">
       <Properties>
         <string name="Name">Card</string>
         <Color3 name="BackgroundColor3"><R>0.08</R><G>0.07</G><B>0.12</B></Color3>
         <float name="BackgroundTransparency">0.28</float>
         <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       </Properties>
-      <Item class="UICorner" referent="RBX1004">
+      <Item class="UICorner" referent="RBX1024">
         <Properties><UDim name="CornerRadius"><S>0</S><O>8</O></UDim></Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX1005">
+      <Item class="TextLabel" referent="RBX1025">
         <Properties>
           <string name="Name">Title</string>
           <float name="BackgroundTransparency">1</float>
@@ -17859,7 +18175,7 @@
           <token name="Font">4</token>
         </Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX1001">
+      <Item class="TextLabel" referent="RBX1021">
         <Properties>
           <string name="Name">Sub</string>
           <float name="BackgroundTransparency">1</float>
@@ -17876,9 +18192,9 @@
   </Item>
   </Item>
   </Item>
-<Item class="Model" referent="RBX1013">
+<Item class="Model" referent="RBX1033">
     <Properties><string name="Name">AncientChedi</string></Properties>
-    <Item class="Part" referent="RBX1008">
+    <Item class="Part" referent="RBX1028">
     <Properties>
       <string name="Name">Base1</string>
       <bool name="Anchored">true</bool>
@@ -17898,7 +18214,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX1009">
+  </Item><Item class="Part" referent="RBX1029">
     <Properties>
       <string name="Name">Base2</string>
       <bool name="Anchored">true</bool>
@@ -17918,7 +18234,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX1010">
+  </Item><Item class="Part" referent="RBX1030">
     <Properties>
       <string name="Name">Bell</string>
       <bool name="Anchored">true</bool>
@@ -17938,7 +18254,7 @@
       <token name="shape">0</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX1011">
+  </Item><Item class="Part" referent="RBX1031">
     <Properties>
       <string name="Name">Spire1</string>
       <bool name="Anchored">true</bool>
@@ -17958,7 +18274,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX1012">
+  </Item><Item class="Part" referent="RBX1032">
     <Properties>
       <string name="Name">SpireTip</string>
       <bool name="Anchored">true</bool>
@@ -17980,7 +18296,7 @@
     
   </Item>
   </Item>
-<Item class="Part" referent="RBX1014">
+<Item class="Part" referent="RBX1034">
     <Properties>
       <string name="Name">RuinedTempleBase</string>
       <bool name="Anchored">true</bool>
@@ -18001,7 +18317,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1015">
+<Item class="Part" referent="RBX1035">
     <Properties>
       <string name="Name">RuinedTempleRoof</string>
       <bool name="Anchored">true</bool>
@@ -18022,7 +18338,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1016">
+<Item class="Part" referent="RBX1036">
     <Properties>
       <string name="Name">Gravestone</string>
       <bool name="Anchored">true</bool>
@@ -18043,7 +18359,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1017">
+<Item class="Part" referent="RBX1037">
     <Properties>
       <string name="Name">Gravestone</string>
       <bool name="Anchored">true</bool>
@@ -18064,7 +18380,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1018">
+<Item class="Part" referent="RBX1038">
     <Properties>
       <string name="Name">Gravestone</string>
       <bool name="Anchored">true</bool>
@@ -18085,7 +18401,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1019">
+<Item class="Part" referent="RBX1039">
     <Properties>
       <string name="Name">Gravestone</string>
       <bool name="Anchored">true</bool>
@@ -18106,7 +18422,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1020">
+<Item class="Part" referent="RBX1040">
     <Properties>
       <string name="Name">Gravestone</string>
       <bool name="Anchored">true</bool>
@@ -18127,7 +18443,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1021">
+<Item class="Part" referent="RBX1041">
     <Properties>
       <string name="Name">Gravestone</string>
       <bool name="Anchored">true</bool>
@@ -18148,7 +18464,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1022">
+<Item class="Part" referent="RBX1042">
     <Properties>
       <string name="Name">Gravestone</string>
       <bool name="Anchored">true</bool>
@@ -18169,7 +18485,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1024">
+<Item class="Part" referent="RBX1044">
     <Properties>
       <string name="Name">GhostWisp</string>
       <bool name="Anchored">true</bool>
@@ -18188,7 +18504,7 @@
       <token name="BottomSurface">0</token>
       <token name="shape">0</token>
     </Properties>
-    <Item class="PointLight" referent="RBX1023">
+    <Item class="PointLight" referent="RBX1043">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>0.451</R><G>1.000</G><B>0.647</B></Color3>
@@ -18197,7 +18513,7 @@
     </Properties>
   </Item>
   </Item>
-<Item class="Part" referent="RBX1026">
+<Item class="Part" referent="RBX1046">
     <Properties>
       <string name="Name">GhostWisp</string>
       <bool name="Anchored">true</bool>
@@ -18216,7 +18532,7 @@
       <token name="BottomSurface">0</token>
       <token name="shape">0</token>
     </Properties>
-    <Item class="PointLight" referent="RBX1025">
+    <Item class="PointLight" referent="RBX1045">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>0.451</R><G>1.000</G><B>0.647</B></Color3>
@@ -18225,7 +18541,7 @@
     </Properties>
   </Item>
   </Item>
-<Item class="Part" referent="RBX1028">
+<Item class="Part" referent="RBX1048">
     <Properties>
       <string name="Name">GhostWisp</string>
       <bool name="Anchored">true</bool>
@@ -18244,7 +18560,7 @@
       <token name="BottomSurface">0</token>
       <token name="shape">0</token>
     </Properties>
-    <Item class="PointLight" referent="RBX1027">
+    <Item class="PointLight" referent="RBX1047">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>0.451</R><G>1.000</G><B>0.647</B></Color3>
@@ -18253,7 +18569,7 @@
     </Properties>
   </Item>
   </Item>
-<Item class="Part" referent="RBX1034">
+<Item class="Part" referent="RBX1054">
     <Properties>
       <string name="Name">PretaBossArena</string>
       <bool name="Anchored">true</bool>
@@ -18272,7 +18588,7 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="BillboardGui" referent="RBX1030">
+    <Item class="BillboardGui" referent="RBX1050">
     <Properties>
       <string name="Name">ArenaSign</string>
       <bool name="AlwaysOnTop">false</bool>
@@ -18280,17 +18596,17 @@
       <UDim2 name="Size"><XS>9.0</XS><XO>0</XO><YS>2.3</YS><YO>0</YO></UDim2>
       <Vector3 name="StudsOffset"><X>0</X><Y>10</Y><Z>0</Z></Vector3>
     </Properties>
-    <Item class="Frame" referent="RBX1031">
+    <Item class="Frame" referent="RBX1051">
       <Properties>
         <string name="Name">Card</string>
         <Color3 name="BackgroundColor3"><R>0.08</R><G>0.07</G><B>0.12</B></Color3>
         <float name="BackgroundTransparency">0.28</float>
         <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       </Properties>
-      <Item class="UICorner" referent="RBX1032">
+      <Item class="UICorner" referent="RBX1052">
         <Properties><UDim name="CornerRadius"><S>0</S><O>8</O></UDim></Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX1033">
+      <Item class="TextLabel" referent="RBX1053">
         <Properties>
           <string name="Name">Title</string>
           <float name="BackgroundTransparency">1</float>
@@ -18303,7 +18619,7 @@
           <token name="Font">4</token>
         </Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX1029">
+      <Item class="TextLabel" referent="RBX1049">
         <Properties>
           <string name="Name">Sub</string>
           <float name="BackgroundTransparency">1</float>
@@ -18319,9 +18635,9 @@
     </Item>
   </Item>
   </Item>
-<Item class="Model" referent="RBX1048">
+<Item class="Model" referent="RBX1068">
     <Properties><string name="Name">Gate_ToZone3</string></Properties>
-    <Item class="Part" referent="RBX1035">
+    <Item class="Part" referent="RBX1055">
     <Properties>
       <string name="Name">GatePillar</string>
       <bool name="Anchored">true</bool>
@@ -18342,7 +18658,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1036">
+<Item class="Part" referent="RBX1056">
     <Properties>
       <string name="Name">GateCap</string>
       <bool name="Anchored">true</bool>
@@ -18363,7 +18679,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1037">
+<Item class="Part" referent="RBX1057">
     <Properties>
       <string name="Name">GatePillar</string>
       <bool name="Anchored">true</bool>
@@ -18384,7 +18700,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1038">
+<Item class="Part" referent="RBX1058">
     <Properties>
       <string name="Name">GateCap</string>
       <bool name="Anchored">true</bool>
@@ -18405,7 +18721,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1039">
+<Item class="Part" referent="RBX1059">
     <Properties>
       <string name="Name">GateArch</string>
       <bool name="Anchored">true</bool>
@@ -18426,7 +18742,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1047">
+<Item class="Part" referent="RBX1067">
     <Properties>
       <string name="Name">PortalCore</string>
       <bool name="Anchored">true</bool>
@@ -18445,14 +18761,14 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="PointLight" referent="RBX1040">
+    <Item class="PointLight" referent="RBX1060">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>0.294</R><G>0.843</G><B>1.000</B></Color3>
       <float name="Brightness">2.2</float>
       <float name="Range">26</float>
     </Properties>
-  </Item><Item class="ProximityPrompt" referent="RBX1041">
+  </Item><Item class="ProximityPrompt" referent="RBX1061">
     <Properties>
       <string name="Name">WarpPortalPrompt_3</string>
       <string name="ActionText">ข้ามไปด่าน 3</string>
@@ -18461,7 +18777,7 @@
       <float name="HoldDuration">0</float>
       <bool name="RequiresLineOfSight">false</bool>
     </Properties>
-  </Item><Item class="BillboardGui" referent="RBX1043">
+  </Item><Item class="BillboardGui" referent="RBX1063">
     <Properties>
       <string name="Name">NextZoneSign</string>
       <bool name="AlwaysOnTop">false</bool>
@@ -18469,17 +18785,17 @@
       <UDim2 name="Size"><XS>9.5</XS><XO>0</XO><YS>2.6</YS><YO>0</YO></UDim2>
       <Vector3 name="StudsOffset"><X>0</X><Y>9.8</Y><Z>0</Z></Vector3>
     </Properties>
-    <Item class="Frame" referent="RBX1044">
+    <Item class="Frame" referent="RBX1064">
       <Properties>
         <string name="Name">Card</string>
         <Color3 name="BackgroundColor3"><R>0.08</R><G>0.07</G><B>0.12</B></Color3>
         <float name="BackgroundTransparency">0.28</float>
         <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       </Properties>
-      <Item class="UICorner" referent="RBX1045">
+      <Item class="UICorner" referent="RBX1065">
         <Properties><UDim name="CornerRadius"><S>0</S><O>8</O></UDim></Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX1046">
+      <Item class="TextLabel" referent="RBX1066">
         <Properties>
           <string name="Name">Title</string>
           <float name="BackgroundTransparency">1</float>
@@ -18492,13 +18808,13 @@
           <token name="Font">4</token>
         </Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX1042">
+      <Item class="TextLabel" referent="RBX1062">
         <Properties>
           <string name="Name">Sub</string>
           <float name="BackgroundTransparency">1</float>
           <UDim2 name="Position"><XS>0.04</XS><XO>0</XO><YS>0.56</YS><YO>0</YO></UDim2>
           <UDim2 name="Size"><XS>0.92</XS><XO>0</XO><YS>0.38</YS><YO>0</YO></UDim2>
-          <string name="Text">ต้องใช้พลัง 2.2K+</string>
+          <string name="Text">ต้องใช้พลัง 100M+</string>
           <Color3 name="TextColor3"><R>0.96</R><G>0.96</G><B>1</B></Color3>
           <float name="TextStrokeTransparency">0.4</float>
           <bool name="TextScaled">true</bool>
@@ -18509,9 +18825,9 @@
   </Item>
   </Item>
   </Item>
-<Item class="Model" referent="RBX1051">
+<Item class="Model" referent="RBX1071">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX1049">
+    <Item class="Part" referent="RBX1069">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -18531,7 +18847,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX1050">
+  </Item><Item class="Part" referent="RBX1070">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -18553,9 +18869,9 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX1054">
+<Item class="Model" referent="RBX1074">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX1052">
+    <Item class="Part" referent="RBX1072">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -18575,7 +18891,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX1053">
+  </Item><Item class="Part" referent="RBX1073">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -18597,9 +18913,9 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX1057">
+<Item class="Model" referent="RBX1077">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX1055">
+    <Item class="Part" referent="RBX1075">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -18619,7 +18935,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX1056">
+  </Item><Item class="Part" referent="RBX1076">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -18641,9 +18957,9 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX1060">
+<Item class="Model" referent="RBX1080">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX1058">
+    <Item class="Part" referent="RBX1078">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -18663,7 +18979,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX1059">
+  </Item><Item class="Part" referent="RBX1079">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -18685,7 +19001,7 @@
     
   </Item>
   </Item>
-<Item class="Part" referent="RBX1061">
+<Item class="Part" referent="RBX1081">
     <Properties>
       <string name="Name">Zone3_Ground</string>
       <bool name="Anchored">true</bool>
@@ -18706,7 +19022,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1062">
+<Item class="Part" referent="RBX1082">
     <Properties>
       <string name="Name">Zone3_Water</string>
       <bool name="Anchored">true</bool>
@@ -18727,9 +19043,9 @@
     </Properties>
     
   </Item>
-<Item class="Model" referent="RBX1072">
+<Item class="Model" referent="RBX1092">
     <Properties><string name="Name">ReturnHub_Zone3</string></Properties>
-    <Item class="Part" referent="RBX1063">
+    <Item class="Part" referent="RBX1083">
     <Properties>
       <string name="Name">Base</string>
       <bool name="Anchored">true</bool>
@@ -18750,7 +19066,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1071">
+<Item class="Part" referent="RBX1091">
     <Properties>
       <string name="Name">ReturnCore</string>
       <bool name="Anchored">true</bool>
@@ -18769,14 +19085,14 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="PointLight" referent="RBX1064">
+    <Item class="PointLight" referent="RBX1084">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>1.000</R><G>0.831</G><B>0.373</B></Color3>
       <float name="Brightness">2.0</float>
       <float name="Range">24</float>
     </Properties>
-  </Item><Item class="ProximityPrompt" referent="RBX1065">
+  </Item><Item class="ProximityPrompt" referent="RBX1085">
     <Properties>
       <string name="Name">ReturnHubPrompt</string>
       <string name="ActionText">วาร์ปกลับลานกลางหมู่บ้าน</string>
@@ -18785,7 +19101,7 @@
       <float name="HoldDuration">0</float>
       <bool name="RequiresLineOfSight">false</bool>
     </Properties>
-  </Item><Item class="BillboardGui" referent="RBX1067">
+  </Item><Item class="BillboardGui" referent="RBX1087">
     <Properties>
       <string name="Name">SignBillboard</string>
       <bool name="AlwaysOnTop">false</bool>
@@ -18793,17 +19109,17 @@
       <UDim2 name="Size"><XS>9.0</XS><XO>0</XO><YS>2.5</YS><YO>0</YO></UDim2>
       <Vector3 name="StudsOffset"><X>0</X><Y>4.6</Y><Z>0</Z></Vector3>
     </Properties>
-    <Item class="Frame" referent="RBX1068">
+    <Item class="Frame" referent="RBX1088">
       <Properties>
         <string name="Name">Card</string>
         <Color3 name="BackgroundColor3"><R>0.08</R><G>0.07</G><B>0.12</B></Color3>
         <float name="BackgroundTransparency">0.28</float>
         <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       </Properties>
-      <Item class="UICorner" referent="RBX1069">
+      <Item class="UICorner" referent="RBX1089">
         <Properties><UDim name="CornerRadius"><S>0</S><O>8</O></UDim></Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX1070">
+      <Item class="TextLabel" referent="RBX1090">
         <Properties>
           <string name="Name">Title</string>
           <float name="BackgroundTransparency">1</float>
@@ -18816,7 +19132,7 @@
           <token name="Font">4</token>
         </Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX1066">
+      <Item class="TextLabel" referent="RBX1086">
         <Properties>
           <string name="Name">Sub</string>
           <float name="BackgroundTransparency">1</float>
@@ -18833,7 +19149,7 @@
   </Item>
   </Item>
   </Item>
-<Item class="Part" referent="RBX1073">
+<Item class="Part" referent="RBX1093">
     <Properties>
       <string name="Name">WaterfallCliff</string>
       <bool name="Anchored">true</bool>
@@ -18854,7 +19170,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1075">
+<Item class="Part" referent="RBX1095">
     <Properties>
       <string name="Name">WaterfallStream</string>
       <bool name="Anchored">true</bool>
@@ -18873,7 +19189,7 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="PointLight" referent="RBX1074">
+    <Item class="PointLight" referent="RBX1094">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>0.451</R><G>0.933</G><B>1.000</B></Color3>
@@ -18882,7 +19198,7 @@
     </Properties>
   </Item>
   </Item>
-<Item class="Part" referent="RBX1076">
+<Item class="Part" referent="RBX1096">
     <Properties>
       <string name="Name">RiversidePier</string>
       <bool name="Anchored">true</bool>
@@ -18903,7 +19219,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1077">
+<Item class="Part" referent="RBX1097">
     <Properties>
       <string name="Name">PierHutBody</string>
       <bool name="Anchored">true</bool>
@@ -18924,7 +19240,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1078">
+<Item class="Part" referent="RBX1098">
     <Properties>
       <string name="Name">PierHutRoof</string>
       <bool name="Anchored">true</bool>
@@ -18945,7 +19261,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1079">
+<Item class="Part" referent="RBX1099">
     <Properties>
       <string name="Name">LongtailBoat</string>
       <bool name="Anchored">true</bool>
@@ -18966,7 +19282,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1080">
+<Item class="Part" referent="RBX1100">
     <Properties>
       <string name="Name">LongtailBoat</string>
       <bool name="Anchored">true</bool>
@@ -18987,7 +19303,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1081">
+<Item class="Part" referent="RBX1101">
     <Properties>
       <string name="Name">NagaCavernArch</string>
       <bool name="Anchored">true</bool>
@@ -19008,7 +19324,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1083">
+<Item class="Part" referent="RBX1103">
     <Properties>
       <string name="Name">NagaCrystal</string>
       <bool name="Anchored">true</bool>
@@ -19027,7 +19343,7 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="PointLight" referent="RBX1082">
+    <Item class="PointLight" referent="RBX1102">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>0.725</R><G>0.373</G><B>1.000</B></Color3>
@@ -19036,7 +19352,7 @@
     </Properties>
   </Item>
   </Item>
-<Item class="Part" referent="RBX1085">
+<Item class="Part" referent="RBX1105">
     <Properties>
       <string name="Name">NagaCrystal</string>
       <bool name="Anchored">true</bool>
@@ -19055,7 +19371,7 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="PointLight" referent="RBX1084">
+    <Item class="PointLight" referent="RBX1104">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>0.333</R><G>0.882</G><B>1.000</B></Color3>
@@ -19064,7 +19380,7 @@
     </Properties>
   </Item>
   </Item>
-<Item class="Part" referent="RBX1087">
+<Item class="Part" referent="RBX1107">
     <Properties>
       <string name="Name">NagaCrystal</string>
       <bool name="Anchored">true</bool>
@@ -19083,7 +19399,7 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="PointLight" referent="RBX1086">
+    <Item class="PointLight" referent="RBX1106">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>1.000</R><G>0.831</G><B>0.282</B></Color3>
@@ -19092,7 +19408,7 @@
     </Properties>
   </Item>
   </Item>
-<Item class="Part" referent="RBX1093">
+<Item class="Part" referent="RBX1113">
     <Properties>
       <string name="Name">ChalawanLair</string>
       <bool name="Anchored">true</bool>
@@ -19111,7 +19427,7 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="BillboardGui" referent="RBX1089">
+    <Item class="BillboardGui" referent="RBX1109">
     <Properties>
       <string name="Name">ArenaSign</string>
       <bool name="AlwaysOnTop">false</bool>
@@ -19119,17 +19435,17 @@
       <UDim2 name="Size"><XS>9.0</XS><XO>0</XO><YS>2.3</YS><YO>0</YO></UDim2>
       <Vector3 name="StudsOffset"><X>0</X><Y>9</Y><Z>0</Z></Vector3>
     </Properties>
-    <Item class="Frame" referent="RBX1090">
+    <Item class="Frame" referent="RBX1110">
       <Properties>
         <string name="Name">Card</string>
         <Color3 name="BackgroundColor3"><R>0.08</R><G>0.07</G><B>0.12</B></Color3>
         <float name="BackgroundTransparency">0.28</float>
         <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       </Properties>
-      <Item class="UICorner" referent="RBX1091">
+      <Item class="UICorner" referent="RBX1111">
         <Properties><UDim name="CornerRadius"><S>0</S><O>8</O></UDim></Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX1092">
+      <Item class="TextLabel" referent="RBX1112">
         <Properties>
           <string name="Name">Title</string>
           <float name="BackgroundTransparency">1</float>
@@ -19142,7 +19458,7 @@
           <token name="Font">4</token>
         </Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX1088">
+      <Item class="TextLabel" referent="RBX1108">
         <Properties>
           <string name="Name">Sub</string>
           <float name="BackgroundTransparency">1</float>
@@ -19158,9 +19474,9 @@
     </Item>
   </Item>
   </Item>
-<Item class="Model" referent="RBX1107">
+<Item class="Model" referent="RBX1127">
     <Properties><string name="Name">Gate_ToZone4</string></Properties>
-    <Item class="Part" referent="RBX1094">
+    <Item class="Part" referent="RBX1114">
     <Properties>
       <string name="Name">GatePillar</string>
       <bool name="Anchored">true</bool>
@@ -19181,7 +19497,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1095">
+<Item class="Part" referent="RBX1115">
     <Properties>
       <string name="Name">GateCap</string>
       <bool name="Anchored">true</bool>
@@ -19202,7 +19518,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1096">
+<Item class="Part" referent="RBX1116">
     <Properties>
       <string name="Name">GatePillar</string>
       <bool name="Anchored">true</bool>
@@ -19223,7 +19539,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1097">
+<Item class="Part" referent="RBX1117">
     <Properties>
       <string name="Name">GateCap</string>
       <bool name="Anchored">true</bool>
@@ -19244,7 +19560,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1098">
+<Item class="Part" referent="RBX1118">
     <Properties>
       <string name="Name">GateArch</string>
       <bool name="Anchored">true</bool>
@@ -19265,7 +19581,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1106">
+<Item class="Part" referent="RBX1126">
     <Properties>
       <string name="Name">PortalCore</string>
       <bool name="Anchored">true</bool>
@@ -19284,14 +19600,14 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="PointLight" referent="RBX1099">
+    <Item class="PointLight" referent="RBX1119">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>1.000</R><G>0.569</G><B>0.255</B></Color3>
       <float name="Brightness">2.2</float>
       <float name="Range">26</float>
     </Properties>
-  </Item><Item class="ProximityPrompt" referent="RBX1100">
+  </Item><Item class="ProximityPrompt" referent="RBX1120">
     <Properties>
       <string name="Name">WarpPortalPrompt_4</string>
       <string name="ActionText">ข้ามไปด่าน 4</string>
@@ -19300,7 +19616,7 @@
       <float name="HoldDuration">0</float>
       <bool name="RequiresLineOfSight">false</bool>
     </Properties>
-  </Item><Item class="BillboardGui" referent="RBX1102">
+  </Item><Item class="BillboardGui" referent="RBX1122">
     <Properties>
       <string name="Name">NextZoneSign</string>
       <bool name="AlwaysOnTop">false</bool>
@@ -19308,17 +19624,17 @@
       <UDim2 name="Size"><XS>9.5</XS><XO>0</XO><YS>2.6</YS><YO>0</YO></UDim2>
       <Vector3 name="StudsOffset"><X>0</X><Y>9.8</Y><Z>0</Z></Vector3>
     </Properties>
-    <Item class="Frame" referent="RBX1103">
+    <Item class="Frame" referent="RBX1123">
       <Properties>
         <string name="Name">Card</string>
         <Color3 name="BackgroundColor3"><R>0.08</R><G>0.07</G><B>0.12</B></Color3>
         <float name="BackgroundTransparency">0.28</float>
         <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       </Properties>
-      <Item class="UICorner" referent="RBX1104">
+      <Item class="UICorner" referent="RBX1124">
         <Properties><UDim name="CornerRadius"><S>0</S><O>8</O></UDim></Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX1105">
+      <Item class="TextLabel" referent="RBX1125">
         <Properties>
           <string name="Name">Title</string>
           <float name="BackgroundTransparency">1</float>
@@ -19331,13 +19647,13 @@
           <token name="Font">4</token>
         </Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX1101">
+      <Item class="TextLabel" referent="RBX1121">
         <Properties>
           <string name="Name">Sub</string>
           <float name="BackgroundTransparency">1</float>
           <UDim2 name="Position"><XS>0.04</XS><XO>0</XO><YS>0.56</YS><YO>0</YO></UDim2>
           <UDim2 name="Size"><XS>0.92</XS><XO>0</XO><YS>0.38</YS><YO>0</YO></UDim2>
-          <string name="Text">ต้องใช้พลัง 12K+</string>
+          <string name="Text">ต้องใช้พลัง 100B+</string>
           <Color3 name="TextColor3"><R>0.96</R><G>0.96</G><B>1</B></Color3>
           <float name="TextStrokeTransparency">0.4</float>
           <bool name="TextScaled">true</bool>
@@ -19348,9 +19664,9 @@
   </Item>
   </Item>
   </Item>
-<Item class="Model" referent="RBX1110">
+<Item class="Model" referent="RBX1130">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX1108">
+    <Item class="Part" referent="RBX1128">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -19370,7 +19686,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX1109">
+  </Item><Item class="Part" referent="RBX1129">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -19392,9 +19708,9 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX1113">
+<Item class="Model" referent="RBX1133">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX1111">
+    <Item class="Part" referent="RBX1131">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -19414,7 +19730,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX1112">
+  </Item><Item class="Part" referent="RBX1132">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -19436,9 +19752,9 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX1116">
+<Item class="Model" referent="RBX1136">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX1114">
+    <Item class="Part" referent="RBX1134">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -19458,7 +19774,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX1115">
+  </Item><Item class="Part" referent="RBX1135">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -19480,9 +19796,9 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX1119">
+<Item class="Model" referent="RBX1139">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX1117">
+    <Item class="Part" referent="RBX1137">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -19502,7 +19818,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX1118">
+  </Item><Item class="Part" referent="RBX1138">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -19524,7 +19840,7 @@
     
   </Item>
   </Item>
-<Item class="Part" referent="RBX1120">
+<Item class="Part" referent="RBX1140">
     <Properties>
       <string name="Name">Zone4_Ground</string>
       <bool name="Anchored">true</bool>
@@ -19545,9 +19861,9 @@
     </Properties>
     
   </Item>
-<Item class="Model" referent="RBX1130">
+<Item class="Model" referent="RBX1150">
     <Properties><string name="Name">ReturnHub_Zone4</string></Properties>
-    <Item class="Part" referent="RBX1121">
+    <Item class="Part" referent="RBX1141">
     <Properties>
       <string name="Name">Base</string>
       <bool name="Anchored">true</bool>
@@ -19568,7 +19884,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1129">
+<Item class="Part" referent="RBX1149">
     <Properties>
       <string name="Name">ReturnCore</string>
       <bool name="Anchored">true</bool>
@@ -19587,14 +19903,14 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="PointLight" referent="RBX1122">
+    <Item class="PointLight" referent="RBX1142">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>1.000</R><G>0.831</G><B>0.373</B></Color3>
       <float name="Brightness">2.0</float>
       <float name="Range">24</float>
     </Properties>
-  </Item><Item class="ProximityPrompt" referent="RBX1123">
+  </Item><Item class="ProximityPrompt" referent="RBX1143">
     <Properties>
       <string name="Name">ReturnHubPrompt</string>
       <string name="ActionText">วาร์ปกลับลานกลางหมู่บ้าน</string>
@@ -19603,7 +19919,7 @@
       <float name="HoldDuration">0</float>
       <bool name="RequiresLineOfSight">false</bool>
     </Properties>
-  </Item><Item class="BillboardGui" referent="RBX1125">
+  </Item><Item class="BillboardGui" referent="RBX1145">
     <Properties>
       <string name="Name">SignBillboard</string>
       <bool name="AlwaysOnTop">false</bool>
@@ -19611,17 +19927,17 @@
       <UDim2 name="Size"><XS>9.0</XS><XO>0</XO><YS>2.5</YS><YO>0</YO></UDim2>
       <Vector3 name="StudsOffset"><X>0</X><Y>4.6</Y><Z>0</Z></Vector3>
     </Properties>
-    <Item class="Frame" referent="RBX1126">
+    <Item class="Frame" referent="RBX1146">
       <Properties>
         <string name="Name">Card</string>
         <Color3 name="BackgroundColor3"><R>0.08</R><G>0.07</G><B>0.12</B></Color3>
         <float name="BackgroundTransparency">0.28</float>
         <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       </Properties>
-      <Item class="UICorner" referent="RBX1127">
+      <Item class="UICorner" referent="RBX1147">
         <Properties><UDim name="CornerRadius"><S>0</S><O>8</O></UDim></Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX1128">
+      <Item class="TextLabel" referent="RBX1148">
         <Properties>
           <string name="Name">Title</string>
           <float name="BackgroundTransparency">1</float>
@@ -19634,7 +19950,7 @@
           <token name="Font">4</token>
         </Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX1124">
+      <Item class="TextLabel" referent="RBX1144">
         <Properties>
           <string name="Name">Sub</string>
           <float name="BackgroundTransparency">1</float>
@@ -19651,7 +19967,7 @@
   </Item>
   </Item>
   </Item>
-<Item class="Part" referent="RBX1131">
+<Item class="Part" referent="RBX1151">
     <Properties>
       <string name="Name">FortWallBack</string>
       <bool name="Anchored">true</bool>
@@ -19672,7 +19988,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1132">
+<Item class="Part" referent="RBX1152">
     <Properties>
       <string name="Name">FortWallNorth</string>
       <bool name="Anchored">true</bool>
@@ -19693,7 +20009,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1133">
+<Item class="Part" referent="RBX1153">
     <Properties>
       <string name="Name">FortWallSouth</string>
       <bool name="Anchored">true</bool>
@@ -19714,7 +20030,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1134">
+<Item class="Part" referent="RBX1154">
     <Properties>
       <string name="Name">FortTower</string>
       <bool name="Anchored">true</bool>
@@ -19735,7 +20051,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1135">
+<Item class="Part" referent="RBX1155">
     <Properties>
       <string name="Name">TowerGoldRoof</string>
       <bool name="Anchored">true</bool>
@@ -19756,7 +20072,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1137">
+<Item class="Part" referent="RBX1157">
     <Properties>
       <string name="Name">TowerSpire</string>
       <bool name="Anchored">true</bool>
@@ -19775,7 +20091,7 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="PointLight" referent="RBX1136">
+    <Item class="PointLight" referent="RBX1156">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>1.000</R><G>0.647</G><B>0.255</B></Color3>
@@ -19784,7 +20100,7 @@
     </Properties>
   </Item>
   </Item>
-<Item class="Part" referent="RBX1138">
+<Item class="Part" referent="RBX1158">
     <Properties>
       <string name="Name">FortTower</string>
       <bool name="Anchored">true</bool>
@@ -19805,7 +20121,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1139">
+<Item class="Part" referent="RBX1159">
     <Properties>
       <string name="Name">TowerGoldRoof</string>
       <bool name="Anchored">true</bool>
@@ -19826,7 +20142,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1141">
+<Item class="Part" referent="RBX1161">
     <Properties>
       <string name="Name">TowerSpire</string>
       <bool name="Anchored">true</bool>
@@ -19845,7 +20161,7 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="PointLight" referent="RBX1140">
+    <Item class="PointLight" referent="RBX1160">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>1.000</R><G>0.647</G><B>0.255</B></Color3>
@@ -19854,7 +20170,7 @@
     </Properties>
   </Item>
   </Item>
-<Item class="Part" referent="RBX1142">
+<Item class="Part" referent="RBX1162">
     <Properties>
       <string name="Name">FortTower</string>
       <bool name="Anchored">true</bool>
@@ -19875,7 +20191,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1143">
+<Item class="Part" referent="RBX1163">
     <Properties>
       <string name="Name">TowerGoldRoof</string>
       <bool name="Anchored">true</bool>
@@ -19896,7 +20212,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1145">
+<Item class="Part" referent="RBX1165">
     <Properties>
       <string name="Name">TowerSpire</string>
       <bool name="Anchored">true</bool>
@@ -19915,7 +20231,7 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="PointLight" referent="RBX1144">
+    <Item class="PointLight" referent="RBX1164">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>1.000</R><G>0.647</G><B>0.255</B></Color3>
@@ -19924,7 +20240,7 @@
     </Properties>
   </Item>
   </Item>
-<Item class="Part" referent="RBX1146">
+<Item class="Part" referent="RBX1166">
     <Properties>
       <string name="Name">FortTower</string>
       <bool name="Anchored">true</bool>
@@ -19945,7 +20261,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1147">
+<Item class="Part" referent="RBX1167">
     <Properties>
       <string name="Name">TowerGoldRoof</string>
       <bool name="Anchored">true</bool>
@@ -19966,7 +20282,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1149">
+<Item class="Part" referent="RBX1169">
     <Properties>
       <string name="Name">TowerSpire</string>
       <bool name="Anchored">true</bool>
@@ -19985,7 +20301,7 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="PointLight" referent="RBX1148">
+    <Item class="PointLight" referent="RBX1168">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>1.000</R><G>0.647</G><B>0.255</B></Color3>
@@ -19994,9 +20310,9 @@
     </Properties>
   </Item>
   </Item>
-<Item class="Model" referent="RBX1153">
+<Item class="Model" referent="RBX1173">
     <Properties><string name="Name">GateYakshaStatue</string></Properties>
-    <Item class="Part" referent="RBX1150">
+    <Item class="Part" referent="RBX1170">
     <Properties>
       <string name="Name">Base</string>
       <bool name="Anchored">true</bool>
@@ -20016,7 +20332,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX1151">
+  </Item><Item class="Part" referent="RBX1171">
     <Properties>
       <string name="Name">Body</string>
       <bool name="Anchored">true</bool>
@@ -20036,7 +20352,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX1152">
+  </Item><Item class="Part" referent="RBX1172">
     <Properties>
       <string name="Name">Crown</string>
       <bool name="Anchored">true</bool>
@@ -20058,9 +20374,9 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX1157">
+<Item class="Model" referent="RBX1177">
     <Properties><string name="Name">GateYakshaStatue</string></Properties>
-    <Item class="Part" referent="RBX1154">
+    <Item class="Part" referent="RBX1174">
     <Properties>
       <string name="Name">Base</string>
       <bool name="Anchored">true</bool>
@@ -20080,7 +20396,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX1155">
+  </Item><Item class="Part" referent="RBX1175">
     <Properties>
       <string name="Name">Body</string>
       <bool name="Anchored">true</bool>
@@ -20100,7 +20416,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX1156">
+  </Item><Item class="Part" referent="RBX1176">
     <Properties>
       <string name="Name">Crown</string>
       <bool name="Anchored">true</bool>
@@ -20122,7 +20438,7 @@
     
   </Item>
   </Item>
-<Item class="Part" referent="RBX1158">
+<Item class="Part" referent="RBX1178">
     <Properties>
       <string name="Name">TreasureChest</string>
       <bool name="Anchored">true</bool>
@@ -20143,7 +20459,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1159">
+<Item class="Part" referent="RBX1179">
     <Properties>
       <string name="Name">ChestGoldTrim</string>
       <bool name="Anchored">true</bool>
@@ -20164,7 +20480,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1160">
+<Item class="Part" referent="RBX1180">
     <Properties>
       <string name="Name">TreasureChest</string>
       <bool name="Anchored">true</bool>
@@ -20185,7 +20501,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1161">
+<Item class="Part" referent="RBX1181">
     <Properties>
       <string name="Name">ChestGoldTrim</string>
       <bool name="Anchored">true</bool>
@@ -20206,7 +20522,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1162">
+<Item class="Part" referent="RBX1182">
     <Properties>
       <string name="Name">TreasureChest</string>
       <bool name="Anchored">true</bool>
@@ -20227,7 +20543,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1163">
+<Item class="Part" referent="RBX1183">
     <Properties>
       <string name="Name">ChestGoldTrim</string>
       <bool name="Anchored">true</bool>
@@ -20248,7 +20564,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1169">
+<Item class="Part" referent="RBX1189">
     <Properties>
       <string name="Name">YakshaBossArena</string>
       <bool name="Anchored">true</bool>
@@ -20267,7 +20583,7 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="BillboardGui" referent="RBX1165">
+    <Item class="BillboardGui" referent="RBX1185">
     <Properties>
       <string name="Name">ArenaSign</string>
       <bool name="AlwaysOnTop">false</bool>
@@ -20275,17 +20591,17 @@
       <UDim2 name="Size"><XS>9.5</XS><XO>0</XO><YS>2.4</YS><YO>0</YO></UDim2>
       <Vector3 name="StudsOffset"><X>0</X><Y>11</Y><Z>0</Z></Vector3>
     </Properties>
-    <Item class="Frame" referent="RBX1166">
+    <Item class="Frame" referent="RBX1186">
       <Properties>
         <string name="Name">Card</string>
         <Color3 name="BackgroundColor3"><R>0.08</R><G>0.07</G><B>0.12</B></Color3>
         <float name="BackgroundTransparency">0.28</float>
         <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       </Properties>
-      <Item class="UICorner" referent="RBX1167">
+      <Item class="UICorner" referent="RBX1187">
         <Properties><UDim name="CornerRadius"><S>0</S><O>8</O></UDim></Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX1168">
+      <Item class="TextLabel" referent="RBX1188">
         <Properties>
           <string name="Name">Title</string>
           <float name="BackgroundTransparency">1</float>
@@ -20298,7 +20614,7 @@
           <token name="Font">4</token>
         </Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX1164">
+      <Item class="TextLabel" referent="RBX1184">
         <Properties>
           <string name="Name">Sub</string>
           <float name="BackgroundTransparency">1</float>
@@ -20314,9 +20630,9 @@
     </Item>
   </Item>
   </Item>
-<Item class="Model" referent="RBX1183">
+<Item class="Model" referent="RBX1203">
     <Properties><string name="Name">Gate_ToZone5</string></Properties>
-    <Item class="Part" referent="RBX1170">
+    <Item class="Part" referent="RBX1190">
     <Properties>
       <string name="Name">GatePillar</string>
       <bool name="Anchored">true</bool>
@@ -20337,7 +20653,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1171">
+<Item class="Part" referent="RBX1191">
     <Properties>
       <string name="Name">GateCap</string>
       <bool name="Anchored">true</bool>
@@ -20358,7 +20674,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1172">
+<Item class="Part" referent="RBX1192">
     <Properties>
       <string name="Name">GatePillar</string>
       <bool name="Anchored">true</bool>
@@ -20379,7 +20695,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1173">
+<Item class="Part" referent="RBX1193">
     <Properties>
       <string name="Name">GateCap</string>
       <bool name="Anchored">true</bool>
@@ -20400,7 +20716,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1174">
+<Item class="Part" referent="RBX1194">
     <Properties>
       <string name="Name">GateArch</string>
       <bool name="Anchored">true</bool>
@@ -20421,7 +20737,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1182">
+<Item class="Part" referent="RBX1202">
     <Properties>
       <string name="Name">PortalCore</string>
       <bool name="Anchored">true</bool>
@@ -20440,14 +20756,14 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="PointLight" referent="RBX1175">
+    <Item class="PointLight" referent="RBX1195">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>1.000</R><G>0.843</G><B>0.255</B></Color3>
       <float name="Brightness">2.2</float>
       <float name="Range">26</float>
     </Properties>
-  </Item><Item class="ProximityPrompt" referent="RBX1176">
+  </Item><Item class="ProximityPrompt" referent="RBX1196">
     <Properties>
       <string name="Name">WarpPortalPrompt_5</string>
       <string name="ActionText">ข้ามไปด่าน 5</string>
@@ -20456,7 +20772,7 @@
       <float name="HoldDuration">0</float>
       <bool name="RequiresLineOfSight">false</bool>
     </Properties>
-  </Item><Item class="BillboardGui" referent="RBX1178">
+  </Item><Item class="BillboardGui" referent="RBX1198">
     <Properties>
       <string name="Name">NextZoneSign</string>
       <bool name="AlwaysOnTop">false</bool>
@@ -20464,17 +20780,17 @@
       <UDim2 name="Size"><XS>9.5</XS><XO>0</XO><YS>2.6</YS><YO>0</YO></UDim2>
       <Vector3 name="StudsOffset"><X>0</X><Y>9.8</Y><Z>0</Z></Vector3>
     </Properties>
-    <Item class="Frame" referent="RBX1179">
+    <Item class="Frame" referent="RBX1199">
       <Properties>
         <string name="Name">Card</string>
         <Color3 name="BackgroundColor3"><R>0.08</R><G>0.07</G><B>0.12</B></Color3>
         <float name="BackgroundTransparency">0.28</float>
         <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       </Properties>
-      <Item class="UICorner" referent="RBX1180">
+      <Item class="UICorner" referent="RBX1200">
         <Properties><UDim name="CornerRadius"><S>0</S><O>8</O></UDim></Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX1181">
+      <Item class="TextLabel" referent="RBX1201">
         <Properties>
           <string name="Name">Title</string>
           <float name="BackgroundTransparency">1</float>
@@ -20487,13 +20803,13 @@
           <token name="Font">4</token>
         </Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX1177">
+      <Item class="TextLabel" referent="RBX1197">
         <Properties>
           <string name="Name">Sub</string>
           <float name="BackgroundTransparency">1</float>
           <UDim2 name="Position"><XS>0.04</XS><XO>0</XO><YS>0.56</YS><YO>0</YO></UDim2>
           <UDim2 name="Size"><XS>0.92</XS><XO>0</XO><YS>0.38</YS><YO>0</YO></UDim2>
-          <string name="Text">ต้องใช้พลัง 75K+</string>
+          <string name="Text">ต้องใช้พลัง 100T+</string>
           <Color3 name="TextColor3"><R>0.96</R><G>0.96</G><B>1</B></Color3>
           <float name="TextStrokeTransparency">0.4</float>
           <bool name="TextScaled">true</bool>
@@ -20504,7 +20820,7 @@
   </Item>
   </Item>
   </Item>
-<Item class="Part" referent="RBX1184">
+<Item class="Part" referent="RBX1204">
     <Properties>
       <string name="Name">Zone5_Ground</string>
       <bool name="Anchored">true</bool>
@@ -20525,7 +20841,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1185">
+<Item class="Part" referent="RBX1205">
     <Properties>
       <string name="Name">HimavantaCloud</string>
       <bool name="Anchored">true</bool>
@@ -20546,7 +20862,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1186">
+<Item class="Part" referent="RBX1206">
     <Properties>
       <string name="Name">HimavantaCloud</string>
       <bool name="Anchored">true</bool>
@@ -20567,7 +20883,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1187">
+<Item class="Part" referent="RBX1207">
     <Properties>
       <string name="Name">HimavantaCloud</string>
       <bool name="Anchored">true</bool>
@@ -20588,7 +20904,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1188">
+<Item class="Part" referent="RBX1208">
     <Properties>
       <string name="Name">HimavantaCloud</string>
       <bool name="Anchored">true</bool>
@@ -20609,7 +20925,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1189">
+<Item class="Part" referent="RBX1209">
     <Properties>
       <string name="Name">HimavantaCloud</string>
       <bool name="Anchored">true</bool>
@@ -20630,7 +20946,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1190">
+<Item class="Part" referent="RBX1210">
     <Properties>
       <string name="Name">HimavantaCloud</string>
       <bool name="Anchored">true</bool>
@@ -20651,7 +20967,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1191">
+<Item class="Part" referent="RBX1211">
     <Properties>
       <string name="Name">HimavantaCloud</string>
       <bool name="Anchored">true</bool>
@@ -20672,7 +20988,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1192">
+<Item class="Part" referent="RBX1212">
     <Properties>
       <string name="Name">HimavantaCloud</string>
       <bool name="Anchored">true</bool>
@@ -20693,7 +21009,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1193">
+<Item class="Part" referent="RBX1213">
     <Properties>
       <string name="Name">AnodardPool</string>
       <bool name="Anchored">true</bool>
@@ -20714,9 +21030,9 @@
     </Properties>
     
   </Item>
-<Item class="Model" referent="RBX1219">
+<Item class="Model" referent="RBX1239">
     <Properties><string name="Name">HimavantaGoldenPalace</string></Properties>
-    <Item class="Part" referent="RBX1194">
+    <Item class="Part" referent="RBX1214">
     <Properties>
       <string name="Name">Platform</string>
       <bool name="Anchored">true</bool>
@@ -20737,7 +21053,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1195">
+<Item class="Part" referent="RBX1215">
     <Properties>
       <string name="Name">Floor</string>
       <bool name="Anchored">true</bool>
@@ -20758,7 +21074,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1196">
+<Item class="Part" referent="RBX1216">
     <Properties>
       <string name="Name">Pillar</string>
       <bool name="Anchored">true</bool>
@@ -20779,7 +21095,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1197">
+<Item class="Part" referent="RBX1217">
     <Properties>
       <string name="Name">PillarGoldCap</string>
       <bool name="Anchored">true</bool>
@@ -20800,7 +21116,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1198">
+<Item class="Part" referent="RBX1218">
     <Properties>
       <string name="Name">CornerLantern</string>
       <bool name="Anchored">true</bool>
@@ -20821,7 +21137,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1199">
+<Item class="Part" referent="RBX1219">
     <Properties>
       <string name="Name">Pillar</string>
       <bool name="Anchored">true</bool>
@@ -20842,7 +21158,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1200">
+<Item class="Part" referent="RBX1220">
     <Properties>
       <string name="Name">PillarGoldCap</string>
       <bool name="Anchored">true</bool>
@@ -20863,7 +21179,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1201">
+<Item class="Part" referent="RBX1221">
     <Properties>
       <string name="Name">CornerLantern</string>
       <bool name="Anchored">true</bool>
@@ -20884,7 +21200,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1202">
+<Item class="Part" referent="RBX1222">
     <Properties>
       <string name="Name">Pillar</string>
       <bool name="Anchored">true</bool>
@@ -20905,7 +21221,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1203">
+<Item class="Part" referent="RBX1223">
     <Properties>
       <string name="Name">PillarGoldCap</string>
       <bool name="Anchored">true</bool>
@@ -20926,7 +21242,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1204">
+<Item class="Part" referent="RBX1224">
     <Properties>
       <string name="Name">CornerLantern</string>
       <bool name="Anchored">true</bool>
@@ -20947,7 +21263,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1205">
+<Item class="Part" referent="RBX1225">
     <Properties>
       <string name="Name">Pillar</string>
       <bool name="Anchored">true</bool>
@@ -20968,7 +21284,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1206">
+<Item class="Part" referent="RBX1226">
     <Properties>
       <string name="Name">PillarGoldCap</string>
       <bool name="Anchored">true</bool>
@@ -20989,7 +21305,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1208">
+<Item class="Part" referent="RBX1228">
     <Properties>
       <string name="Name">CornerLantern</string>
       <bool name="Anchored">true</bool>
@@ -21008,7 +21324,7 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="PointLight" referent="RBX1207">
+    <Item class="PointLight" referent="RBX1227">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>1.000</R><G>0.765</G><B>0.392</B></Color3>
@@ -21017,7 +21333,7 @@
     </Properties>
   </Item>
   </Item>
-<Item class="Part" referent="RBX1209">
+<Item class="Part" referent="RBX1229">
     <Properties>
       <string name="Name">RoofLower</string>
       <bool name="Anchored">true</bool>
@@ -21038,7 +21354,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1210">
+<Item class="Part" referent="RBX1230">
     <Properties>
       <string name="Name">RoofTrim1</string>
       <bool name="Anchored">true</bool>
@@ -21059,7 +21375,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1211">
+<Item class="Part" referent="RBX1231">
     <Properties>
       <string name="Name">RoofUpper</string>
       <bool name="Anchored">true</bool>
@@ -21080,7 +21396,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1218">
+<Item class="Part" referent="RBX1238">
     <Properties>
       <string name="Name">ThaiSpire</string>
       <bool name="Anchored">true</bool>
@@ -21099,14 +21415,14 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="PointLight" referent="RBX1212">
+    <Item class="PointLight" referent="RBX1232">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>1.000</R><G>0.843</G><B>0.471</B></Color3>
       <float name="Brightness">2.8</float>
       <float name="Range">48</float>
     </Properties>
-  </Item><Item class="BillboardGui" referent="RBX1214">
+  </Item><Item class="BillboardGui" referent="RBX1234">
     <Properties>
       <string name="Name">SignBillboard</string>
       <bool name="AlwaysOnTop">false</bool>
@@ -21114,17 +21430,17 @@
       <UDim2 name="Size"><XS>9.0</XS><XO>0</XO><YS>2.5</YS><YO>0</YO></UDim2>
       <Vector3 name="StudsOffset"><X>0</X><Y>4.8</Y><Z>0</Z></Vector3>
     </Properties>
-    <Item class="Frame" referent="RBX1215">
+    <Item class="Frame" referent="RBX1235">
       <Properties>
         <string name="Name">Card</string>
         <Color3 name="BackgroundColor3"><R>0.08</R><G>0.07</G><B>0.12</B></Color3>
         <float name="BackgroundTransparency">0.28</float>
         <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       </Properties>
-      <Item class="UICorner" referent="RBX1216">
+      <Item class="UICorner" referent="RBX1236">
         <Properties><UDim name="CornerRadius"><S>0</S><O>8</O></UDim></Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX1217">
+      <Item class="TextLabel" referent="RBX1237">
         <Properties>
           <string name="Name">Title</string>
           <float name="BackgroundTransparency">1</float>
@@ -21137,7 +21453,7 @@
           <token name="Font">4</token>
         </Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX1213">
+      <Item class="TextLabel" referent="RBX1233">
         <Properties>
           <string name="Name">Sub</string>
           <float name="BackgroundTransparency">1</float>
@@ -21154,7 +21470,7 @@
   </Item>
   </Item>
   </Item>
-<Item class="Part" referent="RBX1225">
+<Item class="Part" referent="RBX1245">
     <Properties>
       <string name="Name">Zone5_MagicCore</string>
       <bool name="Anchored">true</bool>
@@ -21173,7 +21489,7 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="BillboardGui" referent="RBX1221">
+    <Item class="BillboardGui" referent="RBX1241">
     <Properties>
       <string name="Name">ArenaSign</string>
       <bool name="AlwaysOnTop">false</bool>
@@ -21181,17 +21497,17 @@
       <UDim2 name="Size"><XS>10.5</XS><XO>0</XO><YS>2.6</YS><YO>0</YO></UDim2>
       <Vector3 name="StudsOffset"><X>0</X><Y>12</Y><Z>0</Z></Vector3>
     </Properties>
-    <Item class="Frame" referent="RBX1222">
+    <Item class="Frame" referent="RBX1242">
       <Properties>
         <string name="Name">Card</string>
         <Color3 name="BackgroundColor3"><R>0.08</R><G>0.07</G><B>0.12</B></Color3>
         <float name="BackgroundTransparency">0.28</float>
         <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       </Properties>
-      <Item class="UICorner" referent="RBX1223">
+      <Item class="UICorner" referent="RBX1243">
         <Properties><UDim name="CornerRadius"><S>0</S><O>8</O></UDim></Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX1224">
+      <Item class="TextLabel" referent="RBX1244">
         <Properties>
           <string name="Name">Title</string>
           <float name="BackgroundTransparency">1</float>
@@ -21204,7 +21520,7 @@
           <token name="Font">4</token>
         </Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX1220">
+      <Item class="TextLabel" referent="RBX1240">
         <Properties>
           <string name="Name">Sub</string>
           <float name="BackgroundTransparency">1</float>
@@ -21220,9 +21536,9 @@
     </Item>
   </Item>
   </Item>
-<Item class="Model" referent="RBX1235">
+<Item class="Model" referent="RBX1255">
     <Properties><string name="Name">ReturnHub_Zone5</string></Properties>
-    <Item class="Part" referent="RBX1226">
+    <Item class="Part" referent="RBX1246">
     <Properties>
       <string name="Name">Base</string>
       <bool name="Anchored">true</bool>
@@ -21243,7 +21559,7 @@
     </Properties>
     
   </Item>
-<Item class="Part" referent="RBX1234">
+<Item class="Part" referent="RBX1254">
     <Properties>
       <string name="Name">ReturnCore</string>
       <bool name="Anchored">true</bool>
@@ -21262,14 +21578,14 @@
       <token name="BottomSurface">0</token>
       <token name="shape">1</token>
     </Properties>
-    <Item class="PointLight" referent="RBX1227">
+    <Item class="PointLight" referent="RBX1247">
     <Properties>
       <string name="Name">PointLight</string>
       <Color3 name="Color"><R>1.000</R><G>0.831</G><B>0.373</B></Color3>
       <float name="Brightness">2.0</float>
       <float name="Range">24</float>
     </Properties>
-  </Item><Item class="ProximityPrompt" referent="RBX1228">
+  </Item><Item class="ProximityPrompt" referent="RBX1248">
     <Properties>
       <string name="Name">ReturnHubPrompt</string>
       <string name="ActionText">วาร์ปกลับลานกลางหมู่บ้าน</string>
@@ -21278,7 +21594,7 @@
       <float name="HoldDuration">0</float>
       <bool name="RequiresLineOfSight">false</bool>
     </Properties>
-  </Item><Item class="BillboardGui" referent="RBX1230">
+  </Item><Item class="BillboardGui" referent="RBX1250">
     <Properties>
       <string name="Name">SignBillboard</string>
       <bool name="AlwaysOnTop">false</bool>
@@ -21286,17 +21602,17 @@
       <UDim2 name="Size"><XS>9.0</XS><XO>0</XO><YS>2.5</YS><YO>0</YO></UDim2>
       <Vector3 name="StudsOffset"><X>0</X><Y>4.6</Y><Z>0</Z></Vector3>
     </Properties>
-    <Item class="Frame" referent="RBX1231">
+    <Item class="Frame" referent="RBX1251">
       <Properties>
         <string name="Name">Card</string>
         <Color3 name="BackgroundColor3"><R>0.08</R><G>0.07</G><B>0.12</B></Color3>
         <float name="BackgroundTransparency">0.28</float>
         <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       </Properties>
-      <Item class="UICorner" referent="RBX1232">
+      <Item class="UICorner" referent="RBX1252">
         <Properties><UDim name="CornerRadius"><S>0</S><O>8</O></UDim></Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX1233">
+      <Item class="TextLabel" referent="RBX1253">
         <Properties>
           <string name="Name">Title</string>
           <float name="BackgroundTransparency">1</float>
@@ -21309,7 +21625,7 @@
           <token name="Font">4</token>
         </Properties>
       </Item>
-      <Item class="TextLabel" referent="RBX1229">
+      <Item class="TextLabel" referent="RBX1249">
         <Properties>
           <string name="Name">Sub</string>
           <float name="BackgroundTransparency">1</float>
@@ -21326,9 +21642,9 @@
   </Item>
   </Item>
   </Item>
-<Item class="Model" referent="RBX1238">
+<Item class="Model" referent="RBX1258">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX1236">
+    <Item class="Part" referent="RBX1256">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -21348,7 +21664,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX1237">
+  </Item><Item class="Part" referent="RBX1257">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -21370,9 +21686,9 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX1241">
+<Item class="Model" referent="RBX1261">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX1239">
+    <Item class="Part" referent="RBX1259">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -21392,7 +21708,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX1240">
+  </Item><Item class="Part" referent="RBX1260">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -21414,9 +21730,9 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX1244">
+<Item class="Model" referent="RBX1264">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX1242">
+    <Item class="Part" referent="RBX1262">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -21436,7 +21752,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX1243">
+  </Item><Item class="Part" referent="RBX1263">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -21458,9 +21774,9 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX1247">
+<Item class="Model" referent="RBX1267">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX1245">
+    <Item class="Part" referent="RBX1265">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -21480,7 +21796,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX1246">
+  </Item><Item class="Part" referent="RBX1266">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -21502,9 +21818,9 @@
     
   </Item>
   </Item>
-<Item class="Model" referent="RBX1250">
+<Item class="Model" referent="RBX1270">
     <Properties><string name="Name">Tree</string></Properties>
-    <Item class="Part" referent="RBX1248">
+    <Item class="Part" referent="RBX1268">
     <Properties>
       <string name="Name">Trunk</string>
       <bool name="Anchored">true</bool>
@@ -21524,7 +21840,7 @@
       <token name="shape">1</token>
     </Properties>
     
-  </Item><Item class="Part" referent="RBX1249">
+  </Item><Item class="Part" referent="RBX1269">
     <Properties>
       <string name="Name">Leaves</string>
       <bool name="Anchored">true</bool>
@@ -21548,7 +21864,7 @@
   </Item>
   </Item>
   </Item>
-  <Item class="Lighting" referent="RBX1252">
+  <Item class="Lighting" referent="RBX1272">
     <Properties>
       <string name="Name">Lighting</string>
       <float name="ClockTime">20.8</float>
@@ -21560,7 +21876,7 @@
       <float name="FogEnd">580</float>
       <bool name="GlobalShadows">true</bool>
     </Properties>
-    <Item class="Sky" referent="RBX1253">
+    <Item class="Sky" referent="RBX1273">
       <Properties>
         <string name="Name">ThaiNightSky</string>
         <bool name="CelestialBodiesShown">true</bool>
@@ -21568,7 +21884,7 @@
         <float name="MoonAngularSize">18</float>
       </Properties>
     </Item>
-    <Item class="Atmosphere" referent="RBX1254">
+    <Item class="Atmosphere" referent="RBX1274">
       <Properties>
         <string name="Name">NightAtmosphere</string>
         <float name="Density">0.24</float>
@@ -21579,7 +21895,7 @@
         <float name="Haze">1.1</float>
       </Properties>
     </Item>
-    <Item class="BloomEffect" referent="RBX1255">
+    <Item class="BloomEffect" referent="RBX1275">
       <Properties>
         <string name="Name">LanternBloom</string>
         <bool name="Enabled">true</bool>
@@ -21589,9 +21905,9 @@
       </Properties>
     </Item>
   </Item>
-  <Item class="ReplicatedStorage" referent="RBX1256">
+  <Item class="ReplicatedStorage" referent="RBX1276">
     <Properties><string name="Name">ReplicatedStorage</string></Properties>
-    <Item class="ModuleScript" referent="RBX1257">
+    <Item class="ModuleScript" referent="RBX1277">
     <Properties>
       <string name="Name">GameConfig</string>
       <ProtectedString name="Source"><![CDATA[-- GameConfig.luau (ReplicatedStorage.GameConfig)
@@ -21633,8 +21949,8 @@ GameConfig.Swords = {
 		Tier = "Common",
 		Name = "มีดพร้า / ดาบปลายตัด",
 		Description = "มีดเหล็กชาวบ้าน ด้ามไม้พันเชือก (+5% โจมตี)",
-		Cost = 120,
-		DamageMultiplier = 2.2,
+		Cost = 500,
+		DamageMultiplier = 5,
 		AttackBonus = 0.05,
 		SpeedBonus = 0,
 		CritChance = 0.05,
@@ -21654,8 +21970,8 @@ GameConfig.Swords = {
 		Tier = "Uncommon",
 		Name = "ดาบเมือง (ดาบล้านนา)",
 		Description = "ดาบโค้งปลายแหลม ฟักไม้สวยงาม (ตีไวขึ้น +12%)",
-		Cost = 550,
-		DamageMultiplier = 4.8,
+		Cost = 15e3,
+		DamageMultiplier = 25,
 		AttackBonus = 0.08,
 		SpeedBonus = 0.12,
 		CritChance = 0.08,
@@ -21675,8 +21991,8 @@ GameConfig.Swords = {
 		Tier = "Uncommon",
 		Name = "ง้าว (ของ้าว)",
 		Description = "ด้ามยาว ใบดาบโค้งใหญ่ (กวาดมอน AoE รอบเป้าหมาย)",
-		Cost = 1800,
-		DamageMultiplier = 9.5,
+		Cost = 500e3,
+		DamageMultiplier = 150,
 		AttackBonus = 0.1,
 		SpeedBonus = 0,
 		CritChance = 0.08,
@@ -21696,8 +22012,8 @@ GameConfig.Swords = {
 		Tier = "Rare",
 		Name = "ดาบคู่ (เพลงดาบไทย)",
 		Description = "ถือสองมือ ด้ามพันสายสิญจน์ (คอมโบ 2 ฮิตต่อครั้ง!)",
-		Cost = 6500,
-		DamageMultiplier = 18,
+		Cost = 25e6,
+		DamageMultiplier = 1e3,
 		AttackBonus = 0.12,
 		SpeedBonus = 0.15,
 		CritChance = 0.1,
@@ -21717,8 +22033,8 @@ GameConfig.Swords = {
 		Tier = "Rare",
 		Name = "ตรีศูล (สามง่าม)",
 		Description = "หอกสามง่ามทองเหลือง มีแสงวิบวับ (+15% โอกาสคริติคอล)",
-		Cost = 22000,
-		DamageMultiplier = 42,
+		Cost = 1.5e9,
+		DamageMultiplier = 8e3,
 		AttackBonus = 0.15,
 		SpeedBonus = 0.08,
 		CritChance = 0.25,
@@ -21740,8 +22056,8 @@ GameConfig.Swords = {
 		Tier = "Epic",
 		Name = "ดาบฟ้าฟื้น",
 		Description = "ดาบสีเงินอมดำ ไอหมอกม่วง-น้ำเงิน (ปล่อยคลื่นดาบ AoE!)",
-		Cost = 75000,
-		DamageMultiplier = 105,
+		Cost = 100e9,
+		DamageMultiplier = 60e3,
 		AttackBonus = 0.25,
 		SpeedBonus = 0.15,
 		CritChance = 0.2,
@@ -21764,8 +22080,8 @@ GameConfig.Swords = {
 		Tier = "Epic",
 		Name = "พระแสงขรรค์",
 		Description = "ดาบศักดิ์สิทธิ์สองคม ด้ามทองคำ (+60% ดาเมจใส่มอนประเภทผี!)",
-		Cost = 240000,
-		DamageMultiplier = 240,
+		Cost = 5e12,
+		DamageMultiplier = 500e3,
 		AttackBonus = 0.3,
 		SpeedBonus = 0.18,
 		CritChance = 0.22,
@@ -21788,8 +22104,8 @@ GameConfig.Swords = {
 		Tier = "Legendary",
 		Name = "กริชพญานาค",
 		Description = "ดาบคลื่นลายเกล็ดนาค ออร่าเขียว/ทอง (โจมตีติดพิษ DoT!)",
-		Cost = 850000,
-		DamageMultiplier = 620,
+		Cost = 250e12,
+		DamageMultiplier = 5e6,
 		AttackBonus = 0.4,
 		SpeedBonus = 0.22,
 		CritChance = 0.28,
@@ -21812,8 +22128,8 @@ GameConfig.Swords = {
 		Tier = "Mythic",
 		Name = "ดาบสุริยันจันทรา (ศาสตราเทวะ)",
 		Description = "ดาบทองคำเปลวเพลิง อักขระยันต์ลอย (ฟันคลื่นอักขระรอบทิศ!)",
-		Cost = 3200000,
-		DamageMultiplier = 1800,
+		Cost = 50e15,
+		DamageMultiplier = 100e6,
 		AttackBonus = 0.6,
 		SpeedBonus = 0.28,
 		CritChance = 0.35,
@@ -22045,54 +22361,61 @@ GameConfig.Amulets = {
 }
 
 -- ============================================================================
--- 5. หุ่นซ้อมฟันดาบในฐานกลางตามลำดับขั้น (Training Dummies)
+-- 5. หุ่นซ้อมฟันดาบในฐานกลางตามลำดับขั้น 6 ขั้น (Training Dummies)
 -- ============================================================================
 GameConfig.TrainingDummies = {
 	{
 		Tier = 1,
-		Name = "หุ่นฟางพันเชือก (ขั้น 1)",
+		Name = "หุ่นฟาง (ขั้น 1)",
 		RequiredPower = 0,
-		PowerGain = 5,
-		Position = Vector3.new(38, 3.5, -26),
+		PowerGain = 10,
+		Position = Vector3.new(38, 3.5, -28),
 	},
 	{
 		Tier = 2,
-		Name = "ต้นกล้วยซ้อมมวยไทย (ขั้น 2)",
-		RequiredPower = 120,
-		PowerGain = 22,
-		Position = Vector3.new(38, 3.5, -13),
+		Name = "ต้นกล้วย (ขั้น 2)",
+		RequiredPower = 500,
+		PowerGain = 250,
+		Position = Vector3.new(38, 3.5, -17),
 	},
 	{
 		Tier = 3,
-		Name = "หุ่นไม้กลึงไม้สัก (ขั้น 3)",
-		RequiredPower = 800,
-		PowerGain = 95,
-		Position = Vector3.new(38, 3.5, 0),
+		Name = "หุ่นไม้สัก (ขั้น 3)",
+		RequiredPower = 50e3,
+		PowerGain = 15e3,
+		Position = Vector3.new(38, 3.5, -6),
 	},
 	{
 		Tier = 4,
-		Name = "เสาหินลงอักขระ (ขั้น 4)",
-		RequiredPower = 4500,
-		PowerGain = 420,
-		Position = Vector3.new(38, 3.5, 13),
+		Name = "เสาหินอักขระ (ขั้น 4)",
+		RequiredPower = 100e6,
+		PowerGain = 2.5e6,
+		Position = Vector3.new(38, 3.5, 6),
 	},
 	{
 		Tier = 5,
-		Name = "ศิลาทองคำ / หุ่นเหล็กไหล (ขั้น 5)",
-		RequiredPower = 25000,
-		PowerGain = 2200,
-		Position = Vector3.new(38, 3.5, 26),
+		Name = "ศิลาทองคำ (ขั้น 5)",
+		RequiredPower = 100e9,
+		PowerGain = 500e6,
+		Position = Vector3.new(38, 3.5, 17),
+	},
+	{
+		Tier = 6,
+		Name = "แท่นเหล็กไหล (ขั้น 6)",
+		RequiredPower = 100e12,
+		PowerGain = 100e9,
+		Position = Vector3.new(38, 3.5, 28),
 	},
 }
 
 -- ============================================================================
--- 6. โซนมอนสเตอร์ไทย & บอสประจำด่าน 5 โซน
+-- 6. โซนมอนสเตอร์ไทย & บอสประจำด่าน 5 โซน (สเกล K -> M -> B -> T -> Qa -> Qi)
 -- ============================================================================
 GameConfig.Zones = {
 	{
 		Id = 1,
 		Name = "ป่าชานหมู่บ้าน",
-		Subtitle = "โซน 1 (Lv.1-10) | บอส: เสือสมิง",
+		Subtitle = "โซน 1 (ระดับ K) | บอส: เสือสมิง",
 		RequiredPower = 0,
 		WarpPosition = Vector3.new(0, 5, -125),
 		Center = Vector3.new(0, 3, -180),
@@ -22101,9 +22424,10 @@ GameConfig.Zones = {
 		Monsters = {
 			{
 				Name = "หมูป่าเขี้ยวตัน",
-				MaxHealth = 65,
-				GoldReward = 18,
-				PowerReward = 9,
+				MaxHealth = 150,
+				Attack = 10,
+				GoldReward = 50,
+				PowerReward = 25,
 				Scale = 0.95,
 				BodyColor = Color3.fromRGB(108, 74, 52),
 				HeadColor = Color3.fromRGB(92, 62, 44),
@@ -22112,9 +22436,10 @@ GameConfig.Zones = {
 			},
 			{
 				Name = "งูเห่าดง",
-				MaxHealth = 110,
-				GoldReward = 30,
-				PowerReward = 16,
+				MaxHealth = 2.5e3,
+				Attack = 80,
+				GoldReward = 600,
+				PowerReward = 300,
 				Scale = 0.9,
 				BodyColor = Color3.fromRGB(48, 128, 62),
 				HeadColor = Color3.fromRGB(62, 155, 76),
@@ -22123,9 +22448,10 @@ GameConfig.Zones = {
 			},
 			{
 				Name = "[บอส] เสือสมิง",
-				MaxHealth = 380,
-				GoldReward = 120,
-				PowerReward = 65,
+				MaxHealth = 250e3,
+				Attack = 1.5e3,
+				GoldReward = 50e3,
+				PowerReward = 25e3,
 				Scale = 1.55,
 				BodyColor = Color3.fromRGB(220, 122, 28),
 				HeadColor = Color3.fromRGB(235, 140, 38),
@@ -22138,8 +22464,8 @@ GameConfig.Zones = {
 	{
 		Id = 2,
 		Name = "ป่าช้าและวัดร้าง",
-		Subtitle = "โซน 2 (Lv.11-25) | บอส: ผีเปรต",
-		RequiredPower = 300,
+		Subtitle = "โซน 2 (ระดับ M) | บอส: ผีเปรต",
+		RequiredPower = 100e3,
 		WarpPosition = Vector3.new(-125, 5, 0),
 		Center = Vector3.new(-185, 3, 0),
 		SpawnRadius = 42,
@@ -22147,9 +22473,10 @@ GameConfig.Zones = {
 		Monsters = {
 			{
 				Name = "ผีกองกอย",
-				MaxHealth = 520,
-				GoldReward = 145,
-				PowerReward = 75,
+				MaxHealth = 1.2e6,
+				Attack = 8e3,
+				GoldReward = 250e3,
+				PowerReward = 150e3,
 				Scale = 0.92,
 				BodyColor = Color3.fromRGB(78, 86, 72),
 				HeadColor = Color3.fromRGB(165, 175, 155),
@@ -22159,9 +22486,10 @@ GameConfig.Zones = {
 			},
 			{
 				Name = "ผีกระสือ",
-				MaxHealth = 780,
-				GoldReward = 220,
-				PowerReward = 115,
+				MaxHealth = 8.5e6,
+				Attack = 35e3,
+				GoldReward = 1.5e6,
+				PowerReward = 900e3,
 				Scale = 1.05,
 				BodyColor = Color3.fromRGB(75, 28, 88),
 				HeadColor = Color3.fromRGB(215, 225, 215),
@@ -22171,9 +22499,10 @@ GameConfig.Zones = {
 			},
 			{
 				Name = "ผีตาโขน",
-				MaxHealth = 1050,
-				GoldReward = 310,
-				PowerReward = 160,
+				MaxHealth = 35e6,
+				Attack = 120e3,
+				GoldReward = 8e6,
+				PowerReward = 4.5e6,
 				Scale = 1.15,
 				BodyColor = Color3.fromRGB(185, 48, 48),
 				HeadColor = Color3.fromRGB(245, 232, 185),
@@ -22183,11 +22512,12 @@ GameConfig.Zones = {
 			},
 			{
 				Name = "[บอส] ผีเปรต",
-				MaxHealth = 3200,
-				GoldReward = 1150,
-				PowerReward = 520,
+				MaxHealth = 150e6,
+				Attack = 500e3,
+				GoldReward = 50e6,
+				PowerReward = 25e6,
 				Scale = 1.2,
-				TallMultiplier = 3.2, -- ตัวสูงปรี๊ดตามสเปก!
+				TallMultiplier = 3.2,
 				BodyColor = Color3.fromRGB(132, 122, 118),
 				HeadColor = Color3.fromRGB(152, 142, 138),
 				AccentColor = Color3.fromRGB(195, 255, 145),
@@ -22199,42 +22529,45 @@ GameConfig.Zones = {
 	},
 	{
 		Id = 3,
-		Name = "ลุ่มน้ำโขงและหนองน้ำ",
-		Subtitle = "โซน 3 (Lv.26-40) | บอส: พญาชาละวัน",
-		RequiredPower = 2200,
+		Name = "ลุ่มน้ำโขงและถ้ำนาคา",
+		Subtitle = "โซน 3 (ระดับ B) | บอส: พญาชาละวัน",
+		RequiredPower = 100e6,
 		WarpPosition = Vector3.new(0, 5, 125),
 		Center = Vector3.new(0, 3, 185),
 		SpawnRadius = 42,
 		MaxMonsters = 6,
 		Monsters = {
 			{
-				Name = "จระเข้ยักษ์",
-				MaxHealth = 4800,
-				GoldReward = 1350,
-				PowerReward = 650,
-				Scale = 1.3,
-				BodyColor = Color3.fromRGB(48, 108, 62),
-				HeadColor = Color3.fromRGB(58, 128, 72),
-				AccentColor = Color3.fromRGB(210, 195, 110),
-				Weight = 45,
-			},
-			{
 				Name = "ผีพรายน้ำ",
-				MaxHealth = 6800,
-				GoldReward = 1950,
-				PowerReward = 920,
+				MaxHealth = 1.5e9,
+				Attack = 2.5e6,
+				GoldReward = 300e6,
+				PowerReward = 180e6,
 				Scale = 1.15,
 				BodyColor = Color3.fromRGB(42, 132, 165),
 				HeadColor = Color3.fromRGB(150, 228, 240),
 				AccentColor = Color3.fromRGB(95, 245, 255),
 				IsGhost = true,
+				Weight = 45,
+			},
+			{
+				Name = "จระเข้ยักษ์",
+				MaxHealth = 12e9,
+				Attack = 15e6,
+				GoldReward = 2.5e9,
+				PowerReward = 1.5e9,
+				Scale = 1.3,
+				BodyColor = Color3.fromRGB(48, 108, 62),
+				HeadColor = Color3.fromRGB(58, 128, 72),
+				AccentColor = Color3.fromRGB(210, 195, 110),
 				Weight = 40,
 			},
 			{
 				Name = "[บอส] พญาชาละวัน",
-				MaxHealth = 22000,
-				GoldReward = 7500,
-				PowerReward = 3200,
+				MaxHealth = 150e9,
+				Attack = 120e6,
+				GoldReward = 50e9,
+				PowerReward = 25e9,
 				Scale = 2.0,
 				BodyColor = Color3.fromRGB(32, 32, 36),
 				HeadColor = Color3.fromRGB(235, 188, 52),
@@ -22247,68 +22580,59 @@ GameConfig.Zones = {
 	},
 	{
 		Id = 4,
-		Name = "ถ้ำลับและหุบเขาอาถรรพ์",
-		Subtitle = "โซน 4 (Lv.41-60) | บอส: ยักษ์วัดแจ้ง",
-		RequiredPower = 12000,
+		Name = "หุบเขายักษ์",
+		Subtitle = "โซน 4 (ระดับ T) | บอส: ยักษ์วัดแจ้ง",
+		RequiredPower = 100e9,
 		WarpPosition = Vector3.new(125, 5, 0),
 		Center = Vector3.new(185, 3, 0),
 		SpawnRadius = 42,
 		MaxMonsters = 6,
 		Monsters = {
 			{
-				Name = "กุมารทองยักษ์",
-				MaxHealth = 32000,
-				GoldReward = 9200,
-				PowerReward = 4100,
-				Scale = 1.35,
-				BodyColor = Color3.fromRGB(232, 180, 62),
-				HeadColor = Color3.fromRGB(245, 200, 95),
-				AccentColor = Color3.fromRGB(195, 38, 38),
-				IsGhost = true,
-				Weight = 32,
-			},
-			{
 				Name = "หุ่นพยนต์",
-				MaxHealth = 45000,
-				GoldReward = 13500,
-				PowerReward = 5800,
+				MaxHealth = 1.5e12,
+				Attack = 800e6,
+				GoldReward = 300e9,
+				PowerReward = 180e9,
 				Scale = 1.3,
 				BodyColor = Color3.fromRGB(185, 152, 78),
 				HeadColor = Color3.fromRGB(205, 172, 95),
 				AccentColor = Color3.fromRGB(175, 75, 255),
-				Weight = 32,
+				Weight = 45,
 			},
 			{
 				Name = "ควายธนู",
-				MaxHealth = 64000,
-				GoldReward = 19500,
-				PowerReward = 8200,
+				MaxHealth = 15e12,
+				Attack = 5e9,
+				GoldReward = 3e12,
+				PowerReward = 1.8e12,
 				Scale = 1.5,
 				BodyColor = Color3.fromRGB(62, 42, 36),
 				HeadColor = Color3.fromRGB(78, 52, 44),
 				AccentColor = Color3.fromRGB(255, 95, 45),
-				Weight = 23,
+				Weight = 40,
 			},
 			{
 				Name = "[บอส] ยักษ์วัดแจ้ง",
-				MaxHealth = 195000,
-				GoldReward = 68000,
-				PowerReward = 26000,
+				MaxHealth = 150e12,
+				Attack = 45e9,
+				GoldReward = 50e12,
+				PowerReward = 25e12,
 				Scale = 2.15,
 				BodyColor = Color3.fromRGB(36, 112, 62),
 				HeadColor = Color3.fromRGB(48, 138, 76),
 				AccentColor = Color3.fromRGB(255, 210, 58),
 				IsGiant = true,
 				IsBoss = true,
-				Weight = 13,
+				Weight = 15,
 			},
 		},
 	},
 	{
 		Id = 5,
 		Name = "ป่าหิมพานต์ (End-Game)",
-		Subtitle = "โซน 5 | บอสใหญ่: พญานาค 7 เศียร & พญาครุฑ",
-		RequiredPower = 75000,
+		Subtitle = "โซน 5 (ระดับ Qa-Qi) | บอสใหญ่: พญาครุฑ & พญานาค 7 เศียร",
+		RequiredPower = 100e12,
 		WarpPosition = Vector3.new(125, 5, -125),
 		Center = Vector3.new(185, 3, -185),
 		SpawnRadius = 46,
@@ -22316,62 +22640,55 @@ GameConfig.Zones = {
 		Monsters = {
 			{
 				Name = "กินรีนักรบ",
-				MaxHealth = 260000,
-				GoldReward = 82000,
-				PowerReward = 35000,
+				MaxHealth = 2e15,
+				Attack = 500e9,
+				GoldReward = 400e12,
+				PowerReward = 250e12,
 				Scale = 1.35,
 				BodyColor = Color3.fromRGB(245, 210, 120),
 				HeadColor = Color3.fromRGB(255, 232, 185),
 				AccentColor = Color3.fromRGB(255, 115, 165),
-				Weight = 34,
+				Weight = 42,
 			},
 			{
 				Name = "คชสีห์",
-				MaxHealth = 380000,
-				GoldReward = 125000,
-				PowerReward = 52000,
+				MaxHealth = 25e15,
+				Attack = 4e12,
+				GoldReward = 5e15,
+				PowerReward = 3e15,
 				Scale = 1.65,
 				BodyColor = Color3.fromRGB(235, 175, 55),
 				HeadColor = Color3.fromRGB(215, 215, 225),
 				AccentColor = Color3.fromRGB(255, 80, 45),
-				Weight = 30,
-			},
-			{
-				Name = "ราชสีห์หิมพานต์",
-				MaxHealth = 520000,
-				GoldReward = 175000,
-				PowerReward = 72000,
-				Scale = 1.75,
-				BodyColor = Color3.fromRGB(255, 245, 220),
-				HeadColor = Color3.fromRGB(255, 220, 95),
-				AccentColor = Color3.fromRGB(255, 130, 40),
-				Weight = 22,
-			},
-			{
-				Name = "[บอสใหญ่] พญานาค 7 เศียร",
-				MaxHealth = 1650000,
-				GoldReward = 650000,
-				PowerReward = 240000,
-				Scale = 2.35,
-				BodyColor = Color3.fromRGB(32, 185, 112),
-				HeadColor = Color3.fromRGB(58, 235, 145),
-				AccentColor = Color3.fromRGB(255, 215, 60),
-				IsGiant = true,
-				IsBoss = true,
-				Weight = 7,
+				Weight = 38,
 			},
 			{
 				Name = "[บอสใหญ่] พญาครุฑ",
-				MaxHealth = 2100000,
-				GoldReward = 850000,
-				PowerReward = 320000,
+				MaxHealth = 500e15,
+				Attack = 50e12,
+				GoldReward = 150e15,
+				PowerReward = 80e15,
 				Scale = 2.4,
 				BodyColor = Color3.fromRGB(205, 38, 32),
 				HeadColor = Color3.fromRGB(255, 205, 55),
 				AccentColor = Color3.fromRGB(255, 145, 35),
 				IsGiant = true,
 				IsBoss = true,
-				Weight = 7,
+				Weight = 12,
+			},
+			{
+				Name = "[บอสใหญ่] พญานาค 7 เศียร",
+				MaxHealth = 5e18,
+				Attack = 500e12,
+				GoldReward = 2e18,
+				PowerReward = 1e18,
+				Scale = 2.35,
+				BodyColor = Color3.fromRGB(32, 185, 112),
+				HeadColor = Color3.fromRGB(58, 235, 145),
+				AccentColor = Color3.fromRGB(255, 215, 60),
+				IsGiant = true,
+				IsBoss = true,
+				Weight = 8,
 			},
 		},
 	},
@@ -22542,16 +22859,20 @@ function GameConfig.GetPlayerDamage(data, isGhostTarget)
 	return math.floor(total)
 end
 
-function GameConfig.FormatNumber(n)
-	n = math.floor(tonumber(n) or 0)
-	if n >= 1e9 then
-		return string.format("%.2fB", n / 1e9)
-	elseif n >= 1e6 then
-		return string.format("%.2fM", n / 1e6)
-	elseif n >= 1e3 then
-		return string.format("%.1fK", n / 1e3)
+local NUMBER_SUFFIXES = { "", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc" }
+
+function GameConfig.FormatNumber(number)
+	number = tonumber(number) or 0
+	if number < 0 then
+		return "-" .. GameConfig.FormatNumber(-number)
 	end
-	return tostring(n)
+	if number < 1000 then
+		return tostring(math.floor(number))
+	end
+	local index = math.floor(math.log10(number) / 3)
+	local suffix = NUMBER_SUFFIXES[index + 1] or ("e" .. tostring(index * 3))
+	local shortNumber = number / (10 ^ (index * 3))
+	return string.format("%.1f%s", shortNumber, suffix)
 end
 
 return GameConfig
@@ -22559,9 +22880,9 @@ return GameConfig
     </Properties>
   </Item>
   </Item>
-  <Item class="ServerScriptService" referent="RBX1258">
+  <Item class="ServerScriptService" referent="RBX1278">
     <Properties><string name="Name">ServerScriptService</string></Properties>
-    <Item class="Script" referent="RBX1259">
+    <Item class="Script" referent="RBX1279">
     <Properties>
       <string name="Name">GameServer</string>
       <ProtectedString name="Source"><![CDATA[-- GameServer.luau (ServerScriptService.GameServer)
@@ -24429,11 +24750,11 @@ end
     </Properties>
   </Item>
   </Item>
-  <Item class="StarterPlayer" referent="RBX1260">
+  <Item class="StarterPlayer" referent="RBX1280">
     <Properties><string name="Name">StarterPlayer</string></Properties>
-    <Item class="StarterPlayerScripts" referent="RBX1261">
+    <Item class="StarterPlayerScripts" referent="RBX1281">
       <Properties><string name="Name">StarterPlayerScripts</string></Properties>
-      <Item class="LocalScript" referent="RBX1262">
+      <Item class="LocalScript" referent="RBX1282">
     <Properties>
       <string name="Name">ClientController</string>
       <ProtectedString name="Source"><![CDATA[-- ClientController.luau (StarterPlayer.StarterPlayerScripts.ClientController)
@@ -24836,7 +25157,7 @@ local trainTitle = Instance.new("TextLabel")
 trainTitle.Size = UDim2.new(1, -60, 0, 42)
 trainTitle.Position = UDim2.new(0, 16, 0, 6)
 trainTitle.BackgroundTransparency = 1
-trainTitle.Text = "เลือกหุ่นซ้อมฟันดาบอัตโนมัติ (ขั้น 1-5)"
+trainTitle.Text = "เลือกหุ่นซ้อมฟันดาบอัตโนมัติ (ขั้น 1-6)"
 trainTitle.TextColor3 = Color3.fromRGB(125, 235, 255)
 trainTitle.Font = Enum.Font.SourceSansBold
 trainTitle.TextSize = 21

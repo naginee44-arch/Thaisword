@@ -500,11 +500,12 @@ def build_tree(cx, cz, trunk_color, leaf_color, height=14, radius=6) -> str:
 
 def build_training_dummies() -> str:
     dummies = [
-        (1, "straw", "หุ่นฟางพันเชือก (ขั้น 1)", "พลัง 0+ | +5 พลัง/ครั้ง", -26, (212, 178, 92), (138, 92, 46), (185, 42, 42), MAT["WoodPlanks"], MAT["Wood"], False, None),
-        (2, "banana", "ต้นกล้วยซ้อม (ขั้น 2)", "พลัง 120+ | +22 พลัง/ครั้ง", -13, (92, 168, 64), (214, 194, 145), (64, 142, 52), MAT["Grass"], MAT["WoodPlanks"], False, None),
-        (3, "straw", "หุ่นไม้สักมัดสายสิญจน์ (ขั้น 3)", "พลัง 800+ | +95 พลัง/ครั้ง", 0, (122, 68, 36), (242, 238, 224), (235, 190, 62), MAT["Wood"], MAT["SmoothPlastic"], False, None),
-        (4, "stele", "ศิลาอักขระ (ขั้น 4)", "พลัง 4.5K+ | +420 พลัง/ครั้ง", 13, (82, 86, 98), (255, 212, 72), (255, 220, 88), MAT["Slate"], MAT["Neon"], True, (255, 212, 78)),
-        (5, "stele", "ศิลาทองคำ / เหล็กไหล (ขั้น 5)", "พลัง 25K+ | +2.2K พลัง/ครั้ง", 26, (212, 162, 46), (255, 232, 105), (255, 115, 45), MAT["Metal"], MAT["Neon"], True, (255, 215, 70)),
+        (1, "straw", "หุ่นฟาง (ขั้น 1)", "เริ่มต้น | +10 พลัง/ครั้ง", -28, (212, 178, 92), (138, 92, 46), (185, 42, 42), MAT["WoodPlanks"], MAT["Wood"], False, None),
+        (2, "banana", "ต้นกล้วย (ขั้น 2)", "พลัง 500+ | +250 พลัง/ครั้ง", -17, (92, 168, 64), (214, 194, 145), (64, 142, 52), MAT["Grass"], MAT["WoodPlanks"], False, None),
+        (3, "straw", "หุ่นไม้สัก (ขั้น 3)", "พลัง 50K+ | +15K พลัง/ครั้ง", -6, (122, 68, 36), (242, 238, 224), (235, 190, 62), MAT["Wood"], MAT["SmoothPlastic"], False, None),
+        (4, "stele", "เสาหินอักขระ (ขั้น 4)", "พลัง 100M+ | +2.5M พลัง/ครั้ง", 6, (82, 86, 98), (255, 212, 72), (255, 220, 88), MAT["Slate"], MAT["Neon"], True, (255, 212, 78)),
+        (5, "stele", "ศิลาทองคำ (ขั้น 5)", "พลัง 100B+ | +500M พลัง/ครั้ง", 17, (212, 162, 46), (255, 232, 105), (255, 115, 45), MAT["Metal"], MAT["Neon"], True, (255, 215, 70)),
+        (6, "stele", "แท่นเหล็กไหล (ขั้น 6)", "พลัง 100T+ | +100B พลัง/ครั้ง", 28, (38, 34, 54), (185, 95, 255), (115, 235, 255), MAT["Metal"], MAT["Neon"], True, (185, 105, 255)),
     ]
     items = []
     for tier, style, name, sub, z, body_col, rope_col, band_col, mat, rope_mat, glow, glow_col in dummies:
@@ -659,10 +660,10 @@ def build_hub() -> str:
 
     portal_configs = [
         (1, -44, "ด่าน 1: ป่าชานหมู่บ้าน", "ปลดล็อกแล้ว! | บอส: เสือสมิง", (95, 235, 125)),
-        (2, -22, "ด่าน 2: ป่าช้าและวัดร้าง", "ต้องใช้พลัง 300+ | บอส: ผีเปรต", (185, 125, 255)),
-        (3, 0, "ด่าน 3: ลุ่มน้ำโขงและหนองน้ำ", "ต้องใช้พลัง 2.2K+ | บอส: พญาชาละวัน", (75, 215, 255)),
-        (4, 22, "ด่าน 4: ถ้ำลับและหุบเขาอาถรรพ์", "ต้องใช้พลัง 12K+ | บอส: ยักษ์วัดแจ้ง", (255, 125, 65)),
-        (5, 44, "ด่าน 5: ป่าหิมพานต์", "ต้องใช้พลัง 75K+ | พญานาค & พญาครุฑ", (255, 215, 65)),
+        (2, -22, "ด่าน 2: ป่าช้าและวัดร้าง", "ต้องใช้พลัง 100K+ | บอส: ผีเปรต", (185, 125, 255)),
+        (3, 0, "ด่าน 3: ลุ่มน้ำโขงและถ้ำนาคา", "ต้องใช้พลัง 100M+ | บอส: พญาชาละวัน", (75, 215, 255)),
+        (4, 22, "ด่าน 4: หุบเขายักษ์", "ต้องใช้พลัง 100B+ | บอส: ยักษ์วัดแจ้ง", (255, 125, 65)),
+        (5, 44, "ด่าน 5: ป่าหิมพานต์", "ต้องใช้พลัง 100T+ | พญาครุฑ & พญานาค", (255, 215, 65)),
     ]
     items.append(folder_xml("WarpPortals", "\n".join(build_warp_portal(z, x, -58, t, s, c) for z, x, t, s, c in portal_configs)))
 
@@ -742,7 +743,7 @@ def build_zones() -> str:
         for sz in (-202, -226):
             items.append(part_xml(name="ArenaPost", pos=(sx, 4.2, sz), size=(1.2, 7.2, 1.2), color=(92, 54, 30), material=MAT["Wood"]))
             items.append(part_xml(name="ArenaTorch", pos=(sx, 8.2, sz), size=(1.4, 1.4, 1.4), color=(255, 135, 45), material=MAT["Neon"], shape=0, children=point_light_xml((255, 145, 55), 2.0, 26)))
-    items.append(build_next_zone_gate(2, -52, -206, 90, "ทางไปด่าน 2: ป่าช้าและวัดร้าง", "ต้องใช้พลัง 300+", (185, 125, 255), (148, 66, 48)))
+    items.append(build_next_zone_gate(2, -52, -206, 90, "ทางไปด่าน 2: ป่าช้าและวัดร้าง", "ต้องใช้พลัง 100K+", (185, 125, 255), (148, 66, 48)))
     for tx, tz in ((-52, -132), (52, -132), (-54, -228), (54, -228), (26, -234)):
         items.append(build_tree(tx, tz, (82, 54, 34), (46, 118, 48), 14, 8))
 
@@ -766,7 +767,7 @@ def build_zones() -> str:
     for wx, wz in ((-162, -10), (-204, 14), (-185, -26)):
         items.append(part_xml(name="GhostWisp", pos=(wx, 4.2, wz), size=(1.2, 1.2, 1.2), color=(115, 255, 165), material=MAT["Neon"], shape=0, transparency=0.2, can_collide=False, children=point_light_xml((115, 255, 165), 1.6, 20)))
     items.append(part_xml(name="PretaBossArena", pos=(-216, 0.8, 12), size=(28, 1.6, 28), color=(78, 76, 92), material=MAT["Cobblestone"], children=billboard_xml("ลานบอสผีเปรต", "บอสประจำด่าน 2", 10, (165, 255, 145), "ArenaSign", 9.0, 2.3, 55)))
-    items.append(build_next_zone_gate(3, -185, 56, 0, "ทางไปด่าน 3: ลุ่มน้ำโขงและถ้ำนาคา", "ต้องใช้พลัง 2.2K+", (75, 215, 255), (72, 86, 102)))
+    items.append(build_next_zone_gate(3, -185, 56, 0, "ทางไปด่าน 3: ลุ่มน้ำโขงและถ้ำนาคา", "ต้องใช้พลัง 100M+", (75, 215, 255), (72, 86, 102)))
     for tx, tz in ((-148, -46), (-148, 46), (-230, 44), (-234, -10)):
         items.append(build_tree(tx, tz, (48, 40, 44), (58, 48, 72), 15, 7))
 
@@ -785,7 +786,7 @@ def build_zones() -> str:
     for cx, cy, cz, col in ((34, 4.5, 174, (185, 95, 255)), (42, 5.5, 176, (85, 225, 255)), (50, 4.2, 173, (255, 212, 72))):
         items.append(part_xml(name="NagaCrystal", pos=(cx, cy, cz), size=(2.6, 7.5, 2.6), color=col, material=MAT["Neon"], rot_z=14 if cx % 2 == 0 else -14, children=point_light_xml(col, 1.8, 22)))
     items.append(part_xml(name="ChalawanLair", pos=(28, 0.65, 214), size=(32, 1.3, 28), color=(68, 92, 66), material=MAT["Cobblestone"], children=billboard_xml("ลานบอสพญาชาละวัน", "บอสประจำด่าน 3", 9, (95, 235, 195), "ArenaSign", 9.0, 2.3, 55)))
-    items.append(build_next_zone_gate(4, 56, 185, 90, "ทางไปด่าน 4: หุบเขายักษ์", "ต้องใช้พลัง 12K+", (255, 145, 65), (128, 96, 62)))
+    items.append(build_next_zone_gate(4, 56, 185, 90, "ทางไปด่าน 4: หุบเขายักษ์", "ต้องใช้พลัง 100B+", (255, 145, 65), (128, 96, 62)))
     for tx, tz in ((-52, 152), (52, 145), (-50, 226), (52, 226)):
         items.append(build_tree(tx, tz, (74, 54, 34), (38, 122, 68), 14, 8))
 
@@ -812,7 +813,7 @@ def build_zones() -> str:
         items.append(part_xml(name="TreasureChest", pos=(cx, 1.4, cz), size=(4.2, 2.8, 3.0), color=(142, 78, 36), material=MAT["Wood"]))
         items.append(part_xml(name="ChestGoldTrim", pos=(cx, 2.4, cz), size=(4.4, 0.5, 3.2), color=(255, 212, 65), material=MAT["Neon"]))
     items.append(part_xml(name="YakshaBossArena", pos=(204, 0.7, 0), size=(42, 1.4, 42), color=(152, 128, 92), material=MAT["Cobblestone"], children=billboard_xml("ลานบอสยักษ์วัดแจ้ง", "บอสประจำด่าน 4", 11, (255, 195, 65), "ArenaSign", 9.5, 2.4, 55)))
-    items.append(build_next_zone_gate(5, 185, -50, 0, "ทางไปด่าน 5: ป่าหิมพานต์", "ต้องใช้พลัง 75K+", (255, 215, 65), (228, 178, 52)))
+    items.append(build_next_zone_gate(5, 185, -50, 0, "ทางไปด่าน 5: ป่าหิมพานต์", "ต้องใช้พลัง 100T+", (255, 215, 65), (228, 178, 52)))
 
     # ZONE 5: ป่าหิมพานต์ (X = 185, Z = -185)
     items.append(part_xml(name="Zone5_Ground", pos=(185, -1, -185), size=(136, 2, 136), color=(214, 182, 92), material=MAT["Cobblestone"]))

@@ -598,11 +598,12 @@ function buildTree(cx, cz, trunkColor, leafColor, height = 14, radius = 6) {
 // สร้างหุ่นซ้อม 5 ขั้นตามคอนเซปต์อาร์ต (หุ่นฟางปลายฟางบาน / ต้นกล้วยใบแผ่ 6 ใบ / หุ่นไม้สักมัดสายสิญจน์ / ศิลาอักขระแท่งหินสลักอักขระทอง / ศิลาทองคำ)
 function buildTrainingDummies() {
   const dummies = [
-    { tier: 1, style: "straw", name: "หุ่นฟางพันเชือก (ขั้น 1)", sub: "พลัง 0+ | +5 พลัง/ครั้ง", z: -26, bodyColor: [212, 178, 92], ropeColor: [138, 92, 46], bandColor: [185, 42, 42], mat: MAT.WoodPlanks, ropeMat: MAT.Wood, glow: false },
-    { tier: 2, style: "banana", name: "ต้นกล้วยซ้อม (ขั้น 2)", sub: "พลัง 120+ | +22 พลัง/ครั้ง", z: -13, bodyColor: [92, 168, 64], ropeColor: [214, 194, 145], bandColor: [64, 142, 52], mat: MAT.Grass, ropeMat: MAT.WoodPlanks, glow: false },
-    { tier: 3, style: "straw", name: "หุ่นไม้สักมัดสายสิญจน์ (ขั้น 3)", sub: "พลัง 800+ | +95 พลัง/ครั้ง", z: 0, bodyColor: [122, 68, 36], ropeColor: [242, 238, 224], bandColor: [235, 190, 62], mat: MAT.Wood, ropeMat: MAT.SmoothPlastic, glow: false },
-    { tier: 4, style: "stele", name: "ศิลาอักขระ (ขั้น 4)", sub: "พลัง 4.5K+ | +420 พลัง/ครั้ง", z: 13, bodyColor: [82, 86, 98], ropeColor: [255, 212, 72], bandColor: [255, 220, 88], mat: MAT.Slate, ropeMat: MAT.Neon, glow: true, glowColor: [255, 212, 78] },
-    { tier: 5, style: "stele", name: "ศิลาทองคำ / เหล็กไหล (ขั้น 5)", sub: "พลัง 25K+ | +2.2K พลัง/ครั้ง", z: 26, bodyColor: [212, 162, 46], ropeColor: [255, 232, 105], bandColor: [255, 115, 45], mat: MAT.Metal, ropeMat: MAT.Neon, glow: true, glowColor: [255, 215, 70] },
+    { tier: 1, style: "straw", name: "หุ่นฟาง (ขั้น 1)", sub: "เริ่มต้น | +10 พลัง/ครั้ง", z: -28, bodyColor: [212, 178, 92], ropeColor: [138, 92, 46], bandColor: [185, 42, 42], mat: MAT.WoodPlanks, ropeMat: MAT.Wood, glow: false },
+    { tier: 2, style: "banana", name: "ต้นกล้วย (ขั้น 2)", sub: "พลัง 500+ | +250 พลัง/ครั้ง", z: -17, bodyColor: [92, 168, 64], ropeColor: [214, 194, 145], bandColor: [64, 142, 52], mat: MAT.Grass, ropeMat: MAT.WoodPlanks, glow: false },
+    { tier: 3, style: "straw", name: "หุ่นไม้สัก (ขั้น 3)", sub: "พลัง 50K+ | +15K พลัง/ครั้ง", z: -6, bodyColor: [122, 68, 36], ropeColor: [242, 238, 224], bandColor: [235, 190, 62], mat: MAT.Wood, ropeMat: MAT.SmoothPlastic, glow: false },
+    { tier: 4, style: "stele", name: "เสาหินอักขระ (ขั้น 4)", sub: "พลัง 100M+ | +2.5M พลัง/ครั้ง", z: 6, bodyColor: [82, 86, 98], ropeColor: [255, 212, 72], bandColor: [255, 220, 88], mat: MAT.Slate, ropeMat: MAT.Neon, glow: true, glowColor: [255, 212, 78] },
+    { tier: 5, style: "stele", name: "ศิลาทองคำ (ขั้น 5)", sub: "พลัง 100B+ | +500M พลัง/ครั้ง", z: 17, bodyColor: [212, 162, 46], ropeColor: [255, 232, 105], bandColor: [255, 115, 45], mat: MAT.Metal, ropeMat: MAT.Neon, glow: true, glowColor: [255, 215, 70] },
+    { tier: 6, style: "stele", name: "แท่นเหล็กไหล (ขั้น 6)", sub: "พลัง 100T+ | +100B พลัง/ครั้ง", z: 28, bodyColor: [38, 34, 54], ropeColor: [185, 95, 255], bandColor: [115, 235, 255], mat: MAT.Metal, ropeMat: MAT.Neon, glow: true, glowColor: [185, 105, 255] },
   ];
 
   const items = dummies.map((d) => {
@@ -849,10 +850,10 @@ function buildHub() {
   // ซุ้มประตูวาร์ปด่าน 1 - 5 เรียงสวยงามทางทิศเหนือของลานกลาง
   const portalConfigs = [
     { id: 1, x: -44, title: "ด่าน 1: ป่าชานหมู่บ้าน", sub: "ปลดล็อกแล้ว! | บอส: เสือสมิง", color: [95, 235, 125] },
-    { id: 2, x: -22, title: "ด่าน 2: ป่าช้าและวัดร้าง", sub: "ต้องใช้พลัง 300+ | บอส: ผีเปรต", color: [185, 125, 255] },
-    { id: 3, x: 0, title: "ด่าน 3: ลุ่มน้ำโขงและหนองน้ำ", sub: "ต้องใช้พลัง 2.2K+ | บอส: พญาชาละวัน", color: [75, 215, 255] },
-    { id: 4, x: 22, title: "ด่าน 4: ถ้ำลับและหุบเขาอาถรรพ์", sub: "ต้องใช้พลัง 12K+ | บอส: ยักษ์วัดแจ้ง", color: [255, 125, 65] },
-    { id: 5, x: 44, title: "ด่าน 5: ป่าหิมพานต์", sub: "ต้องใช้พลัง 75K+ | พญานาค & พญาครุฑ", color: [255, 215, 65] },
+    { id: 2, x: -22, title: "ด่าน 2: ป่าช้าและวัดร้าง", sub: "ต้องใช้พลัง 100K+ | บอส: ผีเปรต", color: [185, 125, 255] },
+    { id: 3, x: 0, title: "ด่าน 3: ลุ่มน้ำโขงและถ้ำนาคา", sub: "ต้องใช้พลัง 100M+ | บอส: พญาชาละวัน", color: [75, 215, 255] },
+    { id: 4, x: 22, title: "ด่าน 4: หุบเขายักษ์", sub: "ต้องใช้พลัง 100B+ | บอส: ยักษ์วัดแจ้ง", color: [255, 125, 65] },
+    { id: 5, x: 44, title: "ด่าน 5: ป่าหิมพานต์", sub: "ต้องใช้พลัง 100T+ | พญาครุฑ & พญานาค", color: [255, 215, 65] },
   ];
   const portalModels = portalConfigs.map((p) => buildWarpPortal(p.id, p.x, -58, p.title, p.sub, p.color));
   items.push(folderXml("WarpPortals", portalModels.join("\n")));
@@ -964,7 +965,7 @@ function buildZones() {
     }
   }
   // ประตูอิฐแดงไปด่าน 2
-  items.push(buildNextZoneGate(2, -52, -206, 90, "ทางไปด่าน 2: ป่าช้าและวัดร้าง", "ต้องใช้พลัง 300+", [185, 125, 255], [148, 66, 48]));
+  items.push(buildNextZoneGate(2, -52, -206, 90, "ทางไปด่าน 2: ป่าช้าและวัดร้าง", "ต้องใช้พลัง 100K+", [185, 125, 255], [148, 66, 48]));
   for (const [tx, tz] of [[-52, -132], [52, -132], [-54, -228], [54, -228], [26, -234]]) {
     items.push(buildTree(tx, tz, [82, 54, 34], [46, 118, 48], 14, 8));
   }
@@ -998,7 +999,7 @@ function buildZones() {
   // ลานบอสผีเปรต (แท่นหินพิธีกรรม)
   items.push(partXml({ name: "PretaBossArena", pos: [-216, 0.8, 12], size: [28, 1.6, 28], color: [78, 76, 92], material: MAT.Cobblestone, children: billboardXml("ลานบอสผีเปรต", "บอสประจำด่าน 2", 10, [165, 255, 145], "ArenaSign", 9.0, 2.3, 55) }));
   // ทางไปด่าน 3 (ซุ้มน้ำตก)
-  items.push(buildNextZoneGate(3, -185, 56, 0, "ทางไปด่าน 3: ลุ่มน้ำโขงและถ้ำนาคา", "ต้องใช้พลัง 2.2K+", [75, 215, 255], [72, 86, 102]));
+  items.push(buildNextZoneGate(3, -185, 56, 0, "ทางไปด่าน 3: ลุ่มน้ำโขงและถ้ำนาคา", "ต้องใช้พลัง 100M+", [75, 215, 255], [72, 86, 102]));
   for (const [tx, tz] of [[-148, -46], [-148, 46], [-230, 44], [-234, -10]]) {
     items.push(buildTree(tx, tz, [48, 40, 44], [58, 48, 72], 15, 7));
   }
@@ -1027,7 +1028,7 @@ function buildZones() {
   // ลานบอสพญาชาละวัน (เกาะหินกลางหนองน้ำ)
   items.push(partXml({ name: "ChalawanLair", pos: [28, 0.65, 214], size: [32, 1.3, 28], color: [68, 92, 66], material: MAT.Cobblestone, children: billboardXml("ลานบอสพญาชาละวัน", "บอสประจำด่าน 3", 9, [95, 235, 195], "ArenaSign", 9.0, 2.3, 55) }));
   // ทางไปด่าน 4
-  items.push(buildNextZoneGate(4, 56, 185, 90, "ทางไปด่าน 4: หุบเขายักษ์", "ต้องใช้พลัง 12K+", [255, 145, 65], [128, 96, 62]));
+  items.push(buildNextZoneGate(4, 56, 185, 90, "ทางไปด่าน 4: หุบเขายักษ์", "ต้องใช้พลัง 100B+", [255, 145, 65], [128, 96, 62]));
   for (const [tx, tz] of [[-52, 152], [52, 145], [-50, 226], [52, 226]]) {
     items.push(buildTree(tx, tz, [74, 54, 34], [38, 122, 68], 14, 8));
   }
@@ -1064,7 +1065,7 @@ function buildZones() {
   }
   items.push(partXml({ name: "YakshaBossArena", pos: [204, 0.7, 0], size: [42, 1.4, 42], color: [152, 128, 92], material: MAT.Cobblestone, children: billboardXml("ลานบอสยักษ์วัดแจ้ง", "บอสประจำด่าน 4", 11, [255, 195, 65], "ArenaSign", 9.5, 2.4, 55) }));
   // ทางไปด่าน 5 ป่าหิมพานต์
-  items.push(buildNextZoneGate(5, 185, -50, 0, "ทางไปด่าน 5: ป่าหิมพานต์", "ต้องใช้พลัง 75K+", [255, 215, 65], [228, 178, 52]));
+  items.push(buildNextZoneGate(5, 185, -50, 0, "ทางไปด่าน 5: ป่าหิมพานต์", "ต้องใช้พลัง 100T+", [255, 215, 65], [228, 178, 52]));
 
   // =========================================================================
   // ZONE 5: ป่าหิมพานต์ (X = 185, Z = -185) — เกาะเมฆสวรรค์ + สระอโนดาต + ปราสาททองคำ + ต้นชมพู/ทอง + ลานบอสพญาครุฑ

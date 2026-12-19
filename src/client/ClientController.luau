@@ -5,6 +5,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -99,7 +100,7 @@ local function createStatLabel(name, defaultText, textColor, width)
 	lbl.BackgroundColor3 = Color3.fromRGB(40, 30, 34)
 	lbl.Text = defaultText
 	lbl.TextColor3 = textColor
-	lbl.Font = Enum.Font.GothamBold
+	lbl.Font = Enum.Font.FredokaOne
 	lbl.TextSize = 14
 	lbl.TextWrapped = true
 	lbl.Parent = topBar
@@ -122,7 +123,7 @@ noticeLabel.BackgroundColor3 = Color3.fromRGB(35, 24, 20)
 noticeLabel.BackgroundTransparency = 0.12
 noticeLabel.Text = ""
 noticeLabel.TextColor3 = Color3.fromRGB(255, 232, 130)
-noticeLabel.Font = Enum.Font.GothamBold
+noticeLabel.Font = Enum.Font.FredokaOne
 noticeLabel.TextSize = 15
 noticeLabel.TextWrapped = true
 noticeLabel.Visible = false
@@ -167,7 +168,7 @@ local function createActionButton(text, bgColor)
 	btn.BackgroundColor3 = bgColor
 	btn.Text = text
 	btn.TextColor3 = Color3.fromRGB(255, 255, 255)
-	btn.Font = Enum.Font.GothamBold
+	btn.Font = Enum.Font.FredokaOne
 	btn.TextSize = 13
 	btn.TextWrapped = true
 	btn.Parent = bottomBar
@@ -203,7 +204,7 @@ forgeTitle.Position = UDim2.new(0, 16, 0, 6)
 forgeTitle.BackgroundTransparency = 1
 forgeTitle.Text = "โรงตีดาบ & ร้านค้าไทย"
 forgeTitle.TextColor3 = Color3.fromRGB(255, 218, 95)
-forgeTitle.Font = Enum.Font.GothamBold
+forgeTitle.Font = Enum.Font.FredokaOne
 forgeTitle.TextSize = 21
 forgeTitle.TextXAlignment = Enum.TextXAlignment.Left
 forgeTitle.Parent = forgeModal
@@ -214,7 +215,7 @@ forgeClose.Position = UDim2.new(1, -44, 0, 10)
 forgeClose.BackgroundColor3 = Color3.fromRGB(165, 45, 45)
 forgeClose.Text = "X"
 forgeClose.TextColor3 = Color3.fromRGB(255, 255, 255)
-forgeClose.Font = Enum.Font.GothamBold
+forgeClose.Font = Enum.Font.FredokaOne
 forgeClose.TextSize = 18
 forgeClose.Parent = forgeModal
 addCorner(forgeClose, 8)
@@ -275,7 +276,7 @@ warpTitle.Position = UDim2.new(0, 16, 0, 6)
 warpTitle.BackgroundTransparency = 1
 warpTitle.Text = "แผนที่วาร์ป 5 โซนมอนสเตอร์ไทย"
 warpTitle.TextColor3 = Color3.fromRGB(215, 185, 255)
-warpTitle.Font = Enum.Font.GothamBold
+warpTitle.Font = Enum.Font.FredokaOne
 warpTitle.TextSize = 20
 warpTitle.TextXAlignment = Enum.TextXAlignment.Left
 warpTitle.Parent = warpModal
@@ -286,7 +287,7 @@ warpClose.Position = UDim2.new(1, -44, 0, 10)
 warpClose.BackgroundColor3 = Color3.fromRGB(165, 45, 45)
 warpClose.Text = "X"
 warpClose.TextColor3 = Color3.fromRGB(255, 255, 255)
-warpClose.Font = Enum.Font.GothamBold
+warpClose.Font = Enum.Font.FredokaOne
 warpClose.TextSize = 18
 warpClose.Parent = warpModal
 addCorner(warpClose, 8)
@@ -325,7 +326,7 @@ local function buildTierList(items, currentId, actionName, formatTitle, getTitle
 		title.BackgroundTransparency = 1
 		title.Text = formatTitle(item)
 		title.TextColor3 = getTitleColor(item)
-		title.Font = Enum.Font.GothamBold
+		title.Font = Enum.Font.FredokaOne
 		title.TextSize = 15
 		title.TextXAlignment = Enum.TextXAlignment.Left
 		title.Parent = row
@@ -336,7 +337,7 @@ local function buildTierList(items, currentId, actionName, formatTitle, getTitle
 		desc.BackgroundTransparency = 1
 		desc.Text = item.Description
 		desc.TextColor3 = Color3.fromRGB(205, 205, 210)
-		desc.Font = Enum.Font.Gotham
+		desc.Font = Enum.Font.Nunito
 		desc.TextSize = 13
 		desc.TextXAlignment = Enum.TextXAlignment.Left
 		desc.Parent = row
@@ -344,7 +345,7 @@ local function buildTierList(items, currentId, actionName, formatTitle, getTitle
 		local btn = Instance.new("TextButton")
 		btn.Size = UDim2.new(0, 146, 0, 38)
 		btn.Position = UDim2.new(1, -156, 0.5, -19)
-		btn.Font = Enum.Font.GothamBold
+		btn.Font = Enum.Font.FredokaOne
 		btn.TextSize = 14
 		btn.TextColor3 = Color3.fromRGB(255, 255, 255)
 
@@ -438,7 +439,7 @@ local function rebuildForgeUI()
 			and ("เครื่องรางที่สวมอยู่: " .. curAmulet.Name .. " [" .. curAmulet.Rarity .. "]\n" .. curAmulet.Description)
 			or "ยังไม่มีเครื่องราง! กดเปิดผอบเพื่อสุ่มเครื่องรางลอยข้างกาย"
 		curText.TextColor3 = curAmulet and curAmulet.Color or Color3.fromRGB(235, 225, 200)
-		curText.Font = Enum.Font.GothamBold
+		curText.Font = Enum.Font.FredokaOne
 		curText.TextSize = 15
 		curText.TextWrapped = true
 		curText.TextXAlignment = Enum.TextXAlignment.Left
@@ -450,7 +451,7 @@ local function rebuildForgeUI()
 		rollBtn.BackgroundColor3 = State.Gold >= GameConfig.AmuletBoxCost and Color3.fromRGB(215, 138, 28) or Color3.fromRGB(115, 55, 55)
 		rollBtn.Text = "เปิดผอบ (" .. GameConfig.FormatNumber(GameConfig.AmuletBoxCost) .. " เหรียญ)"
 		rollBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-		rollBtn.Font = Enum.Font.GothamBold
+		rollBtn.Font = Enum.Font.FredokaOne
 		rollBtn.TextSize = 15
 		rollBtn.Parent = header
 		addCorner(rollBtn, 9)
@@ -472,7 +473,7 @@ local function rebuildForgeUI()
 			lbl.BackgroundTransparency = 1
 			lbl.Text = string.format("[%s - %d%%] %s : %s", am.Rarity, am.Weight, am.Name, am.Description)
 			lbl.TextColor3 = TIER_COLORS[am.Rarity] or Color3.fromRGB(255, 255, 255)
-			lbl.Font = Enum.Font.GothamBold
+			lbl.Font = Enum.Font.FredokaOne
 			lbl.TextSize = 14
 			lbl.TextXAlignment = Enum.TextXAlignment.Left
 			lbl.Parent = row
@@ -496,7 +497,7 @@ local function rebuildForgeUI()
 			info.BackgroundTransparency = 1
 			info.Text = cfg.Name .. "  (ระดับ " .. tostring(curLvl) .. "/" .. tostring(cfg.MaxLevel) .. ")"
 			info.TextColor3 = Color3.fromRGB(255, 255, 255)
-			info.Font = Enum.Font.GothamBold
+			info.Font = Enum.Font.FredokaOne
 			info.TextSize = 15
 			info.TextXAlignment = Enum.TextXAlignment.Left
 			info.Parent = row
@@ -504,7 +505,7 @@ local function rebuildForgeUI()
 			local btn = Instance.new("TextButton")
 			btn.Size = UDim2.new(0, 144, 0, 38)
 			btn.Position = UDim2.new(1, -154, 0.5, -19)
-			btn.Font = Enum.Font.GothamBold
+			btn.Font = Enum.Font.FredokaOne
 			btn.TextSize = 14
 			btn.TextColor3 = Color3.fromRGB(255, 255, 255)
 			if curLvl >= cfg.MaxLevel then
@@ -542,7 +543,7 @@ local function rebuildForgeUI()
 			GameConfig.FormatNumber(reqRb)
 		)
 		rbInfo.TextColor3 = Color3.fromRGB(240, 215, 255)
-		rbInfo.Font = Enum.Font.GothamBold
+		rbInfo.Font = Enum.Font.FredokaOne
 		rbInfo.TextSize = 14
 		rbInfo.TextWrapped = true
 		rbInfo.TextXAlignment = Enum.TextXAlignment.Left
@@ -554,7 +555,7 @@ local function rebuildForgeUI()
 		rbBtn.BackgroundColor3 = State.Power >= reqRb and Color3.fromRGB(165, 55, 230) or Color3.fromRGB(78, 56, 92)
 		rbBtn.Text = "จุติเลย!"
 		rbBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-		rbBtn.Font = Enum.Font.GothamBold
+		rbBtn.Font = Enum.Font.FredokaOne
 		rbBtn.TextSize = 16
 		rbBtn.Parent = rbCard
 		addCorner(rbBtn, 8)
@@ -569,7 +570,7 @@ local function rebuildForgeUI()
 		sec1.BackgroundTransparency = 1
 		sec1.Text = "GamePass ถาวร (ซื้อครั้งเดียวติดตัวตลอดไป)"
 		sec1.TextColor3 = Color3.fromRGB(255, 215, 75)
-		sec1.Font = Enum.Font.GothamBold
+		sec1.Font = Enum.Font.FredokaOne
 		sec1.TextSize = 16
 		sec1.TextXAlignment = Enum.TextXAlignment.Left
 		sec1.Parent = forgeScroll
@@ -592,7 +593,7 @@ local function rebuildForgeUI()
 			title.BackgroundTransparency = 1
 			title.Text = gp.Name
 			title.TextColor3 = gp.Color
-			title.Font = Enum.Font.GothamBold
+			title.Font = Enum.Font.FredokaOne
 			title.TextSize = 15
 			title.TextXAlignment = Enum.TextXAlignment.Left
 			title.Parent = row
@@ -603,7 +604,7 @@ local function rebuildForgeUI()
 			desc.BackgroundTransparency = 1
 			desc.Text = gp.Description
 			desc.TextColor3 = Color3.fromRGB(210, 210, 215)
-			desc.Font = Enum.Font.Gotham
+			desc.Font = Enum.Font.Nunito
 			desc.TextSize = 13
 			desc.TextXAlignment = Enum.TextXAlignment.Left
 			desc.Parent = row
@@ -611,7 +612,7 @@ local function rebuildForgeUI()
 			local btn = Instance.new("TextButton")
 			btn.Size = UDim2.new(0, 146, 0, 38)
 			btn.Position = UDim2.new(1, -156, 0.5, -19)
-			btn.Font = Enum.Font.GothamBold
+			btn.Font = Enum.Font.FredokaOne
 			btn.TextSize = 14
 			btn.TextColor3 = Color3.fromRGB(255, 255, 255)
 			btn.Text = owned and "เปิดใช้งานแล้ว" or (tostring(gp.RobuxPrice) .. " Robux")
@@ -629,7 +630,7 @@ local function rebuildForgeUI()
 		sec2.BackgroundTransparency = 1
 		sec2.Text = "ยาคูณ x2 ชั่วคราว & แพ็กเหรียญ (ซื้อซ้ำได้)"
 		sec2.TextColor3 = Color3.fromRGB(115, 230, 255)
-		sec2.Font = Enum.Font.GothamBold
+		sec2.Font = Enum.Font.FredokaOne
 		sec2.TextSize = 16
 		sec2.TextXAlignment = Enum.TextXAlignment.Left
 		sec2.Parent = forgeScroll
@@ -647,7 +648,7 @@ local function rebuildForgeUI()
 			title.BackgroundTransparency = 1
 			title.Text = prod.Name
 			title.TextColor3 = prod.Color
-			title.Font = Enum.Font.GothamBold
+			title.Font = Enum.Font.FredokaOne
 			title.TextSize = 15
 			title.TextXAlignment = Enum.TextXAlignment.Left
 			title.Parent = row
@@ -658,7 +659,7 @@ local function rebuildForgeUI()
 			desc.BackgroundTransparency = 1
 			desc.Text = prod.Description
 			desc.TextColor3 = Color3.fromRGB(210, 210, 215)
-			desc.Font = Enum.Font.Gotham
+			desc.Font = Enum.Font.Nunito
 			desc.TextSize = 13
 			desc.TextXAlignment = Enum.TextXAlignment.Left
 			desc.Parent = row
@@ -666,7 +667,7 @@ local function rebuildForgeUI()
 			local btn = Instance.new("TextButton")
 			btn.Size = UDim2.new(0, 146, 0, 38)
 			btn.Position = UDim2.new(1, -156, 0.5, -19)
-			btn.Font = Enum.Font.GothamBold
+			btn.Font = Enum.Font.FredokaOne
 			btn.TextSize = 14
 			btn.TextColor3 = Color3.fromRGB(255, 255, 255)
 			btn.Text = tostring(prod.RobuxPrice) .. " Robux"
@@ -688,7 +689,7 @@ for _, def in ipairs(TAB_DEFS) do
 	tb.BackgroundColor3 = Color3.fromRGB(48, 38, 44)
 	tb.Text = def.Label
 	tb.TextColor3 = Color3.fromRGB(255, 255, 255)
-	tb.Font = Enum.Font.GothamBold
+	tb.Font = Enum.Font.FredokaOne
 	tb.TextSize = 13
 	tb.Parent = tabBar
 	addCorner(tb, 7)
@@ -721,7 +722,7 @@ local function rebuildWarpUI()
 		title.BackgroundTransparency = 1
 		title.Text = zone.Name
 		title.TextColor3 = unlocked and Color3.fromRGB(255, 232, 130) or Color3.fromRGB(160, 160, 165)
-		title.Font = Enum.Font.GothamBold
+		title.Font = Enum.Font.FredokaOne
 		title.TextSize = 16
 		title.TextXAlignment = Enum.TextXAlignment.Left
 		title.Parent = row
@@ -732,7 +733,7 @@ local function rebuildWarpUI()
 		req.BackgroundTransparency = 1
 		req.Text = unlocked and zone.Subtitle or ("ล็อก | ต้องการพลัง: " .. GameConfig.FormatNumber(zone.RequiredPower))
 		req.TextColor3 = unlocked and Color3.fromRGB(130, 240, 160) or Color3.fromRGB(240, 115, 115)
-		req.Font = Enum.Font.Gotham
+		req.Font = Enum.Font.Nunito
 		req.TextSize = 13
 		req.TextXAlignment = Enum.TextXAlignment.Left
 		req.Parent = row
@@ -743,7 +744,7 @@ local function rebuildWarpUI()
 		goBtn.BackgroundColor3 = unlocked and Color3.fromRGB(70, 132, 220) or Color3.fromRGB(65, 65, 72)
 		goBtn.Text = "วาร์ปไป"
 		goBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-		goBtn.Font = Enum.Font.GothamBold
+		goBtn.Font = Enum.Font.FredokaOne
 		goBtn.TextSize = 14
 		goBtn.Parent = row
 		addCorner(goBtn, 7)
@@ -759,7 +760,7 @@ local function rebuildWarpUI()
 		autoBtn.BackgroundColor3 = (SelectedFarmZoneId == zone.Id) and Color3.fromRGB(220, 140, 35) or Color3.fromRGB(52, 148, 86)
 		autoBtn.Text = (SelectedFarmZoneId == zone.Id) and "กำลังฟาร์ม" or "ออโต้โซนนี้"
 		autoBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-		autoBtn.Font = Enum.Font.GothamBold
+		autoBtn.Font = Enum.Font.FredokaOne
 		autoBtn.TextSize = 13
 		autoBtn.Parent = row
 		addCorner(autoBtn, 7)
@@ -858,39 +859,256 @@ local function spawnFloatingText(pos, text, color)
 	if typeof(pos) ~= "Vector3" then
 		return
 	end
+	local isCrit = string.find(tostring(text), "CRIT") ~= nil
 	local anchor = Instance.new("Part")
 	anchor.Anchored = true
 	anchor.CanCollide = false
 	anchor.Transparency = 1
 	anchor.Size = Vector3.new(0.2, 0.2, 0.2)
-	anchor.Position = pos + Vector3.new((math.random() - 0.5) * 1.6, 0, (math.random() - 0.5) * 1.6)
+	anchor.Position = pos + Vector3.new((math.random() - 0.5) * 1.8, 0.4, (math.random() - 0.5) * 1.8)
 	anchor.Parent = workspace
 
 	local bg = Instance.new("BillboardGui")
-	bg.Size = UDim2.new(0, 195, 0, 44)
+	bg.Size = UDim2.new(0, isCrit and 250 or 205, 0, isCrit and 58 or 46)
 	bg.AlwaysOnTop = true
 	bg.Parent = anchor
 
 	local lbl = Instance.new("TextLabel")
-	lbl.Size = UDim2.new(1, 0, 1, 0)
+	lbl.Size = UDim2.new(0.4, 0, 0.4, 0)
+	lbl.Position = UDim2.new(0.3, 0, 0.3, 0)
 	lbl.BackgroundTransparency = 1
 	lbl.Text = text
 	lbl.TextColor3 = color or Color3.fromRGB(255, 255, 255)
-	lbl.TextStrokeTransparency = 0.2
-	lbl.Font = Enum.Font.GothamBold
+	lbl.TextStrokeColor3 = Color3.fromRGB(20, 10, 6)
+	lbl.TextStrokeTransparency = 0.05
+	lbl.Font = Enum.Font.FredokaOne
 	lbl.TextScaled = true
 	lbl.Parent = bg
 
-	local tween = TweenService:Create(anchor, TweenInfo.new(0.9, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-		Position = anchor.Position + Vector3.new(0, 3.8, 0),
+	TweenService:Create(lbl, TweenInfo.new(0.16, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+		Size = UDim2.new(1, 0, 1, 0),
+		Position = UDim2.new(0, 0, 0, 0),
+	}):Play()
+
+	local tween = TweenService:Create(anchor, TweenInfo.new(0.95, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		Position = anchor.Position + Vector3.new(0, isCrit and 4.8 or 3.8, 0),
 	})
 	tween:Play()
-	task.delay(0.95, function()
-		anchor:Destroy()
+
+	task.delay(0.65, function()
+		if lbl and lbl.Parent then
+			TweenService:Create(lbl, TweenInfo.new(0.28), { TextTransparency = 1, TextStrokeTransparency = 1 }):Play()
+		end
+	end)
+	task.delay(0.98, function()
+		if anchor and anchor.Parent then
+			anchor:Destroy()
+		end
 	end)
 end
 
+-- ============================================================================
+-- ระบบอนิเมชันเคลื่อนไหว (ยืนหายใจ + เดิน/วิ่งพลิ้ว + ฟันดาบคอมโบ 3 จังหวะ + คลื่นดาบ)
+-- รองรับทั้ง R15 และ R6 โดยปรับ Motor6D.Transform แบบเรียลไทม์
+-- ============================================================================
+
+local SwingAnimStart = 0
+local SwingAnimDuration = 0.28
+local SwingComboIndex = 0
+local AnimClock = 0
+
+local function spawnClientSlashArc(comboIdx)
+	local char = player.Character
+	local hrp = char and char:FindFirstChild("HumanoidRootPart")
+	if not hrp then
+		return
+	end
+	local swordCfg = GameConfig.Swords[State.SwordId] or GameConfig.Swords[1]
+	local arcColor = swordCfg.BladeColor or Color3.fromRGB(255, 225, 110)
+	if swordCfg.Tier == "Mythic" or swordCfg.Tier == "Legendary" then
+		arcColor = Color3.fromRGB(255, 215, 70)
+	elseif swordCfg.Tier == "Epic" then
+		arcColor = Color3.fromRGB(190, 125, 255)
+	end
+
+	local tilt = 0
+	if comboIdx == 1 then
+		tilt = math.rad(-26)
+	elseif comboIdx == 2 then
+		tilt = math.rad(28)
+	else
+		tilt = math.rad(88) -- ฟันผ่ากลางแนวตั้ง
+	end
+
+	local arcModel = Instance.new("Model")
+	arcModel.Name = "ClientSlashArc"
+	local originCF = hrp.CFrame * CFrame.new(0, 0.3, -1.5) * CFrame.Angles(0, 0, tilt)
+	local radius = math.clamp((swordCfg.BladeLength or 3.5) * 0.95, 3.0, 6.2)
+
+	local segs = {}
+	for i = -3, 3 do
+		local p = Instance.new("Part")
+		p.Size = Vector3.new(0.28, 0.16, 1.15)
+		p.Color = arcColor
+		p.Material = Enum.Material.Neon
+		p.Anchored = true
+		p.CanCollide = false
+		p.Transparency = 0.12 + math.abs(i) * 0.1
+		local ang = math.rad(i * 18)
+		p.CFrame = originCF * CFrame.Angles(0, ang, 0) * CFrame.new(0, 0, -radius) * CFrame.Angles(0, math.rad(90), 0)
+		p.Parent = arcModel
+		table.insert(segs, { part = p, ang = ang, idx = i })
+	end
+	arcModel.Parent = workspace
+
+	task.spawn(function()
+		for step = 1, 6 do
+			local frac = step / 6
+			local rNow = radius + step * 0.25
+			for _, s in ipairs(segs) do
+				s.part.CFrame = originCF * CFrame.Angles(0, s.ang, 0) * CFrame.new(0, 0, -rNow) * CFrame.Angles(0, math.rad(90), 0)
+				s.part.Transparency = math.clamp(0.15 + math.abs(s.idx) * 0.1 + frac * 0.85, 0, 1)
+			end
+			task.wait(0.022)
+		end
+		arcModel:Destroy()
+	end)
+end
+
+local function findJoint(char, names)
+	for _, n in ipairs(names) do
+		local j = char:FindFirstChild(n, true)
+		if j and j:IsA("Motor6D") then
+			return j
+		end
+	end
+	return nil
+end
+
+RunService.RenderStepped:Connect(function(dt)
+	AnimClock += dt
+	local char = player.Character
+	if not char then
+		return
+	end
+	local hum = char:FindFirstChildOfClass("Humanoid")
+	local hrp = char:FindFirstChild("HumanoidRootPart")
+	if not hum or not hrp or hum.Health <= 0 then
+		return
+	end
+
+	local speed = Vector3.new(hrp.AssemblyLinearVelocity.X, 0, hrp.AssemblyLinearVelocity.Z).Magnitude
+	local isMoving = speed > 1.2
+	local walkRatio = math.clamp(speed / 16, 0, 2.2)
+
+	local waist = findJoint(char, { "Waist", "RootJoint" })
+	local rShoulder = findJoint(char, { "RightShoulder", "Right Shoulder" })
+	local lShoulder = findJoint(char, { "LeftShoulder", "Left Shoulder" })
+	local rElbow = findJoint(char, { "RightElbow" })
+	local lElbow = findJoint(char, { "LeftElbow" })
+	local rHip = findJoint(char, { "RightHip", "Right Hip" })
+	local lHip = findJoint(char, { "LeftHip", "Left Hip" })
+	local rKnee = findJoint(char, { "RightKnee" })
+	local lKnee = findJoint(char, { "LeftKnee" })
+
+	local swordCfg = GameConfig.Swords[State.SwordId] or GameConfig.Swords[1]
+	local isDual = (swordCfg.WeaponStyle == "Dual")
+
+	-- 1) ท่ายืนหายใจ + ท่าเดิน/วิ่งที่ลื่นไหล
+	local waistCF = CFrame.new()
+	local rArmCF = CFrame.Angles(math.rad(14), 0, math.rad(8))
+	local lArmCF = CFrame.Angles(math.rad(10), 0, math.rad(-8))
+	local rElbowCF = CFrame.Angles(math.rad(18), 0, 0)
+	local lElbowCF = CFrame.Angles(math.rad(14), 0, 0)
+
+	if isMoving then
+		local strideFreq = 8.5 + walkRatio * 3.2
+		local cycle = math.sin(AnimClock * strideFreq)
+		local bob = math.abs(math.cos(AnimClock * strideFreq)) * 0.14 * math.min(walkRatio, 1.5)
+		local lean = math.rad(math.clamp(walkRatio * 9, 4, 15))
+		waistCF = CFrame.new(0, bob, 0) * CFrame.Angles(-lean, cycle * math.rad(7), cycle * math.rad(3))
+		rArmCF = CFrame.Angles(cycle * math.rad(32) + math.rad(12), 0, math.rad(10))
+		lArmCF = CFrame.Angles(-cycle * math.rad(36), 0, math.rad(-10))
+		rElbowCF = CFrame.Angles(math.rad(28 + math.max(0, cycle) * 18), 0, 0)
+		lElbowCF = CFrame.Angles(math.rad(24 + math.max(0, -cycle) * 18), 0, 0)
+
+		if rHip then
+			rHip.Transform = rHip.Transform:Lerp(CFrame.Angles(-cycle * math.rad(38 * math.min(walkRatio, 1.4)), 0, 0), 0.35)
+		end
+		if lHip then
+			lHip.Transform = lHip.Transform:Lerp(CFrame.Angles(cycle * math.rad(38 * math.min(walkRatio, 1.4)), 0, 0), 0.35)
+		end
+		if rKnee then
+			rKnee.Transform = rKnee.Transform:Lerp(CFrame.Angles(math.rad(-math.max(0, cycle) * 32), 0, 0), 0.35)
+		end
+		if lKnee then
+			lKnee.Transform = lKnee.Transform:Lerp(CFrame.Angles(math.rad(-math.max(0, -cycle) * 32), 0, 0), 0.35)
+		end
+	else
+		local breath = math.sin(AnimClock * 2.6)
+		waistCF = CFrame.new(0, breath * 0.04, 0) * CFrame.Angles(math.rad(breath * 1.5), math.rad(-6), 0)
+		rArmCF = CFrame.Angles(math.rad(22 + breath * 3), math.rad(-10), math.rad(12))
+		lArmCF = CFrame.Angles(math.rad(isDual and 22 or 8) - math.rad(breath * 2), math.rad(10), math.rad(-12))
+	end
+
+	-- 2) ท่าฟันดาบคอมโบ 3 จังหวะ (ฟันเฉียงขวา -> ตวัดกลับซ้าย -> ฟันผ่ากลาง!)
+	local swingElapsed = os.clock() - SwingAnimStart
+	if swingElapsed < SwingAnimDuration then
+		local t = math.clamp(swingElapsed / SwingAnimDuration, 0, 1)
+		local s = math.sin(t * math.pi)
+		local p = 1 - (1 - t) * (1 - t)
+
+		if SwingComboIndex == 1 then
+			waistCF = waistCF * CFrame.Angles(math.rad(-8 * s), math.rad(-38 + p * 82), 0)
+			rArmCF = CFrame.Angles(math.rad(115 - p * 145), math.rad(-35 + p * 75), math.rad(30 - p * 55))
+			rElbowCF = CFrame.Angles(math.rad(35 * (1 - s * 0.5)), 0, 0)
+			if isDual then
+				lArmCF = CFrame.Angles(math.rad(-25 + s * 45), math.rad(20), math.rad(-25))
+			end
+		elseif SwingComboIndex == 2 then
+			waistCF = waistCF * CFrame.Angles(math.rad(6 * s), math.rad(42 - p * 86), 0)
+			if isDual then
+				lArmCF = CFrame.Angles(math.rad(110 - p * 140), math.rad(35 - p * 75), math.rad(-30 + p * 55))
+				rArmCF = CFrame.Angles(math.rad(-20 + s * 35), math.rad(-20), math.rad(22))
+			else
+				rArmCF = CFrame.Angles(math.rad(-35 + p * 155), math.rad(45 - p * 95), math.rad(-35 + p * 65))
+				rElbowCF = CFrame.Angles(math.rad(25), 0, 0)
+			end
+		else
+			waistCF = waistCF * CFrame.Angles(math.rad(18 - p * 44), math.rad(12 * s), 0)
+			rArmCF = CFrame.Angles(math.rad(155 - p * 185), math.rad(-15), math.rad(18 - p * 30))
+			rElbowCF = CFrame.Angles(math.rad(18), 0, 0)
+			if isDual then
+				lArmCF = CFrame.Angles(math.rad(155 - p * 185), math.rad(15), math.rad(-18 + p * 30))
+				lElbowCF = CFrame.Angles(math.rad(18), 0, 0)
+			else
+				lArmCF = CFrame.Angles(math.rad(75 - p * 95), math.rad(25), math.rad(-20))
+			end
+		end
+	end
+
+	if waist then
+		waist.Transform = waist.Transform:Lerp(waistCF, 0.45)
+	end
+	if rShoulder then
+		rShoulder.Transform = rShoulder.Transform:Lerp(rArmCF, 0.55)
+	end
+	if lShoulder then
+		lShoulder.Transform = lShoulder.Transform:Lerp(lArmCF, 0.55)
+	end
+	if rElbow then
+		rElbow.Transform = rElbow.Transform:Lerp(rElbowCF, 0.5)
+	end
+	if lElbow then
+		lElbow.Transform = lElbow.Transform:Lerp(lElbowCF, 0.5)
+	end
+end)
+
 local function playLocalSwingAnim()
+	SwingComboIndex = (SwingComboIndex % 3) + 1
+	SwingAnimStart = os.clock()
+	spawnClientSlashArc(SwingComboIndex)
+
 	local char = player.Character
 	for _, modelName in ipairs({ "ThaiSwordModel", "ThaiSwordOffhand" }) do
 		local sword = char and char:FindFirstChild(modelName)
@@ -898,9 +1116,10 @@ local function playLocalSwingAnim()
 		local weld = handle and handle:FindFirstChild("SwordHandWeld")
 		if weld then
 			local baseC0 = weld.C0
+			local tiltZ = (SwingComboIndex == 1) and -35 or ((SwingComboIndex == 2) and 35 or 0)
 			task.spawn(function()
-				weld.C0 = baseC0 * CFrame.Angles(math.rad(65), 0, math.rad(-25))
-				task.wait(0.1)
+				weld.C0 = baseC0 * CFrame.Angles(math.rad(75), 0, math.rad(tiltZ))
+				task.wait(0.14)
 				if weld and weld.Parent then
 					weld.C0 = baseC0
 				end

@@ -184,9 +184,9 @@ def billboard_xml(
             f'        <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>0.45</YS><YO>0</YO></UDim2>\n'
             f'        <string name="Text">{escape_xml(sub_text)}</string>\n'
             f'        <Color3 name="TextColor3"><R>1</R><G>0.96</G><B>0.86</B></Color3>\n'
-            f'        <float name="TextStrokeTransparency">0.18</float>\n'
+            f'        <float name="TextStrokeTransparency">0.12</float>\n'
             f'        <bool name="TextScaled">true</bool>\n'
-            f'        <token name="Font">25</token>\n'
+            f'        <token name="Font">39</token>\n'
             f"      </Properties>\n"
             f"    </Item>"
         )
@@ -206,9 +206,9 @@ def billboard_xml(
         f'        <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>0.55</YS><YO>0</YO></UDim2>\n'
         f'        <string name="Text">{escape_xml(title_text)}</string>\n'
         f'        <Color3 name="TextColor3"><R>{title_color[0]/255:.3f}</R><G>{title_color[1]/255:.3f}</G><B>{title_color[2]/255:.3f}</B></Color3>\n'
-        f'        <float name="TextStrokeTransparency">0.12</float>\n'
+        f'        <float name="TextStrokeTransparency">0.08</float>\n'
         f'        <bool name="TextScaled">true</bool>\n'
-        f'        <token name="Font">26</token>\n'
+        f'        <token name="Font">36</token>\n'
         f"      </Properties>\n"
         f"    </Item>\n"
         f"    {sub_xml}\n"

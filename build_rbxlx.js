@@ -163,9 +163,9 @@ function billboardXml(titleText, subText = "", offsetY = 5, titleColor = [255, 2
         <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>0.55</YS><YO>0</YO></UDim2>
         <string name="Text">${escapeXml(titleText)}</string>
         <Color3 name="TextColor3"><R>${(titleColor[0] / 255).toFixed(3)}</R><G>${(titleColor[1] / 255).toFixed(3)}</G><B>${(titleColor[2] / 255).toFixed(3)}</B></Color3>
-        <float name="TextStrokeTransparency">0.12</float>
+        <float name="TextStrokeTransparency">0.08</float>
         <bool name="TextScaled">true</bool>
-        <token name="Font">26</token>
+        <token name="Font">36</token>
       </Properties>
     </Item>
     ${
@@ -178,9 +178,9 @@ function billboardXml(titleText, subText = "", offsetY = 5, titleColor = [255, 2
         <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>0.45</YS><YO>0</YO></UDim2>
         <string name="Text">${escapeXml(subText)}</string>
         <Color3 name="TextColor3"><R>1</R><G>0.96</G><B>0.86</B></Color3>
-        <float name="TextStrokeTransparency">0.18</float>
+        <float name="TextStrokeTransparency">0.12</float>
         <bool name="TextScaled">true</bool>
-        <token name="Font">25</token>
+        <token name="Font">39</token>
       </Properties>
     </Item>`
         : ""

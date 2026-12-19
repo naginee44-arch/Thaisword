@@ -372,29 +372,64 @@ end
 
 local function spawnSlashEffect(position, color, radiusScale)
 	local r = radiusScale or 1
-	local part = Instance.new("Part")
-	part.Shape = Enum.PartType.Ball
-	part.Size = Vector3.new(1.2 * r, 1.2 * r, 1.2 * r)
-	part.Color = color or Color3.fromRGB(255, 235, 130)
-	part.Material = Enum.Material.Neon
-	part.Anchored = true
-	part.CanCollide = false
-	part.Transparency = 0.25
-	part.Position = position
-	part.Parent = workspace
+	local baseCol = color or Color3.fromRGB(255, 225, 110)
+	local slashModel = Instance.new("Model")
+	slashModel.Name = "SlashVFX"
+
+	local yaw = math.rad(math.random(0, 359))
+	local tilt = math.rad(math.random(-35, 35))
+	local centerCF = CFrame.new(position) * CFrame.Angles(0, yaw, tilt)
+
+	-- สร้างเสี้ยววงเดือนโค้ง 5 ชิ้นเรียงเป็นคลื่นดาบ
+	local segments = {}
+	for i = -2, 2 do
+		local seg = Instance.new("Part")
+		seg.Size = Vector3.new(0.45 * r, 0.22 * r, 1.35 * r)
+		seg.Color = baseCol
+		seg.Material = Enum.Material.Neon
+		seg.Anchored = true
+		seg.CanCollide = false
+		seg.Transparency = 0.15 + math.abs(i) * 0.12
+		local ang = math.rad(i * 22)
+		local radDist = 2.0 * r
+		seg.CFrame = centerCF * CFrame.Angles(0, ang, 0) * CFrame.new(0, 0, -radDist) * CFrame.Angles(0, math.rad(90), 0)
+		seg.Parent = slashModel
+		table.insert(segments, { part = seg, ang = ang, idx = i })
+	end
+
+	-- แสงปะทะตรงกลาง
+	local core = Instance.new("Part")
+	core.Shape = Enum.PartType.Ball
+	core.Size = Vector3.new(1.0 * r, 1.0 * r, 1.0 * r)
+	core.Color = Color3.fromRGB(255, 250, 225)
+	core.Material = Enum.Material.Neon
+	core.Anchored = true
+	core.CanCollide = false
+	core.Transparency = 0.2
+	core.CFrame = centerCF
+	core.Parent = slashModel
+
+	slashModel.Parent = workspace
 
 	task.spawn(function()
-		for i = 1, 6 do
-			part.Size = part.Size + Vector3.new(0.6 * r, 0.6 * r, 0.6 * r)
-			part.Transparency = 0.25 + (i * 0.12)
-			task.wait(0.03)
+		for step = 1, 7 do
+			local frac = step / 7
+			local radDist = (2.0 + step * 0.45) * r
+			for _, s in ipairs(segments) do
+				s.part.CFrame = centerCF * CFrame.Angles(0, s.ang, 0) * CFrame.new(0, 0, -radDist) * CFrame.Angles(0, math.rad(90), 0)
+				s.part.Size = Vector3.new(0.45 * r * (1 - frac * 0.6), 0.22 * r, (1.35 + step * 0.18) * r)
+				s.part.Transparency = math.clamp(0.15 + math.abs(s.idx) * 0.1 + frac * 0.85, 0, 1)
+			end
+			core.Size = Vector3.new(1 + step * 0.4, 1 + step * 0.4, 1 + step * 0.4) * r
+			core.Transparency = math.clamp(0.2 + frac * 0.8, 0, 1)
+			task.wait(0.028)
 		end
-		part:Destroy()
+		slashModel:Destroy()
 	end)
 end
 
 -- ============================================================================
--- ระบบมอนสเตอร์ & บอสประจำโซน 5 โซน
+-- ระบบมอนสเตอร์ & บอสประจำโซน 5 โซน (โมเดล 3D เฉพาะตัวตามชื่อ + อนิเมชัน)
 -- ============================================================================
 
 local function pickWeighted(list)
@@ -437,6 +472,375 @@ local function updateMonsterBillboard(monsterModel)
 	end
 end
 
+local function makeMonsterPart(model, rootCF, opts)
+	local p = Instance.new("Part")
+	p.Name = opts.name or "Part"
+	p.Size = opts.size or Vector3.new(1, 1, 1)
+	p.Color = opts.color or Color3.fromRGB(200, 200, 200)
+	p.Material = opts.material or Enum.Material.SmoothPlastic
+	p.Transparency = opts.transparency or 0
+	p.Shape = opts.shape or Enum.PartType.Block
+	p.Anchored = true
+	p.CanCollide = false
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.CFrame = rootCF * (opts.cf or CFrame.new())
+	p.Parent = model
+	if opts.lightColor then
+		local pl = Instance.new("PointLight")
+		pl.Color = opts.lightColor
+		pl.Brightness = opts.lightBrightness or 1.6
+		pl.Range = opts.lightRange or 16
+		pl.Parent = p
+	end
+	return p
+end
+
+local function addEyesOnHead(model, headCF, scale, color, zOff, yOff, spacing)
+	local sp = spacing or 0.36
+	for _, side in ipairs({ -1, 1 }) do
+		makeMonsterPart(model, headCF, {
+			name = "Eye",
+			size = Vector3.new(0.28 * scale, 0.24 * scale, 0.16 * scale),
+			color = color,
+			material = Enum.Material.Neon,
+			cf = CFrame.new(side * sp * scale, (yOff or 0.14) * scale, -(zOff or 0.78) * scale),
+		})
+	end
+end
+
+local function addThaiChada(model, headCF, scale, goldColor, yBase)
+	local g = goldColor or Color3.fromRGB(255, 212, 62)
+	local y0 = yBase or 0.85
+	makeMonsterPart(model, headCF, { name = "ChadaBand", size = Vector3.new(1.75 * scale, 0.35 * scale, 1.75 * scale), color = g, material = Enum.Material.Metal, cf = CFrame.new(0, y0 * scale, 0) })
+	makeMonsterPart(model, headCF, { name = "ChadaTier1", size = Vector3.new(1.25 * scale, 0.7 * scale, 1.25 * scale), color = g, material = Enum.Material.Metal, cf = CFrame.new(0, (y0 + 0.52) * scale, 0) })
+	makeMonsterPart(model, headCF, { name = "ChadaTier2", size = Vector3.new(0.75 * scale, 0.85 * scale, 0.75 * scale), color = g, material = Enum.Material.Neon, cf = CFrame.new(0, (y0 + 1.25) * scale, 0) })
+	makeMonsterPart(model, headCF, { name = "ChadaTip", size = Vector3.new(0.32 * scale, 0.9 * scale, 0.32 * scale), color = Color3.fromRGB(255, 235, 110), material = Enum.Material.Neon, cf = CFrame.new(0, (y0 + 2.05) * scale, 0) })
+end
+
+-- สร้างรูปลักษณ์เฉพาะตัวสำหรับมอนสเตอร์ไทยทั้ง 19 ชนิด
+local function buildCustomMonsterAppearance(model, root, mCfg, scale, tall)
+	local name = mCfg.Name
+	local rootCF = root.CFrame
+	local bodyCol = mCfg.BodyColor
+	local headCol = mCfg.HeadColor
+	local accCol = mCfg.AccentColor
+	local eyeCol = mCfg.IsBoss and Color3.fromRGB(255, 55, 45) or Color3.fromRGB(255, 235, 95)
+
+	local head
+	local animStyle = "humanoid"
+
+	if name == "หมูป่าเขี้ยวตัน" then
+		animStyle = "quadruped"
+		root.Size = Vector3.new(2.2 * scale, 1.8 * scale, 3.6 * scale)
+		root.Material = Enum.Material.Slate
+		-- แผงขนหลัง + หางขด
+		makeMonsterPart(model, rootCF, { name = "Mane", size = Vector3.new(0.55 * scale, 0.65 * scale, 2.8 * scale), color = Color3.fromRGB(58, 38, 24), cf = CFrame.new(0, 1.05 * scale, -0.2 * scale) })
+		makeMonsterPart(model, rootCF, { name = "Tail", size = Vector3.new(0.3 * scale, 0.3 * scale, 0.85 * scale), color = bodyCol, cf = CFrame.new(0, 0.35 * scale, 2.0 * scale) * CFrame.Angles(math.rad(25), 0, 0) })
+		-- หัว + จมูกหมู + เขี้ยวตันสีขาวโง้ง 2 ข้าง + หูตั้ง
+		head = makeMonsterPart(model, rootCF, { name = "Head", size = Vector3.new(1.7 * scale, 1.45 * scale, 1.75 * scale), color = headCol, cf = CFrame.new(0, 0.35 * scale, -2.35 * scale) })
+		makeMonsterPart(model, head.CFrame, { name = "Snout", size = Vector3.new(0.95 * scale, 0.72 * scale, 0.65 * scale), color = Color3.fromRGB(142, 92, 76), cf = CFrame.new(0, -0.2 * scale, -1.05 * scale) })
+		for _, s in ipairs({ -1, 1 }) do
+			makeMonsterPart(model, head.CFrame, { name = "Tusk", size = Vector3.new(0.24 * scale, 0.95 * scale, 0.24 * scale), color = accCol, cf = CFrame.new(s * 0.65 * scale, -0.15 * scale, -1.05 * scale) * CFrame.Angles(math.rad(-28), 0, math.rad(s * -24)) })
+			makeMonsterPart(model, head.CFrame, { name = "Ear", size = Vector3.new(0.32 * scale, 0.65 * scale, 0.24 * scale), color = headCol, cf = CFrame.new(s * 0.65 * scale, 0.9 * scale, 0.2 * scale) * CFrame.Angles(0, 0, math.rad(s * -18)) })
+		end
+		addEyesOnHead(model, head.CFrame, scale, Color3.fromRGB(255, 90, 40), 0.88, 0.22, 0.48)
+		for _, lx in ipairs({ -0.82, 0.82 }) do
+			for _, lz in ipairs({ -1.25, 1.25 }) do
+				makeMonsterPart(model, rootCF, { name = "Leg", size = Vector3.new(0.55 * scale, 1.35 * scale, 0.55 * scale), color = Color3.fromRGB(64, 42, 28), cf = CFrame.new(lx * scale, -1.35 * scale, lz * scale) })
+			end
+		end
+
+	elseif name == "งูเห่าดง" then
+		animStyle = "slither"
+		root.Size = Vector3.new(1.3 * scale, 2.2 * scale, 1.3 * scale)
+		root.Transparency = 1
+		-- ลำตัวขดเป็นวง + คอชูตั้ง + แม่เบี้ยแผ่กว้าง + ลิ้นสองแฉก
+		makeMonsterPart(model, rootCF, { name = "Coil1", size = Vector3.new(3.2 * scale, 0.75 * scale, 3.2 * scale), color = bodyCol, shape = Enum.PartType.Cylinder, cf = CFrame.new(0, -1.4 * scale, 0.5 * scale) * CFrame.Angles(0, 0, math.rad(90)) })
+		makeMonsterPart(model, rootCF, { name = "Coil2", size = Vector3.new(2.2 * scale, 0.7 * scale, 2.2 * scale), color = headCol, shape = Enum.PartType.Cylinder, cf = CFrame.new(0, -0.75 * scale, 0.35 * scale) * CFrame.Angles(0, 0, math.rad(90)) })
+		makeMonsterPart(model, rootCF, { name = "Neck", size = Vector3.new(0.85 * scale, 2.8 * scale, 0.85 * scale), color = bodyCol, cf = CFrame.new(0, 0.65 * scale, -0.25 * scale) * CFrame.Angles(math.rad(-14), 0, 0) })
+		-- แม่เบี้ยแผ่ + ลายทอง
+		makeMonsterPart(model, rootCF, { name = "Hood", size = Vector3.new(2.55 * scale, 2.15 * scale, 0.38 * scale), color = headCol, cf = CFrame.new(0, 1.75 * scale, -0.42 * scale) })
+		makeMonsterPart(model, rootCF, { name = "HoodMark", size = Vector3.new(1.55 * scale, 1.2 * scale, 0.44 * scale), color = accCol, material = Enum.Material.Neon, cf = CFrame.new(0, 1.75 * scale, -0.45 * scale) })
+		head = makeMonsterPart(model, rootCF, { name = "Head", size = Vector3.new(1.25 * scale, 0.9 * scale, 1.65 * scale), color = headCol, cf = CFrame.new(0, 2.55 * scale, -0.95 * scale) })
+		makeMonsterPart(model, head.CFrame, { name = "Tongue", size = Vector3.new(0.14 * scale, 0.08 * scale, 0.9 * scale), color = Color3.fromRGB(255, 50, 65), material = Enum.Material.Neon, cf = CFrame.new(0, -0.15 * scale, -1.2 * scale) })
+		addEyesOnHead(model, head.CFrame, scale, Color3.fromRGB(255, 225, 45), 0.82, 0.15, 0.38)
+
+	elseif name == "[บอส] เสือสมิง" then
+		animStyle = "quadruped"
+		root.Size = Vector3.new(2.3 * scale, 2.1 * scale, 3.8 * scale)
+		-- ลายพาดกลอนสีดำ
+		for _, sz in ipairs({ -1.1, 0, 1.1 }) do
+			makeMonsterPart(model, rootCF, { name = "Stripe", size = Vector3.new(2.42 * scale, 1.65 * scale, 0.32 * scale), color = accCol, cf = CFrame.new(0, 0.1 * scale, sz * scale) })
+		end
+		head = makeMonsterPart(model, rootCF, { name = "Head", size = Vector3.new(1.85 * scale, 1.7 * scale, 1.85 * scale), color = headCol, cf = CFrame.new(0, 0.9 * scale, -2.3 * scale), lightColor = Color3.fromRGB(255, 115, 35), lightBrightness = 1.8, lightRange = 22 })
+		makeMonsterPart(model, head.CFrame, { name = "Muzzle", size = Vector3.new(1.0 * scale, 0.72 * scale, 0.75 * scale), color = Color3.fromRGB(245, 225, 195), cf = CFrame.new(0, -0.3 * scale, -1.0 * scale) })
+		for _, s in ipairs({ -1, 1 }) do
+			makeMonsterPart(model, head.CFrame, { name = "Ear", size = Vector3.new(0.42 * scale, 0.55 * scale, 0.32 * scale), color = headCol, cf = CFrame.new(s * 0.7 * scale, 0.95 * scale, 0.1 * scale) })
+			makeMonsterPart(model, head.CFrame, { name = "Fang", size = Vector3.new(0.16 * scale, 0.48 * scale, 0.16 * scale), color = Color3.fromRGB(255, 255, 245), cf = CFrame.new(s * 0.32 * scale, -0.68 * scale, -1.18 * scale) })
+		end
+		addEyesOnHead(model, head.CFrame, scale, Color3.fromRGB(255, 40, 25), 0.94, 0.2, 0.45)
+		makeMonsterPart(model, rootCF, { name = "Tail", size = Vector3.new(0.38 * scale, 0.38 * scale, 2.4 * scale), color = bodyCol, cf = CFrame.new(0, 0.65 * scale, 2.75 * scale) * CFrame.Angles(math.rad(22), 0, 0) })
+		for _, lx in ipairs({ -0.88, 0.88 }) do
+			for _, lz in ipairs({ -1.35, 1.35 }) do
+				makeMonsterPart(model, rootCF, { name = "Leg", size = Vector3.new(0.68 * scale, 1.85 * scale, 0.68 * scale), color = bodyCol, cf = CFrame.new(lx * scale, -1.55 * scale, lz * scale) })
+			end
+		end
+
+	elseif name == "ผีกองกอย" then
+		animStyle = "hop"
+		root.Size = Vector3.new(1.6 * scale, 2.1 * scale, 1.1 * scale)
+		head = makeMonsterPart(model, rootCF, { name = "Head", size = Vector3.new(1.55 * scale, 1.55 * scale, 1.55 * scale), color = headCol, cf = CFrame.new(0, 1.85 * scale, -0.25 * scale) })
+		makeMonsterPart(model, head.CFrame, { name = "Hair", size = Vector3.new(1.75 * scale, 1.1 * scale, 1.75 * scale), color = Color3.fromRGB(25, 25, 28), cf = CFrame.new(0, 0.52 * scale, 0.1 * scale) })
+		addEyesOnHead(model, head.CFrame, scale, Color3.fromRGB(255, 35, 35), 0.78, 0.1, 0.38)
+		-- ขาเดียวตามตำนานผีกองกอย + แขนยาวกรงเล็บ
+		makeMonsterPart(model, rootCF, { name = "SingleLeg", size = Vector3.new(0.85 * scale, 2.2 * scale, 0.85 * scale), color = bodyCol, cf = CFrame.new(0, -2.05 * scale, 0) })
+		for _, s in ipairs({ -1, 1 }) do
+			makeMonsterPart(model, rootCF, { name = "Arm", size = Vector3.new(0.55 * scale, 2.35 * scale, 0.55 * scale), color = headCol, cf = CFrame.new(s * 1.15 * scale, 0.25 * scale, -0.45 * scale) * CFrame.Angles(math.rad(-42), 0, 0) })
+		end
+
+	elseif name == "ผีกระสือ" then
+		animStyle = "float"
+		root.Size = Vector3.new(1.4 * scale, 1.4 * scale, 1.4 * scale)
+		root.Transparency = 1
+		-- หัวลอย + ผมดำยาว + ไส้เรืองแสงสีเขียว-แดงลอยด้านล่าง
+		head = makeMonsterPart(model, rootCF, { name = "Head", size = Vector3.new(1.7 * scale, 1.8 * scale, 1.7 * scale), color = headCol, cf = CFrame.new(0, 1.3 * scale, 0), lightColor = accCol, lightBrightness = 2.0, lightRange = 20 })
+		makeMonsterPart(model, head.CFrame, { name = "LongHair", size = Vector3.new(1.95 * scale, 2.8 * scale, 1.2 * scale), color = Color3.fromRGB(20, 20, 24), cf = CFrame.new(0, -0.35 * scale, 0.45 * scale) })
+		addEyesOnHead(model, head.CFrame, scale, Color3.fromRGB(115, 255, 130), 0.86, 0.12, 0.42)
+		makeMonsterPart(model, rootCF, { name = "GlowCore", size = Vector3.new(1.1 * scale, 1.3 * scale, 1.1 * scale), color = accCol, material = Enum.Material.Neon, shape = Enum.PartType.Ball, cf = CFrame.new(0, -0.25 * scale, 0) })
+		for _, ox in ipairs({ -0.48, 0, 0.48 }) do
+			makeMonsterPart(model, rootCF, { name = "WispTail", size = Vector3.new(0.28 * scale, 2.1 * scale, 0.28 * scale), color = ox == 0 and Color3.fromRGB(255, 65, 85) or accCol, material = Enum.Material.Neon, transparency = 0.2, cf = CFrame.new(ox * scale, -1.45 * scale, 0) })
+		end
+
+	elseif name == "ผีตาโขน" then
+		animStyle = "giant"
+		root.Size = Vector3.new(2.1 * scale, 2.8 * scale, 1.3 * scale)
+		-- ชุดผ้าหลากสี
+		makeMonsterPart(model, rootCF, { name = "RobeGold", size = Vector3.new(2.22 * scale, 0.9 * scale, 1.42 * scale), color = accCol, cf = CFrame.new(0, -0.6 * scale, 0) })
+		head = makeMonsterPart(model, rootCF, { name = "Head", size = Vector3.new(1.65 * scale, 1.85 * scale, 1.55 * scale), color = headCol, cf = CFrame.new(0, 2.3 * scale, 0) })
+		-- หน้ากากยอดแหลม + จมูกงุ้มยาวเอกลักษณ์ผีตาโขน
+		makeMonsterPart(model, head.CFrame, { name = "MaskCrest", size = Vector3.new(1.3 * scale, 2.2 * scale, 0.65 * scale), color = bodyCol, cf = CFrame.new(0, 1.75 * scale, 0.1 * scale) })
+		makeMonsterPart(model, head.CFrame, { name = "MaskTip", size = Vector3.new(0.65 * scale, 1.2 * scale, 0.55 * scale), color = accCol, material = Enum.Material.Neon, cf = CFrame.new(0, 3.25 * scale, 0.1 * scale) })
+		makeMonsterPart(model, head.CFrame, { name = "LongNose", size = Vector3.new(0.45 * scale, 0.45 * scale, 1.55 * scale), color = Color3.fromRGB(220, 62, 52), cf = CFrame.new(0, -0.1 * scale, -1.25 * scale) * CFrame.Angles(math.rad(-25), 0, 0) })
+		addEyesOnHead(model, head.CFrame, scale, Color3.fromRGB(255, 220, 65), 0.78, 0.25, 0.42)
+		for _, s in ipairs({ -1, 1 }) do
+			makeMonsterPart(model, rootCF, { name = "Arm", size = Vector3.new(0.72 * scale, 2.2 * scale, 0.72 * scale), color = bodyCol, cf = CFrame.new(s * 1.48 * scale, 0.25 * scale, 0) })
+			makeMonsterPart(model, rootCF, { name = "Leg", size = Vector3.new(0.8 * scale, 1.9 * scale, 0.8 * scale), color = Color3.fromRGB(72, 48, 42), cf = CFrame.new(s * 0.52 * scale, -2.2 * scale, 0) })
+		end
+
+	elseif name == "[บอส] ผีเปรต" then
+		animStyle = "giant"
+		-- ตัวสูงผอมปรี๊ด แขนยาว มือใหญ่ ปากเท่ารูเข็ม
+		root.Size = Vector3.new(1.35 * scale, 3.2 * scale * tall, 0.9 * scale)
+		head = makeMonsterPart(model, rootCF, { name = "Head", size = Vector3.new(1.35 * scale, 1.55 * scale, 1.35 * scale), color = headCol, cf = CFrame.new(0, (1.6 * scale * tall) + 0.95 * scale, 0), lightColor = accCol, lightBrightness = 1.8, lightRange = 28 })
+		addEyesOnHead(model, head.CFrame, scale, accCol, 0.68, 0.2, 0.34)
+		for _, s in ipairs({ -1, 1 }) do
+			makeMonsterPart(model, rootCF, { name = "LongArm", size = Vector3.new(0.48 * scale, 2.8 * scale * tall, 0.48 * scale), color = bodyCol, cf = CFrame.new(s * 1.15 * scale, 0.1 * scale * tall, -0.25 * scale) })
+			makeMonsterPart(model, rootCF, { name = "GiantHand", size = Vector3.new(1.5 * scale, 1.8 * scale, 0.42 * scale), color = accCol, material = Enum.Material.Neon, cf = CFrame.new(s * 1.15 * scale, -1.4 * scale * tall, -0.35 * scale) })
+			makeMonsterPart(model, rootCF, { name = "LongLeg", size = Vector3.new(0.55 * scale, 2.2 * scale * tall, 0.55 * scale), color = bodyCol, cf = CFrame.new(s * 0.42 * scale, -2.5 * scale * tall, 0) })
+		end
+
+	elseif name == "จระเข้ยักษ์" or name == "[บอส] พญาชาละวัน" then
+		animStyle = "quadruped"
+		local isKing = (name == "[บอส] พญาชาละวัน")
+		root.Size = Vector3.new(2.5 * scale, 1.35 * scale, 4.8 * scale)
+		root.Material = Enum.Material.Slate
+		-- เกล็ดสันหลังเรียงยาว + หางจระเข้
+		for i = -2, 2 do
+			makeMonsterPart(model, rootCF, { name = "Ridge", size = Vector3.new(0.55 * scale, 0.55 * scale, 0.65 * scale), color = isKing and accCol or Color3.fromRGB(36, 82, 44), material = isKing and Enum.Material.Neon or Enum.Material.Slate, cf = CFrame.new(0, 0.85 * scale, i * 0.85 * scale) })
+		end
+		makeMonsterPart(model, rootCF, { name = "Tail1", size = Vector3.new(1.65 * scale, 0.95 * scale, 2.6 * scale), color = bodyCol, cf = CFrame.new(0, -0.1 * scale, 3.4 * scale) })
+		makeMonsterPart(model, rootCF, { name = "Tail2", size = Vector3.new(0.95 * scale, 0.65 * scale, 2.2 * scale), color = bodyCol, cf = CFrame.new(0, -0.15 * scale, 5.5 * scale) })
+		head = makeMonsterPart(model, rootCF, { name = "Head", size = Vector3.new(2.0 * scale, 1.15 * scale, 2.9 * scale), color = headCol, cf = CFrame.new(0, 0.15 * scale, -3.5 * scale), lightColor = isKing and accCol or nil, lightBrightness = 2.0, lightRange = 28 })
+		-- ฟันขาวเรียงสองข้างปาก
+		for _, s in ipairs({ -1, 1 }) do
+			for _, tz in ipairs({ -0.95, -0.45, 0.05 }) do
+				makeMonsterPart(model, head.CFrame, { name = "Tooth", size = Vector3.new(0.18 * scale, 0.36 * scale, 0.18 * scale), color = Color3.fromRGB(255, 255, 245), cf = CFrame.new(s * 0.85 * scale, -0.55 * scale, tz * scale) })
+			end
+		end
+		addEyesOnHead(model, head.CFrame, scale, isKing and Color3.fromRGB(255, 55, 45) or Color3.fromRGB(255, 225, 60), 0.25, 0.62, 0.65)
+		if isKing then
+			addThaiChada(model, head.CFrame, scale * 0.9, accCol, 0.65)
+		end
+		for _, lx in ipairs({ -1.35, 1.35 }) do
+			for _, lz in ipairs({ -1.55, 1.55 }) do
+				makeMonsterPart(model, rootCF, { name = "Leg", size = Vector3.new(0.75 * scale, 1.1 * scale, 0.85 * scale), color = bodyCol, cf = CFrame.new(lx * scale, -0.95 * scale, lz * scale) })
+			end
+		end
+
+	elseif name == "ผีพรายน้ำ" then
+		animStyle = "float"
+		root.Size = Vector3.new(1.7 * scale, 2.7 * scale, 1.0 * scale)
+		root.Transparency = 0.25
+		root.Material = Enum.Material.Neon
+		head = makeMonsterPart(model, rootCF, { name = "Head", size = Vector3.new(1.5 * scale, 1.55 * scale, 1.5 * scale), color = headCol, transparency = 0.15, cf = CFrame.new(0, 2.1 * scale, 0), lightColor = accCol, lightBrightness = 1.8, lightRange = 20 })
+		makeMonsterPart(model, head.CFrame, { name = "WaterHair", size = Vector3.new(1.8 * scale, 2.4 * scale, 0.9 * scale), color = Color3.fromRGB(28, 92, 128), transparency = 0.25, cf = CFrame.new(0, -0.35 * scale, 0.55 * scale) })
+		addEyesOnHead(model, head.CFrame, scale, accCol, 0.76, 0.12, 0.36)
+		for _, s in ipairs({ -1, 1 }) do
+			makeMonsterPart(model, rootCF, { name = "WaterOrb", size = Vector3.new(0.75 * scale, 0.75 * scale, 0.75 * scale), color = accCol, material = Enum.Material.Neon, shape = Enum.PartType.Ball, cf = CFrame.new(s * 1.85 * scale, 0.6 * scale, -0.3 * scale) })
+		end
+
+	elseif name == "กุมารทองยักษ์" then
+		animStyle = "float"
+		root.Size = Vector3.new(2.0 * scale, 2.4 * scale, 1.2 * scale)
+		root.Material = Enum.Material.Metal
+		-- โจงกระเบนสีแดง + สังวาลทอง
+		makeMonsterPart(model, rootCF, { name = "ChongKraben", size = Vector3.new(2.15 * scale, 1.2 * scale, 1.35 * scale), color = accCol, cf = CFrame.new(0, -0.85 * scale, 0) })
+		head = makeMonsterPart(model, rootCF, { name = "Head", size = Vector3.new(1.65 * scale, 1.65 * scale, 1.65 * scale), color = headCol, cf = CFrame.new(0, 2.05 * scale, 0), lightColor = Color3.fromRGB(255, 205, 75), lightBrightness = 1.6, lightRange = 20 })
+		-- ผมจุก + รัดเกล้าทอง
+		makeMonsterPart(model, head.CFrame, { name = "TopknotBand", size = Vector3.new(0.75 * scale, 0.25 * scale, 0.75 * scale), color = Color3.fromRGB(255, 225, 75), material = Enum.Material.Neon, cf = CFrame.new(0, 0.95 * scale, 0) })
+		makeMonsterPart(model, head.CFrame, { name = "Topknot", size = Vector3.new(0.65 * scale, 0.85 * scale, 0.65 * scale), color = Color3.fromRGB(28, 24, 24), shape = Enum.PartType.Ball, cf = CFrame.new(0, 1.35 * scale, 0) })
+		addEyesOnHead(model, head.CFrame, scale, Color3.fromRGB(255, 245, 130), 0.84, 0.1, 0.38)
+		for _, s in ipairs({ -1, 1 }) do
+			makeMonsterPart(model, rootCF, { name = "Arm", size = Vector3.new(0.72 * scale, 2.0 * scale, 0.72 * scale), color = bodyCol, material = Enum.Material.Metal, cf = CFrame.new(s * 1.42 * scale, 0.25 * scale, 0) })
+			makeMonsterPart(model, rootCF, { name = "Leg", size = Vector3.new(0.75 * scale, 1.6 * scale, 0.75 * scale), color = bodyCol, material = Enum.Material.Metal, cf = CFrame.new(s * 0.52 * scale, -2.0 * scale, 0) })
+		end
+
+	elseif name == "หุ่นพยนต์" then
+		animStyle = "giant"
+		root.Size = Vector3.new(2.0 * scale, 2.7 * scale, 1.2 * scale)
+		root.Material = Enum.Material.WoodPlanks
+		-- สายสิญจน์ + ผ้ายันต์อาคมสีม่วงเรืองแสง
+		makeMonsterPart(model, rootCF, { name = "YantTalisman", size = Vector3.new(0.95 * scale, 1.85 * scale, 1.32 * scale), color = accCol, material = Enum.Material.Neon, cf = CFrame.new(0, 0.1 * scale, 0) })
+		head = makeMonsterPart(model, rootCF, { name = "Head", size = Vector3.new(1.5 * scale, 1.55 * scale, 1.5 * scale), color = headCol, material = Enum.Material.WoodPlanks, cf = CFrame.new(0, 2.15 * scale, 0) })
+		makeMonsterPart(model, head.CFrame, { name = "Headband", size = Vector3.new(1.62 * scale, 0.32 * scale, 1.62 * scale), color = accCol, material = Enum.Material.Neon, cf = CFrame.new(0, 0.35 * scale, 0) })
+		addEyesOnHead(model, head.CFrame, scale, accCol, 0.76, 0.05, 0.36)
+		for _, s in ipairs({ -1, 1 }) do
+			makeMonsterPart(model, rootCF, { name = "Arm", size = Vector3.new(0.68 * scale, 2.3 * scale, 0.68 * scale), color = bodyCol, material = Enum.Material.WoodPlanks, cf = CFrame.new(s * 1.42 * scale, 0.25 * scale, 0) })
+			makeMonsterPart(model, rootCF, { name = "Leg", size = Vector3.new(0.75 * scale, 1.9 * scale, 0.75 * scale), color = bodyCol, material = Enum.Material.WoodPlanks, cf = CFrame.new(s * 0.52 * scale, -2.15 * scale, 0) })
+		end
+
+	elseif name == "ควายธนู" then
+		animStyle = "quadruped"
+		root.Size = Vector3.new(2.4 * scale, 2.1 * scale, 3.8 * scale)
+		root.Material = Enum.Material.Metal
+		makeMonsterPart(model, rootCF, { name = "FlameRidge", size = Vector3.new(0.7 * scale, 0.65 * scale, 2.8 * scale), color = accCol, material = Enum.Material.Neon, cf = CFrame.new(0, 1.2 * scale, -0.2 * scale) })
+		head = makeMonsterPart(model, rootCF, { name = "Head", size = Vector3.new(1.9 * scale, 1.65 * scale, 2.0 * scale), color = headCol, material = Enum.Material.Metal, cf = CFrame.new(0, 0.65 * scale, -2.35 * scale), lightColor = accCol, lightBrightness = 1.8, lightRange = 20 })
+		-- เขาควายธนูโค้งยาวติดไฟ + ห่วงจมูกทอง
+		for _, s in ipairs({ -1, 1 }) do
+			makeMonsterPart(model, head.CFrame, { name = "Horn", size = Vector3.new(0.38 * scale, 2.1 * scale, 0.38 * scale), color = accCol, material = Enum.Material.Neon, cf = CFrame.new(s * 1.35 * scale, 0.95 * scale, -0.15 * scale) * CFrame.Angles(math.rad(-18), 0, math.rad(s * -42)) })
+		end
+		makeMonsterPart(model, head.CFrame, { name = "NoseRing", size = Vector3.new(0.55 * scale, 0.55 * scale, 0.2 * scale), color = Color3.fromRGB(255, 210, 65), material = Enum.Material.Metal, cf = CFrame.new(0, -0.55 * scale, -1.05 * scale) })
+		addEyesOnHead(model, head.CFrame, scale, Color3.fromRGB(255, 75, 25), 1.02, 0.22, 0.48)
+		for _, lx in ipairs({ -0.92, 0.92 }) do
+			for _, lz in ipairs({ -1.35, 1.35 }) do
+				makeMonsterPart(model, rootCF, { name = "Leg", size = Vector3.new(0.68 * scale, 1.85 * scale, 0.68 * scale), color = bodyCol, material = Enum.Material.Metal, cf = CFrame.new(lx * scale, -1.65 * scale, lz * scale) })
+			end
+		end
+
+	elseif name == "[บอส] ยักษ์วัดแจ้ง" then
+		animStyle = "giant"
+		root.Size = Vector3.new(2.7 * scale, 3.2 * scale, 1.65 * scale)
+		-- เกราะทอง + อินทรธนูไหล่ + เขี้ยวยักษ์ + ชฎายอดแหลม + กระบองยักษ์
+		makeMonsterPart(model, rootCF, { name = "GoldArmor", size = Vector3.new(2.85 * scale, 1.75 * scale, 1.78 * scale), color = accCol, material = Enum.Material.Metal, cf = CFrame.new(0, 0.45 * scale, 0) })
+		head = makeMonsterPart(model, rootCF, { name = "Head", size = Vector3.new(1.85 * scale, 1.85 * scale, 1.85 * scale), color = headCol, cf = CFrame.new(0, 2.55 * scale, 0), lightColor = accCol, lightBrightness = 2.0, lightRange = 28 })
+		addThaiChada(model, head.CFrame, scale * 1.1, accCol, 0.92)
+		addEyesOnHead(model, head.CFrame, scale, Color3.fromRGB(255, 55, 40), 0.94, 0.2, 0.45)
+		for _, s in ipairs({ -1, 1 }) do
+			makeMonsterPart(model, head.CFrame, { name = "YakFang", size = Vector3.new(0.22 * scale, 0.62 * scale, 0.22 * scale), color = Color3.fromRGB(255, 255, 245), cf = CFrame.new(s * 0.48 * scale, -0.45 * scale, -0.95 * scale) * CFrame.Angles(math.rad(-20), 0, math.rad(s * -15)) })
+			makeMonsterPart(model, rootCF, { name = "Pauldron", size = Vector3.new(1.25 * scale, 0.65 * scale, 1.35 * scale), color = accCol, material = Enum.Material.Metal, cf = CFrame.new(s * 1.85 * scale, 1.45 * scale, 0) })
+			makeMonsterPart(model, rootCF, { name = "Arm", size = Vector3.new(0.95 * scale, 2.55 * scale, 0.95 * scale), color = bodyCol, cf = CFrame.new(s * 1.85 * scale, 0.1 * scale, 0) })
+			makeMonsterPart(model, rootCF, { name = "Leg", size = Vector3.new(1.05 * scale, 2.2 * scale, 1.05 * scale), color = bodyCol, cf = CFrame.new(s * 0.68 * scale, -2.55 * scale, 0) })
+		end
+		-- กระบองยักษ์ในมือขวา
+		makeMonsterPart(model, rootCF, { name = "GiantClub", size = Vector3.new(0.75 * scale, 5.2 * scale, 0.75 * scale), color = accCol, material = Enum.Material.Metal, cf = CFrame.new(2.25 * scale, 0.8 * scale, -1.1 * scale) * CFrame.Angles(math.rad(-28), 0, 0) })
+
+	elseif name == "กินรีนักรบ" then
+		animStyle = "wings"
+		root.Size = Vector3.new(1.8 * scale, 2.6 * scale, 1.1 * scale)
+		head = makeMonsterPart(model, rootCF, { name = "Head", size = Vector3.new(1.45 * scale, 1.5 * scale, 1.45 * scale), color = headCol, cf = CFrame.new(0, 2.1 * scale, 0) })
+		addThaiChada(model, head.CFrame, scale * 0.85, Color3.fromRGB(255, 215, 70), 0.75)
+		addEyesOnHead(model, head.CFrame, scale, Color3.fromRGB(255, 130, 185), 0.74, 0.12, 0.34)
+		-- ปีกกินรีสีชมพู-ทองสยาย 2 ข้าง
+		for _, s in ipairs({ -1, 1 }) do
+			makeMonsterPart(model, rootCF, { name = "Wing", size = Vector3.new(3.2 * scale, 1.75 * scale, 0.32 * scale), color = accCol, material = Enum.Material.Neon, cf = CFrame.new(s * 2.35 * scale, 0.75 * scale, 0.65 * scale) * CFrame.Angles(0, math.rad(s * -20), math.rad(s * 18)) })
+			makeMonsterPart(model, rootCF, { name = "Arm", size = Vector3.new(0.62 * scale, 2.0 * scale, 0.62 * scale), color = headCol, cf = CFrame.new(s * 1.28 * scale, 0.25 * scale, 0) })
+			makeMonsterPart(model, rootCF, { name = "Leg", size = Vector3.new(0.65 * scale, 1.85 * scale, 0.65 * scale), color = bodyCol, cf = CFrame.new(s * 0.45 * scale, -2.1 * scale, 0) })
+		end
+
+	elseif name == "คชสีห์" or name == "ราชสีห์หิมพานต์" then
+		animStyle = "quadruped"
+		local isElephantLion = (name == "คชสีห์")
+		root.Size = Vector3.new(2.4 * scale, 2.1 * scale, 3.8 * scale)
+		-- แผงคอไฟ/ทอง
+		makeMonsterPart(model, rootCF, { name = "Mane", size = Vector3.new(2.75 * scale, 2.55 * scale, 1.4 * scale), color = accCol, material = Enum.Material.Neon, cf = CFrame.new(0, 0.65 * scale, -1.65 * scale) })
+		head = makeMonsterPart(model, rootCF, { name = "Head", size = Vector3.new(1.85 * scale, 1.75 * scale, 1.9 * scale), color = headCol, cf = CFrame.new(0, 0.85 * scale, -2.55 * scale) })
+		if isElephantLion then
+			-- งวงช้าง + งาคู่สีขาว
+			makeMonsterPart(model, head.CFrame, { name = "Trunk", size = Vector3.new(0.55 * scale, 1.85 * scale, 0.55 * scale), color = headCol, cf = CFrame.new(0, -0.65 * scale, -1.2 * scale) * CFrame.Angles(math.rad(-24), 0, 0) })
+			for _, s in ipairs({ -1, 1 }) do
+				makeMonsterPart(model, head.CFrame, { name = "Tusk", size = Vector3.new(0.24 * scale, 1.15 * scale, 0.24 * scale), color = Color3.fromRGB(255, 255, 245), cf = CFrame.new(s * 0.62 * scale, -0.45 * scale, -1.15 * scale) * CFrame.Angles(math.rad(-32), 0, 0) })
+			end
+		else
+			addThaiChada(model, head.CFrame, scale * 0.75, Color3.fromRGB(255, 215, 65), 0.9)
+		end
+		addEyesOnHead(model, head.CFrame, scale, Color3.fromRGB(255, 95, 35), 0.96, 0.2, 0.45)
+		makeMonsterPart(model, rootCF, { name = "Tail", size = Vector3.new(0.38 * scale, 0.38 * scale, 2.3 * scale), color = bodyCol, cf = CFrame.new(0, 0.55 * scale, 2.7 * scale) * CFrame.Angles(math.rad(25), 0, 0) })
+		for _, lx in ipairs({ -0.9, 0.9 }) do
+			for _, lz in ipairs({ -1.35, 1.35 }) do
+				makeMonsterPart(model, rootCF, { name = "Leg", size = Vector3.new(0.7 * scale, 1.85 * scale, 0.7 * scale), color = bodyCol, cf = CFrame.new(lx * scale, -1.65 * scale, lz * scale) })
+			end
+		end
+
+	elseif name == "[บอสใหญ่] พญานาค 7 เศียร" then
+		animStyle = "slither"
+		root.Size = Vector3.new(2.2 * scale, 3.0 * scale, 2.2 * scale)
+		root.Transparency = 1
+		-- ลำตัวพญานาคขดมรกตขอบทอง
+		makeMonsterPart(model, rootCF, { name = "NagaCoil1", size = Vector3.new(5.2 * scale, 1.25 * scale, 5.2 * scale), color = bodyCol, shape = Enum.PartType.Cylinder, cf = CFrame.new(0, -1.9 * scale, 0.6 * scale) * CFrame.Angles(0, 0, math.rad(90)) })
+		makeMonsterPart(model, rootCF, { name = "NagaCoil2", size = Vector3.new(3.8 * scale, 1.15 * scale, 3.8 * scale), color = headCol, shape = Enum.PartType.Cylinder, cf = CFrame.new(0, -0.8 * scale, 0.4 * scale) * CFrame.Angles(0, 0, math.rad(90)) })
+		makeMonsterPart(model, rootCF, { name = "NagaTorso", size = Vector3.new(1.85 * scale, 3.8 * scale, 1.5 * scale), color = bodyCol, cf = CFrame.new(0, 1.2 * scale, 0) })
+		-- เศียรพญานาค 7 เศียรแผ่พังพานเป็นซุ้มโค้ง พร้อมหงอนทองทุกเศียร!
+		for i = -3, 3 do
+			local ang = math.rad(i * 19)
+			local hx = math.sin(ang) * 3.1 * scale
+			local hy = (3.4 + math.cos(ang) * 1.15) * scale
+			local hz = (-0.75 + math.abs(i) * 0.25) * scale
+			local hPart = makeMonsterPart(model, rootCF, {
+				name = i == 0 and "Head" or ("NagaHead_" .. tostring(i + 4)),
+				size = Vector3.new(1.15 * scale, 1.05 * scale, 1.55 * scale),
+				color = headCol,
+				cf = CFrame.new(hx, hy, hz) * CFrame.Angles(0, -ang * 0.45, 0),
+				lightColor = i == 0 and accCol or nil,
+				lightBrightness = 2.6,
+				lightRange = 34,
+			})
+			makeMonsterPart(model, hPart.CFrame, { name = "NagaCrest", size = Vector3.new(0.45 * scale, 1.35 * scale, 0.55 * scale), color = accCol, material = Enum.Material.Neon, cf = CFrame.new(0, 0.95 * scale, 0.1 * scale) })
+			addEyesOnHead(model, hPart.CFrame, scale * 0.72, Color3.fromRGB(255, 225, 55), 0.78, 0.12, 0.38)
+			if i == 0 then
+				head = hPart
+			end
+		end
+
+	elseif name == "[บอสใหญ่] พญาครุฑ" then
+		animStyle = "wings"
+		root.Size = Vector3.new(2.5 * scale, 3.0 * scale, 1.5 * scale)
+		-- เกราะอกทอง + หัวครุฑจงอยปากทอง + ชฎาทอง + ปีกครุฑแดง-ทองสยายใหญ่
+		makeMonsterPart(model, rootCF, { name = "GarudaArmor", size = Vector3.new(2.65 * scale, 1.8 * scale, 1.65 * scale), color = headCol, material = Enum.Material.Metal, cf = CFrame.new(0, 0.35 * scale, 0) })
+		head = makeMonsterPart(model, rootCF, { name = "Head", size = Vector3.new(1.8 * scale, 1.75 * scale, 1.8 * scale), color = bodyCol, cf = CFrame.new(0, 2.4 * scale, 0), lightColor = accCol, lightBrightness = 2.6, lightRange = 36 })
+		makeMonsterPart(model, head.CFrame, { name = "Beak", size = Vector3.new(0.68 * scale, 0.65 * scale, 1.35 * scale), color = headCol, material = Enum.Material.Neon, cf = CFrame.new(0, -0.18 * scale, -1.25 * scale) * CFrame.Angles(math.rad(-22), 0, 0) })
+		addThaiChada(model, head.CFrame, scale * 1.05, headCol, 0.9)
+		addEyesOnHead(model, head.CFrame, scale, Color3.fromRGB(255, 235, 70), 0.92, 0.22, 0.46)
+		for _, s in ipairs({ -1, 1 }) do
+			makeMonsterPart(model, rootCF, { name = "WingUpper", size = Vector3.new(4.4 * scale, 1.8 * scale, 0.45 * scale), color = bodyCol, cf = CFrame.new(s * 3.3 * scale, 1.2 * scale, 0.75 * scale) * CFrame.Angles(0, math.rad(s * -18), math.rad(s * 22)) })
+			makeMonsterPart(model, rootCF, { name = "WingGoldTip", size = Vector3.new(4.8 * scale, 0.75 * scale, 0.48 * scale), color = headCol, material = Enum.Material.Neon, cf = CFrame.new(s * 3.55 * scale, 0.25 * scale, 0.78 * scale) * CFrame.Angles(0, math.rad(s * -18), math.rad(s * 14)) })
+			makeMonsterPart(model, rootCF, { name = "Arm", size = Vector3.new(0.88 * scale, 2.35 * scale, 0.88 * scale), color = bodyCol, cf = CFrame.new(s * 1.72 * scale, 0.1 * scale, 0) })
+			makeMonsterPart(model, rootCF, { name = "TalonLeg", size = Vector3.new(0.85 * scale, 2.0 * scale, 0.85 * scale), color = headCol, material = Enum.Material.Metal, cf = CFrame.new(s * 0.68 * scale, -2.4 * scale, 0) })
+		end
+
+	else
+		-- สำรองกรณีมีมอนสเตอร์ใหม่ในอนาคต
+		head = makeMonsterPart(model, rootCF, { name = "Head", size = Vector3.new(1.6 * scale, 1.6 * scale, 1.6 * scale), color = headCol, cf = CFrame.new(0, (1.4 * scale * tall) + (0.9 * scale), 0) })
+		addEyesOnHead(model, head.CFrame, scale, eyeCol, 0.78, 0.15, 0.35)
+		for _, s in ipairs({ -1, 1 }) do
+			makeMonsterPart(model, rootCF, { name = "Arm", size = Vector3.new(0.8 * scale, 2.2 * scale, 0.8 * scale), color = accCol, cf = CFrame.new(s * 1.5 * scale, 0.25 * scale, 0) })
+			makeMonsterPart(model, rootCF, { name = "Leg", size = Vector3.new(0.85 * scale, 1.9 * scale, 0.85 * scale), color = bodyCol, cf = CFrame.new(s * 0.55 * scale, -2.1 * scale, 0) })
+		end
+	end
+
+	return head, animStyle
+end
+
 local function spawnMonsterInZone(zoneCfg)
 	local mCfg = pickWeighted(zoneCfg.Monsters)
 	local scale = mCfg.Scale or 1
@@ -444,7 +848,7 @@ local function spawnMonsterInZone(zoneCfg)
 
 	local angle = math.random() * math.pi * 2
 	local dist = math.random(8, zoneCfg.SpawnRadius)
-	local spawnPos = zoneCfg.Center + Vector3.new(math.cos(angle) * dist, 3.2 * scale * tall, math.sin(angle) * dist)
+	local spawnPos = zoneCfg.Center + Vector3.new(math.cos(angle) * dist, 2.8 * scale * math.min(tall, 2.2), math.sin(angle) * dist)
 
 	local model = Instance.new("Model")
 	model.Name = "Monster_Z" .. tostring(zoneCfg.Id) .. "_" .. mCfg.Name
@@ -454,109 +858,60 @@ local function spawnMonsterInZone(zoneCfg)
 	root.Size = Vector3.new(2.2 * scale, 2.8 * scale * tall, 1.3 * scale)
 	root.Color = mCfg.BodyColor
 	root.Material = Enum.Material.SmoothPlastic
-	root.CFrame = CFrame.new(spawnPos)
+	root.CFrame = CFrame.new(spawnPos) * CFrame.Angles(0, math.random() * math.pi * 2, 0)
 	root.Anchored = true
 	root.CanCollide = false
 	root.Parent = model
 
-	local head = Instance.new("Part")
-	head.Name = "Head"
-	head.Size = Vector3.new(1.6 * scale, 1.6 * scale, 1.6 * scale)
-	head.Color = mCfg.HeadColor
-	head.Material = Enum.Material.SmoothPlastic
-	head.CFrame = root.CFrame * CFrame.new(0, (1.4 * scale * tall) + (0.9 * scale), 0)
-	head.Anchored = true
-	head.CanCollide = false
-	head.Parent = model
+	local head, animStyle = buildCustomMonsterAppearance(model, root, mCfg, scale, tall)
 
-	for _, xOff in ipairs({ -0.35 * scale, 0.35 * scale }) do
-		local eye = Instance.new("Part")
-		eye.Name = "Eye"
-		eye.Size = Vector3.new(0.28 * scale, 0.28 * scale, 0.15 * scale)
-		eye.Color = mCfg.IsBoss and Color3.fromRGB(255, 45, 45) or Color3.fromRGB(255, 240, 100)
-		eye.Material = Enum.Material.Neon
-		eye.CFrame = head.CFrame * CFrame.new(xOff, 0.15 * scale, -0.78 * scale)
-		eye.Anchored = true
-		eye.CanCollide = false
-		eye.Parent = model
-	end
-
-	if mCfg.IsGiant or mCfg.IsBoss then
-		local crown = Instance.new("Part")
-		crown.Name = "ThaiCrown"
-		crown.Size = Vector3.new(1.1 * scale, 1.5 * scale, 1.1 * scale)
-		crown.Color = mCfg.AccentColor
-		crown.Material = Enum.Material.Neon
-		crown.CFrame = head.CFrame * CFrame.new(0, 1.45 * scale, 0)
-		crown.Anchored = true
-		crown.CanCollide = false
-		crown.Parent = model
-	end
-
-	for _, side in ipairs({ -1, 1 }) do
-		local arm = Instance.new("Part")
-		arm.Name = side == -1 and "LeftArm" or "RightArm"
-		arm.Size = Vector3.new(0.8 * scale, 2.3 * scale * math.min(tall, 1.8), 0.8 * scale)
-		arm.Color = mCfg.AccentColor
-		arm.Material = Enum.Material.SmoothPlastic
-		arm.CFrame = root.CFrame * CFrame.new(side * 1.55 * scale, 0.3 * scale * tall, 0)
-		arm.Anchored = true
-		arm.CanCollide = false
-		arm.Parent = model
-	end
-
-	for _, side in ipairs({ -1, 1 }) do
-		local leg = Instance.new("Part")
-		leg.Name = side == -1 and "LeftLeg" or "RightLeg"
-		leg.Size = Vector3.new(0.9 * scale, 2.0 * scale * tall, 0.9 * scale)
-		leg.Color = mCfg.BodyColor
-		leg.Material = Enum.Material.SmoothPlastic
-		leg.CFrame = root.CFrame * CFrame.new(side * 0.55 * scale, -2.2 * scale * tall, 0)
-		leg.Anchored = true
-		leg.CanCollide = false
-		leg.Parent = model
-	end
-
+	-- ป้ายชื่อ + หลอดเลือดมอนสเตอร์ (ฟอนต์ FredokaOne + ขอบทองสำหรับบอส)
 	local bg = Instance.new("BillboardGui")
 	bg.Name = "HealthBillboard"
-	bg.Size = UDim2.new(0, 190, 0, 54)
-	bg.StudsOffset = Vector3.new(0, 2.6 * scale, 0)
+	bg.Size = UDim2.new(0, mCfg.IsBoss and 240 or 205, 0, mCfg.IsBoss and 64 or 56)
+	bg.StudsOffset = Vector3.new(0, 2.8 * scale, 0)
 	bg.AlwaysOnTop = true
-	bg.MaxDistance = 120
+	bg.MaxDistance = 130
 	bg.Parent = head
 
 	local nameLabel = Instance.new("TextLabel")
 	nameLabel.Name = "NameLabel"
-	nameLabel.Size = UDim2.new(1, 0, 0.5, 0)
+	nameLabel.Size = UDim2.new(1, 0, 0.52, 0)
 	nameLabel.BackgroundTransparency = 1
-	nameLabel.Text = mCfg.Name
-	nameLabel.TextColor3 = mCfg.IsBoss and Color3.fromRGB(255, 215, 70) or Color3.fromRGB(255, 255, 255)
-	nameLabel.TextStrokeTransparency = 0.2
-	nameLabel.Font = Enum.Font.GothamBold
+	nameLabel.Text = (mCfg.IsBoss and "👑 " or "") .. mCfg.Name
+	nameLabel.TextColor3 = mCfg.IsBoss and Color3.fromRGB(255, 220, 75) or Color3.fromRGB(255, 248, 232)
+	nameLabel.TextStrokeColor3 = Color3.fromRGB(20, 12, 8)
+	nameLabel.TextStrokeTransparency = 0.08
+	nameLabel.Font = Enum.Font.FredokaOne
 	nameLabel.TextScaled = true
 	nameLabel.Parent = bg
 
 	local hpBack = Instance.new("Frame")
 	hpBack.Name = "HPBack"
-	hpBack.Size = UDim2.new(0.92, 0, 0.38, 0)
+	hpBack.Size = UDim2.new(0.92, 0, 0.4, 0)
 	hpBack.Position = UDim2.new(0.04, 0, 0.55, 0)
-	hpBack.BackgroundColor3 = Color3.fromRGB(35, 35, 40)
+	hpBack.BackgroundColor3 = Color3.fromRGB(28, 22, 32)
 	hpBack.BorderSizePixel = 0
 	hpBack.Parent = bg
 
 	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, 6)
+	corner.CornerRadius = UDim.new(0, 8)
 	corner.Parent = hpBack
+
+	local hpStroke = Instance.new("UIStroke")
+	hpStroke.Color = mCfg.IsBoss and Color3.fromRGB(255, 205, 65) or Color3.fromRGB(165, 130, 85)
+	hpStroke.Thickness = mCfg.IsBoss and 2 or 1.4
+	hpStroke.Parent = hpBack
 
 	local fill = Instance.new("Frame")
 	fill.Name = "Fill"
 	fill.Size = UDim2.new(1, 0, 1, 0)
-	fill.BackgroundColor3 = mCfg.IsBoss and Color3.fromRGB(255, 95, 35) or Color3.fromRGB(220, 55, 55)
+	fill.BackgroundColor3 = mCfg.IsBoss and Color3.fromRGB(255, 95, 35) or Color3.fromRGB(225, 55, 62)
 	fill.BorderSizePixel = 0
 	fill.Parent = hpBack
 
 	local fillCorner = Instance.new("UICorner")
-	fillCorner.CornerRadius = UDim.new(0, 6)
+	fillCorner.CornerRadius = UDim.new(0, 8)
 	fillCorner.Parent = fill
 
 	local hpText = Instance.new("TextLabel")
@@ -564,8 +919,9 @@ local function spawnMonsterInZone(zoneCfg)
 	hpText.Size = UDim2.new(1, 0, 1, 0)
 	hpText.BackgroundTransparency = 1
 	hpText.TextColor3 = Color3.fromRGB(255, 255, 255)
-	hpText.TextStrokeTransparency = 0.3
-	hpText.Font = Enum.Font.GothamBold
+	hpText.TextStrokeColor3 = Color3.fromRGB(18, 12, 10)
+	hpText.TextStrokeTransparency = 0.15
+	hpText.Font = Enum.Font.FredokaOne
 	hpText.TextScaled = true
 	hpText.ZIndex = 2
 	hpText.Parent = hpBack
@@ -583,14 +939,31 @@ local function spawnMonsterInZone(zoneCfg)
 	model.Parent = MonstersFolder
 	updateMonsterBillboard(model)
 
+	-- อนิเมชันเคลื่อนไหวเฉพาะตามชนิดมอนสเตอร์ (กระโดด / ลอย / เลื้อย / เดินย่ำ / กระพือปีก)
 	task.spawn(function()
 		local phase = math.random() * math.pi * 2
 		local basePivot = model:GetPivot()
 		while model.Parent and model:GetAttribute("Alive") do
-			phase += 0.08
-			local bob = math.sin(phase) * 0.25
-			model:PivotTo(basePivot * CFrame.new(0, bob, 0) * CFrame.Angles(0, math.sin(phase * 0.35) * 0.3, 0))
-			task.wait(0.05)
+			phase += 0.1
+			local offsetCF
+			if animStyle == "hop" then
+				local hopY = math.abs(math.sin(phase * 1.4)) * 1.6
+				offsetCF = CFrame.new(0, hopY, 0) * CFrame.Angles(math.sin(phase * 1.4) * 0.18, math.sin(phase * 0.4) * 0.45, 0)
+			elseif animStyle == "float" then
+				local floatY = math.sin(phase * 0.9) * 0.95 + 0.6
+				offsetCF = CFrame.new(math.cos(phase * 0.5) * 0.5, floatY, math.sin(phase * 0.5) * 0.5) * CFrame.Angles(0, math.sin(phase * 0.35) * 0.4, math.sin(phase * 0.7) * 0.08)
+			elseif animStyle == "slither" then
+				offsetCF = CFrame.new(math.sin(phase * 0.8) * 0.45, math.sin(phase * 1.1) * 0.25, 0) * CFrame.Angles(0, math.sin(phase * 0.8) * 0.35, math.sin(phase * 0.8) * 0.08)
+			elseif animStyle == "wings" then
+				local soarY = math.sin(phase * 1.2) * 0.85 + 1.0
+				offsetCF = CFrame.new(0, soarY, 0) * CFrame.Angles(math.sin(phase * 0.9) * 0.1, math.sin(phase * 0.4) * 0.38, math.sin(phase * 1.2) * 0.09)
+			elseif animStyle == "quadruped" then
+				offsetCF = CFrame.new(0, math.abs(math.sin(phase * 1.1)) * 0.32, math.sin(phase * 0.55) * 0.7) * CFrame.Angles(math.sin(phase * 1.1) * 0.06, math.sin(phase * 0.4) * 0.42, 0)
+			else
+				offsetCF = CFrame.new(0, math.abs(math.sin(phase * 0.8)) * 0.28, 0) * CFrame.Angles(0, math.sin(phase * 0.32) * 0.32, math.sin(phase * 0.8) * 0.05)
+			end
+			model:PivotTo(basePivot * offsetCF)
+			task.wait(0.04)
 		end
 	end)
 
